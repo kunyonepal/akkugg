@@ -51,6 +51,68 @@
   };
   A.shortName = function (p) { return String(p.name).split(' - ')[0]; };
 
+  /* ---------- what a product is for ("Shop by use"): the shop's list, or these ---------- */
+  var USES = [
+    { id: 'gaming', name: 'Gaming', icon: 'fa-gamepad', text: 'High frame rates and fast response' },
+    { id: 'students', name: 'Students', icon: 'fa-graduation-cap', text: 'Classes, assignments and a tight budget' },
+    { id: 'office', name: 'Office & Business', icon: 'fa-briefcase', text: 'Documents, meetings and long days' },
+    { id: 'creators', name: 'Editing & Design', icon: 'fa-palette', text: 'Video, photo, 3D and design work' },
+    { id: 'streaming', name: 'Streaming', icon: 'fa-video', text: 'Going live and recording' },
+    { id: 'home', name: 'Home & Everyday', icon: 'fa-home', text: 'Browsing, films and family use' }
+  ];
+  A.uses = function () {
+    var own = A.site && A.site.home && A.site.home.useCases;
+    return (own && own.length ? own : USES).filter(function (u) { return u && /^[a-z0-9]+(-[a-z0-9]+)*$/.test(u.id || '') && u.name; });
+  };
+  A.productUses = function (p) {
+    var list = (p.uses || []).slice();
+    if (p.gaming && list.indexOf('gaming') === -1) list.push('gaming');
+    return list;
+  };
+  A.productsFor = function (useId) {
+    return A.catalog.products.filter(function (p) { return A.productUses(p).indexOf(useId) !== -1; });
+  };
+  A.useUrl = function (useId) { return A.root + 'for/' + useId + '.html'; };
+
+  /* ---------- EMI (monthly instalments through the shop's finance partners; Settings -> EMI) ---------- */
+  A.emi = {
+    on: function () { var e = A.site && A.site.emi; return !!(e && e.enabled && (e.plans || []).length); },
+    /* plans a product can be bought on: price at or above the minimum, and the plan covers its brand and category */
+    plans: function (p, price) {
+      if (!A.emi.on() || !p || p.ask || p.upcoming) return [];
+      var e = A.site.emi, amount = price || p.price;
+      if (!(amount > 0) || amount < (e.minPrice || 0)) return [];
+      var low = function (x) { return String(x || '').toLowerCase(); };
+      return e.plans.filter(function (pl) {
+        if (!pl || !(pl.months || []).length) return false;
+        if ((pl.brands || []).length && pl.brands.map(low).indexOf(low(p.brand)) === -1) return false;
+        if ((pl.categories || []).length && pl.categories.indexOf(p.category) === -1) return false;
+        if (pl.minPrice && amount < pl.minPrice) return false;
+        if (pl.maxPrice && amount > pl.maxPrice) return false;
+        return true;
+      });
+    },
+    /* the sums for one plan: down payment now, the rest in equal monthly payments */
+    quote: function (price, plan, months, downPercent) {
+      var minDown = Math.min(90, Math.max(0, Number(plan.downPercent) || 0));
+      var dp = Math.min(90, Math.max(minDown, downPercent === undefined || downPercent === null || downPercent === '' ? minDown : Number(downPercent) || 0));
+      var down = Math.ceil(price * dp / 100), financed = price - down, rate = Math.max(0, Number(plan.interest) || 0), n = Math.max(1, parseInt(months, 10) || 1), interest, monthly;
+      if (!rate) { interest = 0; monthly = Math.ceil(financed / n); }
+      else if (plan.method === 'reducing') { var r = rate / 1200; monthly = Math.ceil(financed * r / (1 - Math.pow(1 + r, -n))); interest = monthly * n - financed; }
+      else { interest = Math.round(financed * rate / 100 * n / 12); monthly = Math.ceil((financed + interest) / n); }
+      var fee = Math.round(financed * Math.max(0, Number(plan.feePercent) || 0) / 100);
+      return { downPercent: dp, down: down, financed: financed, months: n, rate: rate, interest: interest, fee: fee, monthly: monthly, total: down + monthly * n + fee };
+    },
+    /* the lowest monthly payment over all plans, with the plan's own down payment */
+    from: function (p, price) {
+      var best = null;
+      A.emi.plans(p, price).forEach(function (pl) {
+        pl.months.forEach(function (m) { var q = A.emi.quote(price || p.price, pl, m); if (!best || q.monthly < best.quote.monthly) best = { plan: pl, quote: q }; });
+      });
+      return best;
+    }
+  };
+
   /* ---------- URLs ---------- */
   A.slug = function (s) { return String(s == null ? '' : s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''); };
   A.productUrl = function (p) { return A.root + 'product/' + (p.id || p) + '.html'; };
@@ -208,7 +270,7 @@
   R.topSellingCard = function (p) {
     var d = A.discount(p);
     return '<a href="' + A.productUrl(p) + '" class="top-selling__card" data-pid="' + p.id + '">' +
-      (d ? '<div class="top-selling__badge">-' + d + '%</div>' : '') +
+      (p.upcoming ? '<div class="top-selling__badge top-selling__badge--soon">' + (p.expected ? A.esc(p.expected) : 'Soon') + '</div>' : d ? '<div class="top-selling__badge">-' + d + '%</div>' : '') +
       '<div class="top-selling__image ' + A.mediaClass(p) + '">' + A.media(p, 400, 400) + '</div>' +
       '<div class="top-selling__info"><p class="top-selling__category">' + A.esc(A.categoryName(p)) + '</p>' +
         '<h3 class="top-selling__product-title">' + A.esc(A.shortName(p)) + '</h3>' +
@@ -238,7 +300,7 @@
       '</div></a>';
   };
   R.stockPill = function (p) {
-    return p.stock === 'out' ? '<span class="badge-btn badge-btn--muted">Out of stock</span>' : '<span class="badge-btn badge-btn--primary">' + (p.stock === 'low' ? 'Few left' : 'In stock') + '</span>';
+    return p.upcoming ? '<span class="badge-btn badge-btn--muted">Coming soon</span>' : p.stock === 'out' ? '<span class="badge-btn badge-btn--muted">Out of stock</span>' : '<span class="badge-btn badge-btn--primary">' + (p.stock === 'low' ? 'Few left' : 'In stock') + '</span>';
   };
 
   /* Home: featured sidebar row */
@@ -254,8 +316,11 @@
   R.listingCard = function (p) {
     var d = A.discount(p), cat = A.category(p.category) || {};
     var icons = p.chipIcons || cat.chipIcons || [];
-    var badges = (p.badges || []).map(function (b) { var def = BADGES[b]; return def ? '<span class="badge ' + def[0] + '">' + def[1] + '</span>' : ''; }).join('') +
-      (d ? '<span class="badge badge-discount">-' + d + '%</span>' : '') + (p.stock === 'out' ? '<span class="badge badge-out">Sold out</span>' : '');
+    var badges = (p.offer ? '<span class="badge badge-offer">' + A.esc(p.offer) + '</span>' : '') +
+      (p.badges || []).slice(0, p.offer || (p.gifts || []).length ? 1 : 6).map(function (b) { var def = BADGES[b]; return def ? '<span class="badge ' + def[0] + '">' + def[1] + '</span>' : ''; }).join('') +
+      (d ? '<span class="badge badge-discount">-' + d + '%</span>' : '') + (p.upcoming ? '<span class="badge badge-soon">Coming soon</span>' : p.stock === 'out' ? '<span class="badge badge-out">Sold out</span>' : '') +
+      ((p.gifts || []).length ? '<span class="badge badge-gift"><i class="fas fa-gift"></i> Free gift</span>' : '');
+    var emi = A.emi.from(p);
     var chips = (p.chips || []).slice(0, 3).map(function (c, i) { return '<span>' + (icons[i] ? '<i class="fas ' + icons[i] + '"></i> ' : '') + A.esc(c) + '</span>'; }).join('');
     var data = ' data-pid="' + p.id + '" data-price="' + p.price + '" data-brand="' + A.esc(p.brand) + '" data-sub="' + p.subcategory + '" data-cat="' + p.category + '" data-discount="' + d + '" data-stock="' + p.stock + '"' +
       ' data-new="' + ((p.badges || []).indexOf('new') !== -1 ? 1 : 0) + '" data-rank="' + (p.rank || 0) + '"';
@@ -276,7 +341,9 @@
         '<h3 class="product-title"><a href="' + A.productUrl(p) + '">' + A.esc(p.name) + '</a></h3>' +
         (chips ? '<div class="product-specs">' + chips + '</div>' : '') +
         '<div class="product-price">' + R.prices(p, 'price-current', 'price-original') + '</div>' +
-        '<button type="button" class="product-card__cart" data-action="add-to-cart" data-pid="' + p.id + '"' + (p.stock === 'out' && !p.ask ? ' disabled' : '') + '><i class="fas ' + (p.ask ? 'fa-comment-dollar' : 'fa-shopping-cart') + '"></i> ' + (p.ask ? 'Ask for price' : p.stock === 'out' ? 'Sold out' : 'Add to Cart') + '</button>' +
+        (emi ? '<div class="product-emi">EMI from <strong data-price="' + emi.quote.monthly + '">' + A.money(emi.quote.monthly, 'NPR') + '</strong>/month</div>' : '') +
+        (p.upcoming ? '<a class="product-card__cart product-card__cart--soon" href="' + A.productUrl(p) + '#notify"><i class="fas fa-bell"></i> ' + (p.expected ? 'Expected ' + A.esc(p.expected) : 'Tell me when it arrives') + '</a>' :
+        '<button type="button" class="product-card__cart" data-action="add-to-cart" data-pid="' + p.id + '"' + (p.stock === 'out' && !p.ask ? ' disabled' : '') + '><i class="fas ' + (p.ask ? 'fa-comment-dollar' : 'fa-shopping-cart') + '"></i> ' + (p.ask ? 'Ask for price' : p.stock === 'out' ? 'Sold out' : 'Add to Cart') + '</button>') +
       '</div></div>';
   };
 

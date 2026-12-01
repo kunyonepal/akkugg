@@ -686,3 +686,79 @@ a.akku-brand-card:hover, a.akku-brand-card:focus-visible { border-color: var(--a
 .categories-hub .akku-chips { margin-bottom: 12px; }
 .categories-hub section > p a { color: var(--akku-orange); }
 @media print { .akku-chips, .akku-seo__faq, .akku-seo__links { display: none; } }
+
+/* ---------- EMI, free gifts, coming soon, shop by use (1 Dec 2026) ---------- */
+.akku-emi { margin-top: 12px; border: 1px solid var(--akku-line); border-radius: 12px; background: rgba(255,255,255,.03); }
+.akku-emi > summary { list-style: none; cursor: pointer; padding: 12px 14px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 14px; }
+.akku-emi > summary::-webkit-details-marker { display: none; }
+.akku-emi > summary i { color: var(--akku-red); }
+.akku-emi > summary strong { color: #fff; font-size: 16px; }
+.akku-emi > summary em { margin-left: auto; font-style: normal; font-size: 12px; color: #ff8a8d; text-decoration: underline; }
+.akku-emi[open] > summary em { visibility: hidden; }
+.akku-emi__body { padding: 0 14px 14px; display: grid; gap: 10px; }
+.akku-emi--page { padding-top: 14px; }
+.akku-emi__body label { display: grid; gap: 4px; font-size: 13px; color: var(--text-secondary); margin: 0; }
+.akku-emi__body select, .akku-emi__body input[type="number"] { width: 100%; padding: 9px 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,.18); background: rgba(0,0,0,.25); color: #fff; font: inherit; }
+.akku-emi__body input[type="range"] { width: 100%; accent-color: var(--akku-red); }
+.akku-emi__sums { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0; }
+.akku-emi__sums div { padding: 8px 10px; border-radius: 8px; background: rgba(0,0,0,.25); }
+.akku-emi__sums dt { font-size: 12px; font-weight: 400; color: var(--text-secondary); }
+.akku-emi__sums dd { margin: 0; font-weight: 600; color: #fff; }
+.akku-emi__sums .akku-emi__monthly { border: 1px solid rgba(237,50,55,.55); }
+.akku-emi__form { margin-top: 0; }
+.product-emi { font-size: 12px; color: var(--text-secondary); margin: -2px 0 8px; }
+.product-emi strong { color: #fff; }
+.akku-emi-page h2 { font-size: 1.25rem; margin: 28px 0 12px; }
+.akku-table-wrap { overflow-x: auto; }
+.akku-emi-plans { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 560px; }
+.akku-emi-plans th, .akku-emi-plans td { padding: 10px 12px; border-bottom: 1px solid var(--akku-line); text-align: left; vertical-align: top; }
+.akku-emi-plans thead th { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--text-secondary); font-weight: 600; }
+.akku-emi-plans tbody th { font-weight: 600; color: #fff; }
+.akku-emi-plans small, .akku-emi-plans .akku-muted { font-weight: 400; color: var(--text-secondary); }
+.akku-emi-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0 28px; }
+.akku-emi-steps { padding-left: 20px; display: grid; gap: 6px; }
+.akku-emi-docs { list-style: none; padding: 0; display: grid; gap: 6px; }
+.akku-emi-docs i { color: #4ade80; margin-right: 6px; }
+.akku-emi-products { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px; margin-bottom: 16px; }
+.akku-emi-faq details { border-bottom: 1px solid var(--akku-line); padding: 10px 0; }
+.akku-emi-faq summary { cursor: pointer; font-weight: 600; }
+.akku-emi-faq p { margin: 8px 0 0; color: var(--text-secondary); }
+section.container.akku-emi-page { max-width: 980px; }
+.akku-emi-strip { padding: 4px 0 14px; }
+.akku-emi-strip a { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 12px; border: 1px solid rgba(237,50,55,.4); background: linear-gradient(90deg, rgba(237,50,55,.16), rgba(237,50,55,.03)); color: #fff; text-decoration: none; font-size: 14px; }
+.akku-emi-strip a > i:first-child { color: var(--akku-red); font-size: 18px; }
+.akku-emi-strip a > i:last-child { margin-left: auto; }
+.akku-emi-strip a:hover { border-color: var(--akku-red); }
+
+.akku-gifts { margin-top: 12px; padding: 12px 14px; border-radius: 12px; border: 1px dashed rgba(74,222,128,.5); background: rgba(74,222,128,.07); font-size: 14px; }
+.akku-gifts p { margin: 0 0 6px; }
+.akku-gifts i { color: #4ade80; }
+.akku-gifts ul { margin: 0; padding-left: 18px; }
+.product-badges .badge.badge-offer { background: #c8171d; color: #fff; }
+.product-badges .badge.badge-soon { background: #1d4ed8; color: #fff; }
+.product-badges .badge.badge-gift { background: #166534; color: #fff; }
+.product-card__cart--soon { display: flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none; }
+.top-selling__badge--soon { background: #1d4ed8 !important; color: #fff !important; }
+
+.akku-uses { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; font-size: 13px; margin: 8px 0 0; }
+.akku-uses span { color: var(--text-secondary); }
+.akku-uses a { padding: 4px 10px; border-radius: 999px; border: 1px solid var(--akku-line); color: #fff; text-decoration: none; }
+.akku-uses a:hover { border-color: var(--akku-red); }
+.akku-uses a i { color: var(--akku-red); margin-right: 4px; }
+.akku-uses-row { padding: 10px 0 26px; }
+.akku-uses-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+.akku-use { display: grid; gap: 4px; padding: 16px; border-radius: 14px; border: 1px solid var(--akku-line); background: var(--akku-card); color: #fff; text-decoration: none; transition: border-color .15s, transform .15s; }
+.akku-use:hover { border-color: var(--akku-red); transform: translateY(-2px); color: #fff; }
+.akku-use__icon { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: rgba(237,50,55,.16); color: var(--akku-red); font-size: 20px; margin-bottom: 6px; }
+.akku-use__name { font-weight: 600; font-size: 16px; }
+.akku-use__text { font-size: 13px; color: var(--text-secondary); }
+.akku-use__count { font-size: 12px; color: #ff8a8d; }
+@media (max-width: 480px) { .akku-uses-grid { grid-template-columns: 1fr 1fr; } .akku-use { padding: 12px; } }
+.akku-emi__body > *, .akku-emi__body .akku-form-2 > * { min-width: 0; }
+.akku-emi__body select { min-width: 0; max-width: 100%; text-overflow: ellipsis; }
+.pricing-info__card .akku-emi .akku-form-2 { grid-template-columns: 1fr; }
+.pricing-info__card .akku-emi__form .btn { width: 100%; white-space: normal; }
+.akku-emi__body, .akku-emi__form { grid-template-columns: minmax(0, 1fr); }
+.akku-emi__sums { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.akku-emi__sums dd { overflow-wrap: anywhere; }
+.akku-emi .akku-form-note { white-space: normal; overflow-wrap: anywhere; }
