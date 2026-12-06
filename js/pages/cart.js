@@ -8,18 +8,38 @@
     if (!list) return;
     var full = $('#cartWithItems'), empty = $('#emptyCart');
 
+    /* marketplace: an order holds one store's items, so the page shows one store at a time */
+    var bar = $('#cartStores'), storeNote = $('#cartStoreNote'), current = null;
+    function pickStore() {
+      var stores = A.cart.stores();
+      if (current === null || !stores.some(function (s) { return s.id === current; })) current = stores.length ? stores[0].id : '';
+      A.cart.scopeTo(current);
+      bar.hidden = stores.length < 2;
+      bar.innerHTML = stores.length < 2 ? '' : stores.map(function (s) {
+        return '<button type="button" role="tab" class="akku-cart-store' + (s.id === current ? ' is-active' : '') + '" aria-selected="' + (s.id === current) + '" data-store="' + A.esc(s.id) + '"><i class="fas fa-store"></i> ' + A.esc(s.name) + ' <span>' + s.count + '</span></button>';
+      }).join('');
+      var shop = current ? A.seller(current) : null;
+      storeNote.hidden = !(shop || stores.length > 1);
+      storeNote.textContent = stores.length > 1 ? 'Your cart has items from ' + stores.length + ' stores. Each store is a separate order: check out one, then come back for the next.'
+        : shop ? 'Sold by ' + shop.name + (shop.deliver === 'seller' ? ', which delivers the order itself.' : '. Delivered by ' + A.site.brand.name + '.') : '';
+      $('#checkoutBtn').setAttribute('href', A.root + 'checkout.html' + (current || stores.length > 1 ? '?store=' + encodeURIComponent(current || 'akku') : ''));
+      return stores;
+    }
+    bar.addEventListener('click', function (e) { var b = e.target.closest('[data-store]'); if (b) { current = b.getAttribute('data-store'); render(); } });
+
     function render() {
-      var lines = A.cart.lines();
-      full.hidden = !lines.length; empty.hidden = !!lines.length;
-      if (!lines.length) { A.refresh(empty); return; }
+      var stores = pickStore(), lines = A.cart.lines();
+      full.hidden = !stores.length; empty.hidden = !!stores.length;
+      if (!stores.length) { A.refresh(empty); return; }
       list.innerHTML = lines.map(function (l) {
-        var m = A.lineMedia(l, 400, 400), p = l.product;
-        var stock = p && p.stock === 'low' ? '<span class="stock-status low-stock"><i class="fas fa-exclamation-circle"></i> Few left</span>' : '<span class="stock-status in-stock"><i class="fas fa-check-circle"></i> In Stock</span>';
+        var m = A.lineMedia(l, 400, 400), p = l.product, st = p && l.seller ? (A.offer(p, l.seller) || {}).stock : p && p.shop ? p.shop.stock : p && p.stock;
+        var stock = st === 'low' ? '<span class="stock-status low-stock"><i class="fas fa-exclamation-circle"></i> Few left</span>' : '<span class="stock-status in-stock"><i class="fas fa-check-circle"></i> In Stock</span>';
         return '<div class="cart-item" data-key="' + A.esc(l.key) + '">' +
           '<div class="cart-item__image ' + m.cls + '"><a href="' + m.href + '" tabindex="-1" aria-hidden="true">' + m.html + '</a></div>' +
           '<div class="cart-item__details">' +
             '<a class="cart-item__name" href="' + m.href + '">' + A.esc(l.custom ? l.name : l.name) + '</a>' +
             '<p class="cart-item__specs">' + A.esc(A.lineDetail(l)) + '</p>' +
+            (l.seller ? '<p class="cart-item__seller"><i class="fas fa-store"></i> Sold by <a href="' + A.storeUrl(l.seller) + '">' + A.esc(A.sellerName(l.seller)) + '</a></p>' : '') +
             '<div class="cart-item__meta">' + stock + (l.custom ? '<span class="delivery-info"><i class="fas fa-tools"></i> ' + (l.parts || []).length + ' parts</span>' : '') + '</div>' +
           '</div>' +
           '<div class="cart-item__sidebar">' +
@@ -39,7 +59,7 @@
           '</div></div>';
       }).join('');
 
-      var count = A.cart.count(), subtotal = A.cart.subtotal();
+      var count = lines.reduce(function (n, l) { return n + l.qty; }, 0), subtotal = A.cart.subtotal();
       var savings = lines.reduce(function (n, l) { return n + (l.oldPrice > l.price ? (l.oldPrice - l.price) * l.qty : 0); }, 0);
       var q = A.deliveryQuote(subtotal, 'home');
       $('#itemCount').textContent = count; $('#summaryItemCount').textContent = count;

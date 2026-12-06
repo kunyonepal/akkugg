@@ -51,6 +51,27 @@
   };
   A.shortName = function (p) { return String(p.name).split(' - ')[0]; };
 
+  /* ---------- marketplace: other stores' prices for a product (p.offers, cheapest in-stock first; p.seller = the best one) ---------- */
+  A.seller = function (id) { var list = (A.catalog && A.catalog.sellers) || []; for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i]; return null; };
+  A.sellerName = function (id) { var s = id ? A.seller(id) : null; return s ? s.name : A.site.brand.name; };
+  A.storeUrl = function (id) { return A.root + 'store/' + id + '.html'; };
+  /* the offer of one store ('' = the shop itself) for a product, or null */
+  A.offer = function (p, seller) {
+    seller = seller || '';
+    if (!p.offers) return seller ? null : { seller: '', price: p.price, oldPrice: p.oldPrice || 0, stock: p.stock };
+    for (var i = 0; i < p.offers.length; i++) if (p.offers[i].seller === seller) return p.offers[i];
+    return null;
+  };
+  /* the product as the shop itself sells it (PC builds use the shop's own parts and prices), or null when only other stores sell it */
+  A.shopProduct = function (id) {
+    var p = A.product(id);
+    if (!p || p.shop === undefined) return p;
+    if (!p.shop) return null;
+    var c = {}; for (var k in p) c[k] = p[k];
+    c.price = p.shop.price; c.oldPrice = p.shop.oldPrice; c.stock = p.shop.stock; c.seller = '';
+    return c;
+  };
+
   /* ---------- what a product is for ("Shop by use"): the shop's list, or these ---------- */
   var USES = [
     { id: 'gaming', name: 'Gaming', icon: 'fa-gamepad', text: 'High frame rates and fast response' },
@@ -79,7 +100,7 @@
     on: function () { var e = A.site && A.site.emi; return !!(e && e.enabled && (e.plans || []).length); },
     /* plans a product can be bought on: price at or above the minimum, and the plan covers its brand and category */
     plans: function (p, price) {
-      if (!A.emi.on() || !p || p.ask || p.upcoming) return [];
+      if (!A.emi.on() || !p || p.ask || p.upcoming || p.seller || p.owner) return [];   /* EMI is for what the shop itself sells */
       var e = A.site.emi, amount = price || p.price;
       if (!(amount > 0) || amount < (e.minPrice || 0)) return [];
       var low = function (x) { return String(x || '').toLowerCase(); };
@@ -342,8 +363,9 @@
         (chips ? '<div class="product-specs">' + chips + '</div>' : '') +
         '<div class="product-price">' + R.prices(p, 'price-current', 'price-original') + '</div>' +
         (emi ? '<div class="product-emi">EMI from <strong data-price="' + emi.quote.monthly + '">' + A.money(emi.quote.monthly, 'NPR') + '</strong>/month</div>' : '') +
+        (p.offers && !p.upcoming ? '<div class="product-seller"><i class="fas fa-store"></i> ' + A.esc(A.sellerName(p.seller)) + (p.offers.length > 1 ? ' &middot; best of ' + p.offers.length + ' stores' : '') + '</div>' : '') +
         (p.upcoming ? '<a class="product-card__cart product-card__cart--soon" href="' + A.productUrl(p) + '#notify"><i class="fas fa-bell"></i> ' + (p.expected ? 'Expected ' + A.esc(p.expected) : 'Tell me when it arrives') + '</a>' :
-        '<button type="button" class="product-card__cart" data-action="add-to-cart" data-pid="' + p.id + '"' + (p.stock === 'out' && !p.ask ? ' disabled' : '') + '><i class="fas ' + (p.ask ? 'fa-comment-dollar' : 'fa-shopping-cart') + '"></i> ' + (p.ask ? 'Ask for price' : p.stock === 'out' ? 'Sold out' : 'Add to Cart') + '</button>') +
+        '<button type="button" class="product-card__cart" data-action="add-to-cart" data-pid="' + p.id + '"' + (p.seller ? ' data-seller="' + A.esc(p.seller) + '"' : '') + (p.stock === 'out' && !p.ask ? ' disabled' : '') + '><i class="fas ' + (p.ask ? 'fa-comment-dollar' : 'fa-shopping-cart') + '"></i> ' + (p.ask ? 'Ask for price' : p.stock === 'out' ? 'Sold out' : 'Add to Cart') + '</button>') +
       '</div></div>';
   };
 

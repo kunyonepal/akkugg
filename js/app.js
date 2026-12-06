@@ -79,37 +79,54 @@
     return id + (keys.length ? '|' + keys.map(function (k) { return k + '=' + options[k]; }).join(';') : '');
   }
   var MAX_QTY = 10;
+  /* Marketplace: a line can be another store's offer (l.seller). An order holds one store's items, so the cart and
+     checkout pages look at one store at a time (cart.scopeTo); everywhere else the cart is all lines. */
+  var scope = null;
   var cart = A.cart = {
-    raw: function () { return store.get('cart', []).filter(function (l) { return l && (l.custom || A.product(l.id)); }); },
-    save: function (lines) { store.set('cart', lines); emit('cart'); },
+    all: function () { return store.get('cart', []).filter(function (l) { return l && (l.custom || (A.product(l.id) && (l.seller ? A.offer(A.product(l.id), l.seller) : A.product(l.id).shop !== null))); }); },
+    raw: function () { var all = cart.all(); return scope === null ? all : all.filter(function (l) { return (l.seller || '') === scope; }); },
+    save: function (lines) { if (scope !== null) lines = cart.all().filter(function (l) { return (l.seller || '') !== scope; }).concat(lines); store.set('cart', lines); emit('cart'); },
+    scopeTo: function (seller) { scope = seller === null || seller === undefined ? null : String(seller); },
+    scope: function () { return scope; },
+    /* the stores with items in the cart: [{ id: '' for the shop itself, name, count }] */
+    stores: function () {
+      var out = [], by = {};
+      cart.all().forEach(function (l) { var id = l.seller || ''; if (!by[id]) { by[id] = { id: id, name: A.sellerName(id), count: 0 }; out.push(by[id]); } by[id].count += l.qty; });
+      return out;
+    },
     /* lines enriched with product + current price */
     lines: function () {
       return cart.raw().map(function (l) {
         if (l.custom) return { key: l.key, custom: true, name: l.name, parts: l.parts || [], qty: l.qty, price: l.price, oldPrice: 0, total: l.price * l.qty, options: {} };
-        var p = A.product(l.id), v = A.variant(p, l.options);
-        return { key: l.key, id: l.id, product: p, name: p.name, options: l.options || {}, qty: l.qty, price: v.price, oldPrice: v.oldPrice, total: v.price * l.qty };
+        var p = A.product(l.id), v = A.variant(p.seller && !l.seller ? A.shopProduct(l.id) : p, l.options);
+        if (l.seller) { var o = A.offer(p, l.seller); v = { price: o.price, oldPrice: o.oldPrice || 0 }; }
+        return { key: l.key, id: l.id, product: p, name: p.name, options: l.options || {}, qty: l.qty, price: v.price, oldPrice: v.oldPrice, total: v.price * l.qty, seller: l.seller || '' };
       });
     },
-    count: function () { return cart.raw().reduce(function (n, l) { return n + l.qty; }, 0); },
+    count: function () { return cart.all().reduce(function (n, l) { return n + l.qty; }, 0); },
     subtotal: function () { return cart.lines().reduce(function (n, l) { return n + l.total; }, 0); },
-    add: function (id, qty, options) {
+    /* seller: the store whose offer goes in the cart ('' = the shop itself); left out = the cheapest offer */
+    add: function (id, qty, options, seller) {
       var p = A.product(id);
-      if (!p || p.stock === 'out' || p.ask) return false;
-      options = options || A.defaultOptions(p);
-      var lines = cart.raw(), key = lineKey(id, options), hit = lines.filter(function (l) { return l.key === key; })[0];
+      if (!p || p.ask) return false;
+      seller = seller === undefined || seller === null ? (p.seller || '') : String(seller);
+      var offer = A.offer(p, seller);
+      if (!offer || offer.stock === 'out') return false;
+      options = seller ? {} : (options || A.defaultOptions(p));
+      var lines = cart.all(), key = lineKey(id, options) + (seller ? '@' + seller : ''), hit = lines.filter(function (l) { return l.key === key; })[0];
       if (hit) hit.qty = Math.min(MAX_QTY, hit.qty + (qty || 1));
-      else lines.push({ key: key, id: id, qty: Math.min(MAX_QTY, qty || 1), options: options });
-      cart.save(lines);
-      A.track('AddToCart', { items: [{ id: p.id, name: p.name, price: A.variant ? A.variant(p, options).price : p.price, brand: p.brand, qty: qty || 1 }] });
+      else lines.push(seller ? { key: key, id: id, qty: Math.min(MAX_QTY, qty || 1), options: {}, seller: seller } : { key: key, id: id, qty: Math.min(MAX_QTY, qty || 1), options: options });
+      var keep = scope; scope = null; cart.save(lines); scope = keep;
+      A.track('AddToCart', { items: [{ id: p.id, name: p.name, price: seller ? offer.price : A.variant(p, options).price, brand: p.brand, qty: qty || 1 }] });
       return true;
     },
     /* a configured PC from the builder goes in as one line made of catalogue parts */
     addBuild: function (name, partIds) {
-      var parts = partIds.map(A.product).filter(Boolean);
-      if (!parts.length || parts.some(function (p) { return p.ask; })) return false;
-      var lines = cart.raw();
+      var parts = partIds.map(A.shopProduct).filter(Boolean);
+      if (parts.length !== partIds.length || parts.some(function (p) { return p.ask; })) return false;
+      var lines = cart.all();
       lines.push({ key: 'build-' + Date.now(), custom: true, name: name, parts: parts.map(function (p) { return p.id; }), qty: 1, price: parts.reduce(function (n, p) { return n + p.price; }, 0) });
-      cart.save(lines);
+      var keep = scope; scope = null; cart.save(lines); scope = keep;
       A.track('AddToCart', { items: [{ id: 'custom-build', name: name, price: parts.reduce(function (n, p) { return n + p.price; }, 0), qty: 1 }] });
       return true;
     },
@@ -605,8 +622,9 @@
     if (action === 'add-to-cart' && p) {
       e.preventDefault();
       if (p.ask) { window.location.href = A.productUrl(p) + '#ask'; return; }
-      if (p.options && p.options.length && !btn.hasAttribute('data-options')) { window.location.href = A.productUrl(p); return; }
-      if (cart.add(id, Number(btn.getAttribute('data-qty')) || 1)) A.toast(A.shortName(p) + ' added to your cart', { href: A.root + 'cart.html', linkText: 'View cart' });
+      var from = btn.getAttribute('data-seller');   /* a marketplace store's offer; no attribute = the cheapest offer */
+      if (!from && !p.seller && p.options && p.options.length && !btn.hasAttribute('data-options')) { window.location.href = A.productUrl(p); return; }
+      if (cart.add(id, Number(btn.getAttribute('data-qty')) || 1, undefined, from)) A.toast(A.shortName(p) + ' added to your cart', { href: A.root + 'cart.html', linkText: 'View cart' });
     } else if (action === 'wishlist' && p) {
       e.preventDefault();
       var on = A.wishlist.toggle(id);

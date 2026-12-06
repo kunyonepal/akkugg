@@ -17,19 +17,19 @@
   function boot() {
     if (!$('.builder-interface')) return;
     var build = A.store.get('build', {});
-    Object.keys(build).forEach(function (k) { if (!A.product(build[k])) delete build[k]; });
+    Object.keys(build).forEach(function (k) { if (!A.shopProduct(build[k])) delete build[k]; });
     /* a shared build: pc-builder.html#parts=id1,id2,... */
     var shared = /(?:^#|&)parts=([^&]+)/.exec(location.hash);
     if (shared) {
       var got = {};
-      decodeURIComponent(shared[1]).split(',').forEach(function (id) { var p = A.product(id.trim()); var s = p && SLOTS.filter(function (x) { return x.sub === p.subcategory; })[0]; if (s && !got[s.id]) got[s.id] = p.id; });
+      decodeURIComponent(shared[1]).split(',').forEach(function (id) { var p = A.shopProduct(id.trim()); var s = p && SLOTS.filter(function (x) { return x.sub === p.subcategory; })[0]; if (s && !got[s.id]) got[s.id] = p.id; });
       if (Object.keys(got).length) { build = got; A.store.set('build', build); setTimeout(function () { A.toast('Shared build loaded. Change any part you like.'); }, 300); }
       if (window.history.replaceState) window.history.replaceState(null, '', location.pathname + location.search);
     }
     var modal = $('#componentModal'), openSlot = null, modalBrand = 'all', lastFocus = null;
 
     function slot(id) { return SLOTS.filter(function (s) { return s.id === id; })[0]; }
-    function part(id) { return build[id] ? A.product(build[id]) : null; }
+    function part(id) { return build[id] ? A.shopProduct(build[id]) : null; }
     function save() { A.store.set('build', build); }
 
     /* compatibility: CPU socket vs board, memory type vs board */
@@ -88,7 +88,7 @@
 
     /* ---------- modal ---------- */
     function options(s) {
-      var list = A.productsIn('components', s.sub).slice();
+      var list = A.productsIn('components', s.sub).map(function (p) { return A.shopProduct(p.id); }).filter(Boolean);
       var sort = $('#modalSort').value;
       if (sort === 'price-low') list.sort(function (a, b) { return a.price - b.price; });
       else if (sort === 'price-high') list.sort(function (a, b) { return b.price - a.price; });
@@ -132,7 +132,7 @@
       if (e.target.closest('[data-close-modal]')) { close(); return; }
       var pick = e.target.closest('[data-pick]');
       if (pick && openSlot) {
-        var p = A.product(pick.getAttribute('data-pick'));
+        var p = A.shopProduct(pick.getAttribute('data-pick'));
         build[openSlot] = p.id; save(); render(); close();
         if (!customized) { customized = true; A.track('CustomizeProduct', { value: 0, label: 'pc-builder', items: [{ id: p.id, name: p.name, price: p.ask ? 0 : p.price }] }); }   // once per visit
         var issues = problems();
@@ -142,7 +142,7 @@
       var pre = e.target.closest('[data-load-preset]');
       if (pre) {
         var preset = (A.catalog.builderPresets || []).filter(function (x) { return x.id === pre.getAttribute('data-load-preset'); })[0];
-        if (preset) { build = {}; Object.keys(preset.parts).forEach(function (k) { if (A.product(preset.parts[k])) build[k] = preset.parts[k]; }); save(); render(); switchTab('custom'); A.toast(preset.name + ' loaded. Swap any part you like.'); }
+        if (preset) { build = {}; Object.keys(preset.parts).forEach(function (k) { if (A.shopProduct(preset.parts[k])) build[k] = preset.parts[k]; }); save(); render(); switchTab('custom'); A.toast(preset.name + ' loaded. Swap any part you like.'); }
         return;
       }
       if (e.target.closest('[data-start-fresh]')) { build = {}; save(); render(); switchTab('custom'); }

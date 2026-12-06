@@ -6,6 +6,12 @@
     var form = $('#checkoutForm');
     if (!form) return;
     var empty = $('#checkoutEmpty');
+    /* marketplace: this checkout is for one store's items (?store=<id>, "akku" = the shop itself; else the first store in the cart) */
+    var want = new URLSearchParams(window.location.search).get('store'), inCart = A.cart.stores();
+    var sid = want === null ? (inCart[0] ? inCart[0].id : '') : (want === 'akku' ? '' : want);
+    if (inCart.length && !inCart.some(function (s) { return s.id === sid; })) sid = inCart[0].id;
+    A.cart.scopeTo(sid);
+    var shop = sid ? A.seller(sid) : null;
     var lines = A.cart.lines();
     if (!lines.length) { form.hidden = true; empty.hidden = false; return; }
     form.hidden = false;
@@ -18,21 +24,21 @@
     var api = !!A.site.backend, coupon = null;
     if (api) A.session().then(function (c) { if (c) fill({ fullName: c.name, email: c.email, phone: c.phone, street: c.address.street, city: c.address.city, province: c.address.province, landmark: c.address.landmark }); });
     function serverItems() {
-      return A.cart.lines().map(function (l) { return l.custom ? { build: { name: l.name, parts: l.parts }, qty: l.qty } : { id: l.id, qty: l.qty, options: l.options || {} }; });
+      return A.cart.lines().map(function (l) { return l.custom ? { build: { name: l.name, parts: l.parts }, qty: l.qty } : l.seller ? { id: l.id, qty: l.qty, seller: l.seller } : { id: l.id, qty: l.qty, options: l.options || {} }; });
     }
 
     function method() { var r = $('input[name="delivery"]:checked', form); return r ? r.value : A.deliveryAreas()[0].id; }
     function render() {
       lines = A.cart.lines();
       if (!lines.length) { if (!busy) window.location.href = A.root + 'cart.html'; return; }
-      var count = A.cart.count(), subtotal = A.cart.subtotal(), q = A.deliveryQuote(subtotal, method());
-      var grp = A.me && A.me.group && A.me.group.discount > 0 ? Math.floor(subtotal * Math.min(90, A.me.group.discount) / 100) : 0;
+      var count = lines.reduce(function (n, l) { return n + l.qty; }, 0), subtotal = A.cart.subtotal(), q = A.deliveryQuote(subtotal, method());
+      var grp = !shop && A.me && A.me.group && A.me.group.discount > 0 ? Math.floor(subtotal * Math.min(90, A.me.group.discount) / 100) : 0;
       var discount = grp + (coupon && coupon.ok ? coupon.discount : 0);
       if (coupon && coupon.ok && coupon.freeDelivery && method() !== 'pickup') q = { fee: 0, label: 'FREE' };
       var dr = $('[data-co-discount-row]');
       if (dr) { dr.hidden = !discount; $('[data-co-coupon]', dr).textContent = [grp ? '(' + A.me.group.name + ' price, ' + A.me.group.discount + '%)' : '', coupon && coupon.ok ? '(' + coupon.code + ')' : ''].filter(Boolean).join(' '); $('[data-co-discount]', dr).textContent = '− ' + A.money(discount); }
       var cr = $('[data-credit]', form), totalNow = Math.max(0, subtotal - discount + (q.fee || 0));
-      if (cr) { cr.hidden = !(api && A.me && A.me.credit > 0); }
+      if (cr) { cr.hidden = !(api && !shop && A.me && A.me.credit > 0); }
       var crAmt = cr && !cr.hidden && form.elements.useCredit && form.elements.useCredit.checked ? Math.min(A.me.credit, totalNow) : 0, cn = $('[data-co-credit-note]');
       if (cn) { cn.hidden = !crAmt; cn.textContent = crAmt ? 'Store credit pays ' + A.money(crAmt) + (crAmt >= totalNow ? ', so there is nothing more to pay.' : '; ' + A.money(totalNow - crAmt) + ' is left to pay.') : ''; }
       if (cr && !cr.hidden) { $('[data-credit-amount]', cr).textContent = A.money(Math.min(A.me.credit, totalNow)) + (A.me.credit >= totalNow ? ' (pays the whole order)' : ' of ' + A.money(A.me.credit)); }
@@ -60,6 +66,25 @@
       $$('input, select', addr).forEach(function (el) { if (el.hasAttribute('data-was-required') || el.required) { el.setAttribute('data-was-required', ''); el.required = !pickup; } });
       $('[data-pay-step]').textContent = pickup ? '3' : '4';
       A.refresh(form);
+    }
+
+    /* a marketplace store's order: the store's own way of being paid and delivering; no coupons, store credit or part payment */
+    if (shop) {
+      var others = inCart.length - 1, sn = $('[data-co-store]', form);
+      sn.hidden = false;
+      sn.innerHTML = '<i class="fas fa-store"></i><div><strong>Sold by <a href="' + A.storeUrl(shop.id) + '">' + A.esc(shop.name) + '</a></strong><p>' +
+        (shop.deliver === 'seller' ? A.esc(shop.name) + ' delivers this order itself. ' : A.esc(A.site.brand.name) + ' delivers this order. ') +
+        (shop.pay === 'seller' ? 'You pay the store in cash when it arrives. ' : shop.deliver === 'seller' ? 'Pay ' + A.esc(A.site.brand.name) + ' online, or pay the store in cash when it arrives. ' : 'You pay ' + A.esc(A.site.brand.name) + '. ') +
+        'Coupons and store credit do not apply to orders from other stores.' + (others > 0 ? ' Your items from ' + (others === 1 ? 'the other store stay' : 'other stores stay') + ' in your cart.' : '') + '</p></div>';
+      if (shop.pay === 'seller') $$('input[name="payment"]', form).forEach(function (r) { if (r.value !== 'cod') { r.checked = false; r.disabled = true; r.closest('label').hidden = true; } });
+      if (shop.deliver === 'seller') $$('input[name="delivery"][value="pickup"]', form).forEach(function (r) { r.checked = false; r.disabled = true; r.closest('label').hidden = true; });
+      var firstPay = $$('input[name="payment"]', form).filter(function (r) { return !r.disabled; })[0];
+      if (firstPay && !$('input[name="payment"]:checked', form)) { firstPay.checked = true; firstPay.closest('label').classList.add('selected'); }
+      if (!firstPay) { sn.querySelector('p').textContent += ' Cash on delivery is not available right now, so this store cannot take orders here. Please contact us.'; }
+      var cb = $('[data-coupon-box]'); if (cb) cb.hidden = true;
+    } else if (inCart.length > 1) {
+      var on = $('[data-co-store]', form); on.hidden = false;
+      on.innerHTML = '<i class="fas fa-store"></i><div><strong>This order: items sold by ' + A.esc(A.site.brand.name) + '</strong><p>Your items from other stores stay in your cart. Each store is a separate order.</p></div>';
     }
 
     /* coupon (checked by the server) */
@@ -198,6 +223,7 @@
     var depositBox = $('[data-deposit]', form);
     function updateDeposit() {
       if (!depositBox) return;
+      if (shop) { depositBox.hidden = true; return; }
       var dp = A.site.payments.deposit || {}, payId = ($('input[name="payment"]:checked', form) || {}).value, tEl = $('[data-co-total]'), total = Number(tEl && tEl.getAttribute('data-price')) || A.cart.subtotal();
       var credit = form.elements.useCredit && form.elements.useCredit.checked && !$('[data-credit]', form).hidden;   /* part payment is not combined with store credit */
       depositBox.hidden = !api || payId === 'cod' || !payId || credit || total < (Number(dp.minTotal) || 0);

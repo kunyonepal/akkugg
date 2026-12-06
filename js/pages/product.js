@@ -85,8 +85,17 @@
     $$('[data-buy]').forEach(function (b) {
       b.addEventListener('click', function () {
         if (!A.cart.add(p.id, getQty(), options)) { A.toast('This item is not available right now.', { type: 'error' }); return; }
-        if (b.getAttribute('data-buy') === 'now') { window.location.href = A.root + 'checkout.html'; return; }
+        if (b.getAttribute('data-buy') === 'now') { window.location.href = A.root + 'checkout.html' + (p.seller || A.cart.stores().length > 1 ? '?store=' + encodeURIComponent(p.seller || 'akku') : ''); return; }
         A.toast(A.shortName(p) + ' added to your cart', { href: A.root + 'cart.html', linkText: 'View cart' });
+      });
+    });
+
+    /* marketplace: "Add" beside one store's price puts that store's offer in the cart */
+    $$('[data-buy-offer]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var from = b.getAttribute('data-buy-offer') === 'akku' ? '' : b.getAttribute('data-buy-offer');
+        if (!A.cart.add(p.id, 1, from ? undefined : options, from)) { A.toast('This store does not have it right now.', { type: 'error' }); return; }
+        A.toast(A.shortName(p) + ' from ' + A.sellerName(from) + ' added to your cart', { href: A.root + 'cart.html', linkText: 'View cart' });
       });
     });
 
