@@ -904,3 +904,40 @@ section.container.akku-emi-page { max-width: 980px; }
 .akku-seller-offers { min-width: 860px; }
 .akku-seller-prod span { min-width: 0; line-height: 1.5; }
 .akku-sell-page > h2, .akku-stores-page > h2 { margin: 30px 0 12px; font-size: clamp(20px, 2.4vw, 26px); }
+
+/* ================================================================ timed deals, pre-orders, price alerts (8 Dec 2026) */
+.product-deal, .akku-deal-line { display: flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 600; color: #fdba74; margin: 0 0 8px; }
+.product-deal i, .akku-deal-line i { color: var(--akku-orange); }
+.product-deal [data-deal-left], .akku-deal-line [data-deal-left] { font-variant-numeric: tabular-nums; color: #fff; }
+.product-deal.is-urgent, .akku-deal-line.is-urgent { color: #fca5a5; }
+.product-deal.is-soon, .akku-deal-line.is-soon { color: #93c5fd; }
+.product-deal.is-over, .akku-deal-line.is-over { color: var(--text-secondary); font-weight: 500; }
+.akku-deal-line { font-size: 14px; margin: 10px 0 0; padding: 8px 12px; border-radius: 10px; background: rgba(255,107,0,.1); border: 1px solid rgba(255,107,0,.35); }
+.deal-card__timer { margin: 8px 0 0; }
+.akku-timed-deals .flash-deals__header p { margin: 4px 0 0; font-size: 14px; }
+.akku-preorder-note { margin: 12px 0 0; padding: 10px 12px; border-radius: 10px; background: rgba(96,165,250,.1); border: 1px solid rgba(96,165,250,.35); font-size: 13.5px; color: var(--text-secondary); }
+.akku-preorder-note i { color: #93c5fd; margin-right: 4px; }
+.akku-preorder-note strong { color: #fff; }
+.akku-price-alert { margin-top: 12px; font-size: 14px; }
+.akku-price-alert summary { cursor: pointer; color: var(--text-secondary); list-style: none; padding: 6px 0; }
+.akku-price-alert summary::-webkit-details-marker { display: none; }
+.akku-price-alert summary:hover, .akku-price-alert[open] summary { color: #fff; }
+.akku-price-alert summary i { color: var(--akku-orange); margin-right: 4px; }
+.akku-price-alert .akku-stock-alert { margin-top: 6px; }
+/* exchange (trade-in) */
+.akku-exchange-link { margin: 12px 0 0; font-size: 14px; color: var(--text-secondary); }
+.akku-exchange-link i { color: var(--akku-orange); margin-right: 4px; }
+.akku-exchange-link a { color: #fff; text-decoration: underline; }
+.akku-exchange-form select { width: 100%; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); border-radius: 10px; color: #fff; padding: 10px 12px; font: inherit; min-height: 44px; }
+.akku-exchange-form select option { color: #111; }
+.akku-exchange-checks { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 14px 0 4px; }
+.akku-exchange-want { margin: 0 0 14px; padding: 10px 12px; border-radius: 10px; background: rgba(255,255,255,.05); font-size: 14px; }
+.akku-exchange-want a { color: #fff; text-decoration: underline; }
+.akku-exchange-want i { color: var(--akku-orange); margin-right: 4px; }
+.akku-exchange-form .akku-form-msg.is-ok { color: #86efac; } .akku-exchange-form .akku-form-msg.is-error { color: #fca5a5; }
+.akku-install { display: inline-flex; align-items: center; gap: 8px; margin: 16px 0 0; padding: 10px 16px; border-radius: 10px; border: 1px solid var(--akku-line); background: rgba(255,255,255,.05); color: #fff; font: inherit; font-size: 14px; cursor: pointer; min-height: 44px; }
+.akku-install:hover { border-color: var(--akku-red); }
+.akku-timed-deals .products-main { padding: 0; margin: 0; width: 100%; max-width: none; display: block; }
+.akku-timed-deals .products-main .product-grid { margin-bottom: 8px; }
+@media (min-width: 1200px) { .akku-timed-deals .products-main .product-grid { grid-template-columns: repeat(4, 1fr); } }
+.akku-exchange-link { margin-bottom: 14px; }

@@ -182,7 +182,7 @@
         var b = $('#placeOrderBtn'); b.disabled = true; b.innerHTML = '<i class="fas fa-spinner fa-spin"></i> ' + (pay.id === 'cod' ? 'Placing order...' : 'Opening ' + A.esc(pay.name) + '...');
         var plan = ($('input[name="payPlan"]:checked', form) || {}).value === 'deposit' && depositBox && !depositBox.hidden ? 'deposit' : 'full';
         A.track('AddPaymentInfo', { value: subtotal, label: pay.name, items: A.cart.lines().map(function (l) { return { id: l.custom ? 'custom-build' : l.id, name: l.name, price: l.price, qty: l.qty }; }) });
-        A.api('POST', 'orders', { items: serverItems(), customer: customer, delivery: { method: m }, payment: { id: pay.id, plan: plan }, coupon: coupon && coupon.ok ? coupon.code : '', note: get('note'),
+        A.api('POST', 'orders', { items: serverItems(), expectSubtotal: A.cart.lines().some(function (l) { return l.custom; }) ? 0 : subtotal, customer: customer, delivery: { method: m }, payment: { id: pay.id, plan: plan }, coupon: coupon && coupon.ok ? coupon.code : '', note: get('note'),
           attribution: A.attribution(), analytics: A.trackingIds(), adConsent: A.adConsent(), useCredit: !!(form.elements.useCredit && form.elements.useCredit.checked && !$('[data-credit]', form).hidden) })
           .then(function (res) {
             var o = res.order; o.key = res.key; o.mode = 'api';
@@ -192,6 +192,7 @@
             A.goPay(res.next, page);
           }, function (err) {
             busy = false; b.disabled = false; b.innerHTML = '<i class="fas fa-check"></i> Place Order';
+            if (err.data && err.data.code === 'price') { A.toast(err.message, { type: 'error', duration: 9000 }); setTimeout(function () { window.location.href = A.root + 'cart.html?fresh=' + Date.now(); }, 3500); return; }
             if (err.data && err.data.fields) A.formErrors(form, err, { fullName: 'fullName', coupon: 'couponCode' });
             else A.toast(err.message, { type: 'error', duration: 9000, href: err.status === 409 ? A.root + 'cart.html' : '', linkText: err.status === 409 ? 'Review cart' : '' });
           });

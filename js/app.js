@@ -849,15 +849,57 @@
         var v = f.elements.contact.value.trim(), email = v.indexOf('@') > 0, pr = A.product(f.getAttribute('data-pid'));
         if (!v || (email ? !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) : !A.validPhone(v))) { formMsg(f, 'Enter your phone number (98XXXXXXXX) or email.'); f.elements.contact.focus(); return; }
         if (!A.site.backend) {
-          var link = A.whatsappLink('Hi ' + A.site.brand.name + ', please tell me when ' + (pr ? pr.name : 'this product') + ' is back in stock.\n' + location.href);
+          var kind = f.getAttribute('data-alert-kind') === 'price';
+          var link = A.whatsappLink('Hi ' + A.site.brand.name + ', please tell me ' + (kind ? 'if the price of ' + (pr ? pr.name : 'this product') + ' drops.' : 'when ' + (pr ? pr.name : 'this product') + ' is back in stock.') + '\n' + location.href);
           if (link) { window.open(link, '_blank', 'noopener'); formMsg(f, 'WhatsApp opened with your request.', true); } else formMsg(f, 'Stock alerts are not connected yet. Please call us.');
           return;
         }
         var b = $('[type="submit"]', f); b.disabled = true;
-        A.api('POST', 'stock-alerts', { productId: f.getAttribute('data-pid'), email: email ? v : '', phone: email ? '' : v })
+        A.api('POST', 'stock-alerts', { productId: f.getAttribute('data-pid'), kind: f.getAttribute('data-alert-kind') || 'stock', email: email ? v : '', phone: email ? '' : v })
           .then(function (r) { formMsg(f, r.message, true); f.elements.contact.value = ''; }, function (err) { formMsg(f, err.message); })
           .then(function () { b.disabled = false; });
       }
+    });
+  }
+
+  /* ------------------------------------------------------------------ timed deals: keep the countdowns ticking
+     The end time is real (the server prices orders by the clock). When a deal on this page ends or starts, the page is
+     loaded again once so it shows the price that will be charged. */
+  function initDeals() {
+    var reloaded = false;
+    function tick() {
+      var now = Date.now(), flip = false;
+      $$('[data-deal-ends], [data-deal-starts]').forEach(function (el) {
+        var ends = el.getAttribute('data-deal-ends'), left = A.timeLeft(ends || el.getAttribute('data-deal-starts'), now), out = $('[data-deal-left]', el);
+        if (!out || el.classList.contains('is-over')) return;
+        if (left) { out.textContent = 'in ' + left; el.classList.toggle('is-urgent', !!ends && Date.parse(ends) - now < 3600e3); }
+        else { el.classList.add('is-over'); el.innerHTML = '<i class="fas fa-rotate"></i> ' + (ends ? 'This deal has ended.' : 'This deal has started.') + ' Reload for the current price.'; flip = true; }
+      });
+      if (flip && !reloaded && A.site.backend) {
+        reloaded = true;
+        var key = 'dealReload:' + location.pathname, last = Number(store.get(key, 0));
+        if (now - last > 5 * 60e3) setTimeout(function () { store.set(key, Date.now()); location.reload(); }, 45e3);
+      }
+    }
+    if ($$('[data-deal-ends], [data-deal-starts]').length) tick();
+    setInterval(tick, 1000);
+  }
+
+  /* ------------------------------------------------------------------ installable app ("Add to Home Screen")
+     The service worker only shows an "offline" page when a page cannot be loaded. Where the browser offers to install the
+     shop as an app, an "Install app" button appears in the footer. */
+  function initApp() {
+    if (!doc.querySelector('link[rel="manifest"]') || !('serviceWorker' in navigator)) return;
+    var local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+    if (location.protocol !== 'https:' && !local) return;
+    try { navigator.serviceWorker.register(A.root + 'sw.js').catch(function () {}); } catch (e) { return; }
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      var foot = doc.querySelector('footer .container') || doc.querySelector('footer');
+      if (!foot || doc.querySelector('.akku-install')) return;
+      var b = doc.createElement('button'); b.type = 'button'; b.className = 'akku-install'; b.innerHTML = '<i class="fas fa-mobile-screen"></i> Install the ' + A.esc(A.site.brand.name) + ' app';
+      b.addEventListener('click', function () { e.prompt(); b.remove(); });
+      foot.appendChild(b);
     });
   }
 
@@ -898,7 +940,7 @@
 
   /* ------------------------------------------------------------------ boot */
   function boot() {
-    initHeader(); initSettings(); initSearch(); initNewsletter(); initForms(); initPromo(); initWhatsAppButton();
+    initHeader(); initSettings(); initSearch(); initNewsletter(); initForms(); initPromo(); initWhatsAppButton(); initDeals(); initApp();
     var dayIn = $('[data-booking-form] [name="day"]');
     if (dayIn) { var t0 = new Date(Date.now() + 345 * 60000), days = (A.site.servicing && A.site.servicing.daysAhead) || 30; dayIn.min = t0.toISOString().slice(0, 10); dayIn.max = new Date(t0.getTime() + days * 864e5).toISOString().slice(0, 10); }
     A.initCarousels(); initScrollers(); initCountdowns(); initPrivacyBits();

@@ -41,6 +41,47 @@
   A.deals = function () {
     return A.catalog.products.filter(function (p) { return A.discount(p) > 0; });
   };
+
+  /* ---------- timed deals (8 Dec 2026): a product's `deal` = { price, starts, ends } with real times.
+     While it runs, the deal price is the price and the usual price is shown struck through; the server prices orders
+     by the clock, so a countdown on the page is always true. Not for products with options, "ask for price" or coming soon. */
+  A.dealState = function (p, now) {
+    var d = p && p.deal; if (!d || !(d.price > 0) || !d.ends) return '';
+    var s = d.starts ? Date.parse(d.starts) : 0, e = Date.parse(d.ends); now = now || Date.now();
+    if (!isFinite(e) || !isFinite(s)) return '';
+    return now >= e ? 'over' : now < s ? 'soon' : 'on';
+  };
+  /* turns a stored product into the product as it sells right now (changes and returns p; safe to call twice) */
+  A.applyDeal = function (p, now) {
+    if (!p || p.dealEnds || p.dealStarts) return p;
+    var st = A.dealState(p, now);
+    if (!st || st === 'over' || p.ask || p.upcoming || (p.options || []).length || p.deal.price >= p.price) { if (p) delete p.deal; return p; }
+    if (st === 'on') { p.oldPrice = p.price; p.price = p.deal.price; p.dealEnds = p.deal.ends; }
+    else p.dealStarts = p.deal.starts;
+    return p;
+  };
+  A.timedDeals = function () { return A.catalog.products.filter(function (p) { return p.dealEnds; }).sort(function (a, b) { return a.dealEnds < b.dealEnds ? -1 : 1; }); };
+  A.comingDeals = function () { return A.catalog.products.filter(function (p) { return p.dealStarts && p.deal; }).sort(function (a, b) { return a.dealStarts < b.dealStarts ? -1 : 1; }); };
+  /* "2d 4h", "5h 12m", "12m 30s" until an ISO time; '' when it has passed */
+  A.timeLeft = function (iso, now) {
+    var s = Math.floor((Date.parse(iso) - (now || Date.now())) / 1000); if (!(s > 0)) return '';
+    var d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60);
+    return d ? d + 'd ' + h + 'h' : h ? h + 'h ' + m + 'm' : m + 'm ' + (s % 60) + 's';
+  };
+  /* a date and time in Nepal time, the same in the build and in every browser: "12 Dec, 8:00 PM" */
+  A.nepalTime = function (iso) {
+    var t = Date.parse(iso); if (!isFinite(t)) return '';
+    var d = new Date(t + 345 * 60000), h = d.getUTCHours(), m = d.getUTCMinutes();
+    return d.getUTCDate() + ' ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][d.getUTCMonth()] + ', ' + (h % 12 || 12) + ':' + (m < 10 ? '0' : '') + m + ' ' + (h < 12 ? 'AM' : 'PM');
+  };
+  /* the countdown line for a card or the product page; js/app.js keeps the time ticking */
+  A.dealLine = function (p, cls) {
+    if (p.dealEnds) return '<div class="' + (cls || 'product-deal') + '" data-deal-ends="' + A.esc(p.dealEnds) + '"><i class="fas fa-bolt"></i> Deal ends <span data-deal-left>' + A.esc(A.nepalTime(p.dealEnds)) + '</span></div>';
+    if (p.dealStarts && p.deal) return '<div class="' + (cls || 'product-deal') + ' is-soon" data-deal-starts="' + A.esc(p.dealStarts) + '"><i class="fas fa-clock"></i> ' + A.money(p.deal.price, 'NPR') + ' starts <span data-deal-left>' + A.esc(A.nepalTime(p.dealStarts)) + '</span></div>';
+    return '';
+  };
+  /* coming soon and open for pre-orders */
+  A.preorder = function (p) { return !!(p && p.upcoming && p.preorder && !p.ask); };
   A.icon = function (p) {
     var s = A.subcategory(p.subcategory), c = A.category(p.category);
     return (s && s.icon) || (c && c.icon) || 'fa-box';
@@ -291,7 +332,7 @@
   R.topSellingCard = function (p) {
     var d = A.discount(p);
     return '<a href="' + A.productUrl(p) + '" class="top-selling__card" data-pid="' + p.id + '">' +
-      (p.upcoming ? '<div class="top-selling__badge top-selling__badge--soon">' + (p.expected ? A.esc(p.expected) : 'Soon') + '</div>' : d ? '<div class="top-selling__badge">-' + d + '%</div>' : '') +
+      (p.upcoming ? '<div class="top-selling__badge top-selling__badge--soon">' + (A.preorder(p) ? 'Pre-order' : p.expected ? A.esc(p.expected) : 'Soon') + '</div>' : d ? '<div class="top-selling__badge">-' + d + '%</div>' : '') +
       '<div class="top-selling__image ' + A.mediaClass(p) + '">' + A.media(p, 400, 400) + '</div>' +
       '<div class="top-selling__info"><p class="top-selling__category">' + A.esc(A.categoryName(p)) + '</p>' +
         '<h3 class="top-selling__product-title">' + A.esc(A.shortName(p)) + '</h3>' +
@@ -321,7 +362,7 @@
       '</div></a>';
   };
   R.stockPill = function (p) {
-    return p.upcoming ? '<span class="badge-btn badge-btn--muted">Coming soon</span>' : p.stock === 'out' ? '<span class="badge-btn badge-btn--muted">Out of stock</span>' : '<span class="badge-btn badge-btn--primary">' + (p.stock === 'low' ? 'Few left' : 'In stock') + '</span>';
+    return p.upcoming ? '<span class="badge-btn badge-btn--muted">' + (A.preorder(p) ? 'Pre-order' : 'Coming soon') + '</span>' : p.stock === 'out' ? '<span class="badge-btn badge-btn--muted">Out of stock</span>' : '<span class="badge-btn badge-btn--primary">' + (p.stock === 'low' ? 'Few left' : 'In stock') + '</span>';
   };
 
   /* Home: featured sidebar row */
@@ -339,7 +380,7 @@
     var icons = p.chipIcons || cat.chipIcons || [];
     var badges = (p.offer ? '<span class="badge badge-offer">' + A.esc(p.offer) + '</span>' : '') +
       (p.badges || []).slice(0, p.offer || (p.gifts || []).length ? 1 : 6).map(function (b) { var def = BADGES[b]; return def ? '<span class="badge ' + def[0] + '">' + def[1] + '</span>' : ''; }).join('') +
-      (d ? '<span class="badge badge-discount">-' + d + '%</span>' : '') + (p.upcoming ? '<span class="badge badge-soon">Coming soon</span>' : p.stock === 'out' ? '<span class="badge badge-out">Sold out</span>' : '') +
+      (d ? '<span class="badge badge-discount">-' + d + '%</span>' : '') + (p.upcoming ? '<span class="badge badge-soon">' + (A.preorder(p) ? 'Pre-order' : 'Coming soon') + '</span>' : p.stock === 'out' ? '<span class="badge badge-out">Sold out</span>' : '') +
       ((p.gifts || []).length ? '<span class="badge badge-gift"><i class="fas fa-gift"></i> Free gift</span>' : '');
     var emi = A.emi.from(p);
     var chips = (p.chips || []).slice(0, 3).map(function (c, i) { return '<span>' + (icons[i] ? '<i class="fas ' + icons[i] + '"></i> ' : '') + A.esc(c) + '</span>'; }).join('');
@@ -363,9 +404,10 @@
         (chips ? '<div class="product-specs">' + chips + '</div>' : '') +
         '<div class="product-price">' + R.prices(p, 'price-current', 'price-original') + '</div>' +
         (emi ? '<div class="product-emi">EMI from <strong data-price="' + emi.quote.monthly + '">' + A.money(emi.quote.monthly, 'NPR') + '</strong>/month</div>' : '') +
+        A.dealLine(p) +
         (p.offers && !p.upcoming ? '<div class="product-seller"><i class="fas fa-store"></i> ' + A.esc(A.sellerName(p.seller)) + (p.offers.length > 1 ? ' &middot; best of ' + p.offers.length + ' stores' : '') + '</div>' : '') +
-        (p.upcoming ? '<a class="product-card__cart product-card__cart--soon" href="' + A.productUrl(p) + '#notify"><i class="fas fa-bell"></i> ' + (p.expected ? 'Expected ' + A.esc(p.expected) : 'Tell me when it arrives') + '</a>' :
-        '<button type="button" class="product-card__cart" data-action="add-to-cart" data-pid="' + p.id + '"' + (p.seller ? ' data-seller="' + A.esc(p.seller) + '"' : '') + (p.stock === 'out' && !p.ask ? ' disabled' : '') + '><i class="fas ' + (p.ask ? 'fa-comment-dollar' : 'fa-shopping-cart') + '"></i> ' + (p.ask ? 'Ask for price' : p.stock === 'out' ? 'Sold out' : 'Add to Cart') + '</button>') +
+        (p.upcoming && !A.preorder(p) ? '<a class="product-card__cart product-card__cart--soon" href="' + A.productUrl(p) + '#notify"><i class="fas fa-bell"></i> ' + (p.expected ? 'Expected ' + A.esc(p.expected) : 'Tell me when it arrives') + '</a>' :
+        '<button type="button" class="product-card__cart" data-action="add-to-cart" data-pid="' + p.id + '"' + (p.seller ? ' data-seller="' + A.esc(p.seller) + '"' : '') + (p.stock === 'out' && !p.ask ? ' disabled' : '') + '><i class="fas ' + (p.ask ? 'fa-comment-dollar' : 'fa-shopping-cart') + '"></i> ' + (p.ask ? 'Ask for price' : p.stock === 'out' ? 'Sold out' : A.preorder(p) ? 'Pre-order' : 'Add to Cart') + '</button>') +
       '</div></div>';
   };
 
