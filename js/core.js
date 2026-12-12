@@ -64,7 +64,9 @@
   A.comingDeals = function () { return A.catalog.products.filter(function (p) { return p.dealStarts && p.deal; }).sort(function (a, b) { return a.dealStarts < b.dealStarts ? -1 : 1; }); };
   /* "2d 4h", "5h 12m", "12m 30s" until an ISO time; '' when it has passed */
   A.timeLeft = function (iso, now) {
-    var s = Math.floor((Date.parse(iso) - (now || Date.now())) / 1000); if (!(s > 0)) return '';
+    /* rounded up: the countdown reaches nothing at the end itself, never before it (an order placed while the page still
+       counts is priced as the page says; the server goes by the same clock) */
+    var s = Math.ceil((Date.parse(iso) - (now || Date.now())) / 1000); if (!(s > 0)) return '';
     var d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60);
     return d ? d + 'd ' + h + 'h' : h ? h + 'h ' + m + 'm' : m + 'm ' + (s % 60) + 's';
   };
@@ -375,6 +377,15 @@
   };
 
   /* Listing pages: product card (grid / list view) */
+  /* What a listing card can be filtered and sorted by. The card carries these as data- attributes; on long listing pages
+     the browser reads them straight from here for the cards that are not in the page yet (see pages/listing.js). */
+  A.cardData = function (p) {
+    var out = { pid: p.id, price: String(p.price), brand: String(p.brand), sub: String(p.subcategory), cat: String(p.category), discount: String(A.discount(p)), stock: String(p.stock),
+      'new': (p.badges || []).indexOf('new') !== -1 ? '1' : '0', rank: String(p.rank || 0) };
+    var f = A.facets(p);
+    Object.keys(f).forEach(function (k) { out['f-' + k] = String(f[k]); });
+    return out;
+  };
   R.listingCard = function (p) {
     var d = A.discount(p), cat = A.category(p.category) || {};
     var icons = p.chipIcons || cat.chipIcons || [];
@@ -384,10 +395,8 @@
       ((p.gifts || []).length ? '<span class="badge badge-gift"><i class="fas fa-gift"></i> Free gift</span>' : '');
     var emi = A.emi.from(p);
     var chips = (p.chips || []).slice(0, 3).map(function (c, i) { return '<span>' + (icons[i] ? '<i class="fas ' + icons[i] + '"></i> ' : '') + A.esc(c) + '</span>'; }).join('');
-    var data = ' data-pid="' + p.id + '" data-price="' + p.price + '" data-brand="' + A.esc(p.brand) + '" data-sub="' + p.subcategory + '" data-cat="' + p.category + '" data-discount="' + d + '" data-stock="' + p.stock + '"' +
-      ' data-new="' + ((p.badges || []).indexOf('new') !== -1 ? 1 : 0) + '" data-rank="' + (p.rank || 0) + '"';
-    var f = A.facets(p);
-    Object.keys(f).forEach(function (k) { data += ' data-f-' + k + '="' + A.esc(f[k]) + '"'; });
+    var cd = A.cardData(p), data = '';
+    Object.keys(cd).forEach(function (k) { data += ' data-' + k + '="' + A.esc(cd[k]) + '"'; });
     return '<div class="product-card"' + data + '>' +
       '<div class="product-image ' + A.mediaClass(p) + '">' +
         '<a href="' + A.productUrl(p) + '" class="product-image__link" tabindex="-1" aria-hidden="true">' + A.media(p, 400, 300) + '</a>' +

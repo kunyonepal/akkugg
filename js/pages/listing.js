@@ -8,7 +8,25 @@
     var mode = section.getAttribute('data-mode');
     var perPage = Number(section.getAttribute('data-per-page')) || 12;
     var grid = $('.product-grid', section);
-    var cards = $$('.product-card', grid);
+    /* A card is { id, get(key), el }. Cards written into the page read their values from the element. On a long list the
+       page holds only the first cards and names the rest (script[data-more]: their ids, or "*" for the whole catalogue);
+       those read their values from the catalogue and get an element only while they are shown. */
+    var cards = $$('.product-card', grid).map(function (el) { return { id: el.getAttribute('data-pid'), el: el, get: function (k) { return el.getAttribute('data-' + k); } }; });
+    (function () {
+      var more = $('script[data-more]', section), ids;
+      if (!more) return;
+      try { ids = JSON.parse(more.textContent); } catch (e) { return; }
+      if (ids === '*') ids = A.catalog.products.map(function (p) { return p.id; });
+      var have = {};
+      cards.forEach(function (c) { have[c.id] = true; });
+      (ids || []).forEach(function (id) {
+        var p = !have[id] && A.product(id), d;
+        if (!p) return;
+        have[id] = true;
+        cards.push({ id: id, p: p, el: null, get: function (k) { d = d || A.cardData(p); return d[k] === undefined ? null : d[k]; } });
+      });
+    })();
+    function makeCard(p) { var box = document.createElement('div'); box.innerHTML = A.render.listingCard(p); return box.firstChild; }
     var sidebar = $('#filtersSidebar');
     var sortSel = $('#sortBy');
     var info = $('.results-info', section);
@@ -31,35 +49,31 @@
       if (!hi && hi !== 0) hi = priceMax;
       return [Math.min(lo, hi), Math.max(lo, hi)];
     }
-    function cardValue(card, key) {
-      if (key === 'cat') return card.getAttribute('data-cat');
-      if (key === 'sub') return card.getAttribute('data-sub');
-      if (key === 'brand') return card.getAttribute('data-brand');
-      return card.getAttribute('data-' + key);
+    /* the filters as they stand, read from the page once per redraw (not once per card) */
+    var F = null;
+    function readFilters() {
+      var flags = checked('flags');
+      F = { sel: groups().filter(function (k) { return k !== 'price' && k !== 'flags'; }).map(function (k) { return [k, checked(k)]; }).filter(function (x) { return x[1].length; }),
+        price: priceBounds(), inStock: flags.indexOf('in-stock') !== -1, onSale: flags.indexOf('on-sale') !== -1 };
     }
     function matches(card, skip) {
-      if (searchSet && !searchSet[card.getAttribute('data-pid')]) return false;
-      var gs = groups();
-      for (var i = 0; i < gs.length; i++) {
-        var key = gs[i];
-        if (key === skip || key === 'price' || key === 'flags') continue;
-        var vals = checked(key);
-        if (vals.length && vals.indexOf(cardValue(card, key)) === -1) return false;
+      if (searchSet && !searchSet[card.id]) return false;
+      for (var i = 0; i < F.sel.length; i++) {
+        if (F.sel[i][0] !== skip && F.sel[i][1].indexOf(card.get(F.sel[i][0])) === -1) return false;
       }
       if (skip !== 'price') {
-        var b = priceBounds(), price = Number(card.getAttribute('data-price'));
-        if (price < b[0] || price > b[1]) return false;
+        var price = Number(card.get('price'));
+        if (price < F.price[0] || price > F.price[1]) return false;
       }
-      var flags = checked('flags');
-      if (flags.indexOf('in-stock') !== -1 && card.getAttribute('data-stock') === 'out') return false;
-      if (flags.indexOf('on-sale') !== -1 && !(Number(card.getAttribute('data-discount')) > 0)) return false;
+      if (F.inStock && card.get('stock') === 'out') return false;
+      if (F.onSale && !(Number(card.get('discount')) > 0)) return false;
       return true;
     }
     function sortCards(list) {
-      var n = function (c, k) { return Number(c.getAttribute('data-' + k)) || 0; };
+      var n = function (c, k) { return Number(c.get(k)) || 0; };
       var s = sortSel ? sortSel.value : 'popular';
       var cmp = {
-        relevance: function (a, b) { return (searchRank[a.getAttribute('data-pid')] || 0) - (searchRank[b.getAttribute('data-pid')] || 0); },
+        relevance: function (a, b) { return (searchRank[a.id] || 0) - (searchRank[b.id] || 0); },
         popular: function (a, b) { return n(b, 'rank') - n(a, 'rank'); },
         newest: function (a, b) { return n(b, 'new') - n(a, 'new') || n(b, 'rank') - n(a, 'rank'); },
         'price-low': function (a, b) { return n(a, 'price') - n(b, 'price'); },
@@ -74,11 +88,12 @@
       $$('.filter-group[data-filter]', sidebar).forEach(function (g) {
         var key = g.getAttribute('data-filter');
         if (key === 'price') return;
-        var base = cards.filter(function (c) { return matches(c, key === 'flags' ? null : key); });
+        var base = cards.filter(function (c) { return matches(c, key === 'flags' ? null : key); }), counts = {}, onSale = 0;
+        base.forEach(function (c) { if (key === 'flags') { if (Number(c.get('discount')) > 0) onSale++; } else { var v = c.get(key); counts[v] = (counts[v] || 0) + 1; } });
         $$('.filter-checkbox', g).forEach(function (label) {
           var input = $('input', label), count = $('.count', label), n;
-          if (key === 'flags') n = input.value === 'on-sale' ? base.filter(function (c) { return Number(c.getAttribute('data-discount')) > 0; }).length : null;
-          else n = base.filter(function (c) { return cardValue(c, key) === input.value; }).length;
+          if (key === 'flags') n = input.value === 'on-sale' ? onSale : null;
+          else n = counts[input.value] || 0;
           if (count && n !== null) count.textContent = '(' + n + ')';
           label.hidden = label.getAttribute('data-search-hidden') === '1' || (n === 0 && !input.checked);
         });
@@ -123,12 +138,22 @@
     function render(opts) {
       opts = opts || {};
       if (opts.reset) page = 1;
+      readFilters();
       var list = sortCards(cards.filter(function (c) { return matches(c); }));
       var total = list.length, pages = Math.max(1, Math.ceil(total / perPage));
       page = Math.min(Math.max(1, page), pages);
       var start = (page - 1) * perPage, slice = list.slice(start, start + perPage);
-      cards.forEach(function (c) { c.hidden = true; });
-      slice.forEach(function (c) { c.hidden = false; grid.appendChild(c); });
+      cards.forEach(function (c) {
+        if (!c.el) return;
+        if (c.p && slice.indexOf(c) === -1) { if (c.el.parentNode) c.el.parentNode.removeChild(c.el); c.el = null; }   // made here: taken out again when not shown
+        else c.el.hidden = true;
+      });
+      slice.forEach(function (c) {
+        var fresh = !c.el;
+        if (fresh) c.el = makeCard(c.p);
+        c.el.hidden = false; grid.appendChild(c.el);
+        if (fresh) A.refresh(c.el);   // currency, wishlist and compare marks, picture fallbacks
+      });
       if (info) info.innerHTML = total ? 'Showing <strong>' + (start + 1) + '-' + (start + slice.length) + '</strong> of <strong>' + total + '</strong> result' + (total === 1 ? '' : 's') : 'No results';
       $$('[data-result-count]').forEach(function (el) { el.textContent = total; });
       if (empty) empty.hidden = total > 0;
