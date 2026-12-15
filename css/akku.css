@@ -941,3 +941,190 @@ section.container.akku-emi-page { max-width: 980px; }
 .akku-timed-deals .products-main .product-grid { margin-bottom: 8px; }
 @media (min-width: 1200px) { .akku-timed-deals .products-main .product-grid { grid-template-columns: repeat(4, 1fr); } }
 .akku-exchange-link { margin-bottom: 14px; }
+
+/* ===================================================================== phones
+   One place for the small-screen layout, loaded after every page style sheet.
+   Phones get: search on its own row, two products per row, rows of chips and
+   tabs that scroll sideways instead of stacking, and a two-column footer. */
+@media (max-width: 576px) {
+  /* header: logo + icons on the first row, full-width search on the second */
+  .header__main { padding: 8px 0 10px; }
+  .header__main .container { flex-wrap: wrap; row-gap: 8px; }
+  .header__logo { order: 1; }
+  .header__actions { order: 2; margin-left: auto; }
+  .header__search { order: 3; flex: 1 0 100%; max-width: none; margin: 0; }
+  .header__search input { padding: 10px 52px 10px 14px; font-size: 16px; } /* 16px stops iOS zooming in on focus */
+  .header__search button { padding: 7px 14px; }
+
+  /* breadcrumbs: one line that scrolls */
+  .breadcrumb .container { flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .breadcrumb .container::-webkit-scrollbar { display: none; }
+  .breadcrumb .container > * { flex: 0 0 auto; white-space: nowrap; }
+  .breadcrumb .container > span:last-child { max-width: 60vw; overflow: hidden; text-overflow: ellipsis; }
+
+  /* product grids: two per row with smaller cards */
+  .products-main .product-grid:not(.list-view), .product-grid:not(.list-view) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .product-card .product-image { aspect-ratio: 1 / 1; height: auto; }
+  .product-card .product-content { padding: 10px; }
+  .product-card .product-category { font-size: 10px; margin-bottom: 4px; }
+  .product-card .product-title { font-size: 13px; line-height: 1.35; margin-bottom: 6px; }
+  .product-card .product-title a { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; white-space: normal; }
+  .product-card .product-specs { display: none; }
+  .product-card .product-price { flex-wrap: wrap; gap: 2px 6px; align-items: baseline; }
+  .product-card .price-current { font-size: 15px; }
+  .product-card .price-original { font-size: 11px; }
+  .product-card .product-badges { gap: 3px; top: 6px; left: 6px; }
+  .product-card .product-badges .badge { font-size: 9px; padding: 2px 6px; }
+  .product-card .product-actions { top: 6px; right: 6px; gap: 4px; }
+  .product-card .product-actions .action-btn { width: 30px; height: 30px; font-size: 12px; }
+  .product-card .product-card__cart, .product-card .product-content .btn-add-cart { margin-top: 8px; padding: 8px 6px; font-size: 11px; gap: 5px; white-space: normal; line-height: 1.25; text-align: center; min-height: 36px; }
+  .products-main .product-grid.list-view .product-card { grid-template-columns: 120px 1fr; gap: 10px; }
+  .products-main .product-grid.list-view .product-card .product-content { padding: 10px 10px 10px 0; }
+
+  /* home carousels: two cards per view, smaller pictures, arrows off (swipe and dots instead) */
+  .deal__image { height: 140px; }
+  .gaming-product__image { height: 150px; }
+  .deals-week__owl .owl-nav, .gaming-products__owl .owl-nav, .top-selling__owl .owl-nav { display: none; }
+
+  /* rows of chips and tabs: one line that scrolls sideways */
+  .faq-categories, .deal-filters-section .deal-categories__tabs, .deal-filters-section .quick-filters {
+    flex-direction: row; flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch; padding-bottom: 4px;
+  }
+  .faq-categories::-webkit-scrollbar, .deal-categories__tabs::-webkit-scrollbar, .quick-filters::-webkit-scrollbar { display: none; }
+  .faq-categories > *, .deal-categories__tabs > *, .quick-filters > * { flex: 0 0 auto; width: auto; white-space: nowrap; }
+  .faq-categories .category-btn { padding: 10px 14px; }
+
+  /* product page tabs in one row */
+  .product-tabs__header { flex-direction: row; }
+  .product-tabs__header .container { display: flex; gap: 6px; overflow-x: auto; padding: 0; max-width: none; scrollbar-width: none; }
+  .product-tabs__header .container::-webkit-scrollbar { display: none; }
+  .product-tabs__header .tab-btn { flex: 0 0 auto; white-space: nowrap; padding: 10px 14px; font-size: 14px; }
+
+  /* compare: two slots per row */
+  .comparison-container { padding: 0; }
+  .comparison-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px; padding: 12px; }
+  .compare-slot { min-height: 0; padding: 16px 10px; }
+  .compare-slot .add-icon { width: 52px; height: 52px; }
+  .compare-slot .add-icon i { font-size: 20px; }
+  .compare-slot .add-label { font-size: 14px; text-align: center; }
+  .compare-slot .search-box { width: 100%; }
+
+  /* PC builder: counters in a row, the parts list before the build preview */
+  .hero-stats { flex-direction: row; gap: 10px; justify-content: space-around; }
+  .hero-stats .stat-item { flex: 1; text-align: center; }
+  .hero-stats .stat-number { font-size: 1.4rem; }
+  .hero-stats .stat-label { font-size: .65rem; }
+  .builder-tab span { display: inline; }
+  .builder-tab { padding: 12px 10px; font-size: .85rem; gap: 6px; }
+  .builder-components { order: -1; }
+  .builder-preview { padding: 18px; }
+  .realtime-preview { max-height: 240px; }
+
+  /* home page: tighter gaps between sections, two-across tiles */
+  body[data-page="home"] #main > section:not(.hero) { padding-top: 22px; padding-bottom: 22px; }
+  .categories__owl .owl-nav { display: none; }
+  .gaming-essentials__menu { flex-direction: row !important; flex-wrap: nowrap; overflow-x: auto; padding: 8px 0; scrollbar-width: none; }
+  .gaming-essentials__menu::-webkit-scrollbar { display: none; }
+  .gaming-essentials__menu .nav-item { flex: 0 0 auto; }
+  .gaming-essentials__menu .menu__item, .gaming-essentials__menu .menu__item.active, .gaming-essentials__menu .menu__item:hover { width: auto; white-space: nowrap; padding: 10px 14px; }
+  .gaming-essentials__menu .menu__item.active::after { display: none; }
+  .gaming-essentials__menu .menu__item::before { top: auto; bottom: 0; width: 100%; height: 3px; }
+  .pc-components__column--left, .pc-components__column--right { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .pc-components__grid { gap: 10px; }
+  .component-card--large .component-card__content { padding: 12px; }
+  .component-card--large .component-card__title { font-size: 15px; }
+  .component-card--large .component-card__description { font-size: 11px; line-height: 1.35; }
+  .pc-parts-grid__container { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .pc-part-card, .pc-part-card--tall { min-height: 210px; padding: 14px; }
+  .pc-part-card__title, .pc-part-card--red .pc-part-card__title { font-size: 17px; margin-bottom: 6px; }
+  .pc-part-card__description { font-size: 11px; line-height: 1.35; }
+  .pc-part-card__image, .pc-part-card--tall .pc-part-card__image { max-height: 100px; }
+
+  .brands__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .brand__item { height: 64px; padding: 10px; }
+  .brand__item img { max-height: 34px; filter: grayscale(100%) brightness(.8); }
+
+  /* product page: the buy bar is one short row, and the page ends above it */
+  .mobile-sticky-cart { padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px)); }
+  .mobile-sticky-cart__content { flex-direction: row; gap: 10px; }
+  .mobile-sticky-cart .price-summary { flex-direction: column; align-items: flex-start; gap: 0; width: auto; flex: 0 0 auto; }
+  .mobile-sticky-cart .price-summary .current-price { font-size: 1.05rem; }
+  .mobile-sticky-cart .save-amount { font-size: .7rem; }
+  .mobile-sticky-cart .actions { flex: 1; gap: 8px; }
+  .mobile-sticky-cart .actions .btn { flex: 1; padding: 11px 8px; font-size: .78rem; gap: 6px; }
+
+  /* footer copyright on one centred block */
+  .footer-v2__copyright { display: block; text-align: center; line-height: 1.6; }
+  .footer-v2__copyright span { display: inline; }
+
+  /* categories hub: two cards per row */
+  .categories-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px !important; }
+  .category-card { padding: 16px 10px !important; }
+  .category-card__icon { width: 48px !important; height: 48px !important; font-size: 1.4rem !important; margin-bottom: 10px; }
+  .category-card__title { font-size: 15px !important; }
+  .category-card__description { font-size: 11px; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .category-card__badge { font-size: 9px; padding: 2px 7px; top: 6px; right: 6px; }
+  .categories-hub__header h1 { font-size: 1.7rem; }
+
+  /* about page: category cards two per row */
+  .values-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .value-card { padding: 18px 10px; border-radius: 14px; }
+  .value-card .value-icon-wrapper, .value-card .value-icon-wrapper .value-icon { width: 52px; height: 52px; margin-bottom: 10px; }
+  .value-card .value-icon-wrapper { margin: 0 auto 10px; }
+  .value-card .value-icon-wrapper .value-icon i { font-size: 1.3rem; }
+  .value-card h3 { font-size: 15px; margin-bottom: 6px; }
+  .value-card p { font-size: 11px; line-height: 1.4; margin: 0; }
+
+  /* policy pages: shorter contents list */
+  .legal-nav { gap: 2px; }
+  .legal-nav .nav-link { padding: 7px 12px; font-size: .88rem; }
+
+  /* deals page: two deals per row */
+  .deals-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .deal-card__image { aspect-ratio: 1 / 1; }
+  .deal-card__content { padding: 10px; }
+  .deal-card__content h3 { font-size: 13px; margin-bottom: 4px; white-space: normal; }
+  .deal-card__content .game-logo { font-size: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .deal-card__content p { display: none; }
+  .deal-card .price-row { margin-bottom: 8px; }
+  .deal-card .price-info { gap: 2px 6px; }
+  .deal-card .price-info .new-price { font-size: 15px; }
+  .deal-card .price-info .old-price { font-size: 11px; }
+  .deal-card .deal-progress { margin-bottom: 8px; }
+  .deal-card .grab-deal-btn { padding: 10px 6px; font-size: 11px; }
+  .deal-card .wishlist-btn { width: 30px; height: 30px; top: 6px; left: 6px; }
+  .deal-card .deal-badge { top: 6px; right: 6px; font-size: 10px; padding: 3px 7px; }
+
+  /* deals header: no "HOT DEALS" watermark behind the text */
+  .deals-header-right { display: none; }
+
+  /* footer: link groups two across */
+  .footer-v2__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; }
+  .footer-v2__grid > .footer-v2__column:first-child { grid-column: 1 / -1; }
+  .footer-v2__main { padding-top: 36px; padding-bottom: 28px; }
+}
+
+/* buttons that are links never get an underline */
+.btn-checkout, .btn-checkout:hover, .btn-start-shopping, .btn-start-shopping:hover { text-decoration: none; }
+.akku-checkout-empty .btn-start-shopping { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 14px 32px; border-radius: 12px; background: linear-gradient(135deg, #ED3237, #c82529); color: #fff; font-weight: 700; }
+/* notice at the top of a policy page keeps clear of the heading under it */
+.akku-notice--page { margin: 24px 0; }
+
+@media (max-width: 992px) { body[data-page="product"] { padding-bottom: 80px; } }
+
+/* empty cart: popular products as small cards (all screen sizes) */
+.recommended-products { margin-top: 40px; }
+.recommended-products > h2 { text-align: center; font-size: 1.4rem; margin-bottom: 18px; }
+.recommended-products > h2 i { color: #ed3237; }
+.recommended-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
+.recommended-item { background: #1a1214; border: 1px solid rgba(255,255,255,.08); border-radius: 14px; padding: 10px; display: flex; flex-direction: column; text-align: left; }
+.recommended-item h3 { font-size: 14px; margin: 10px 0 4px; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.recommended-item .price { color: #ed3237; font-weight: 700; margin: 0 0 10px; }
+.recommended-item .btn-add-small { margin-top: auto; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 9px 10px; border-radius: 8px; border: 1px solid rgba(237,50,55,.5); background: rgba(237,50,55,.1); color: #fff; font-weight: 600; font-size: 13px; cursor: pointer; }
+.recommended-item .btn-add-small:hover { background: #ed3237; border-color: #ed3237; }
+@media (max-width: 576px) { .recommended-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
+/* empty checkout: centred like the empty cart */
+.akku-checkout-empty { text-align: center; }
+.akku-checkout-empty .empty-cart__content, .akku-checkout-empty .akku-empty-icon { margin-left: auto; margin-right: auto; }
+@media (max-width: 576px) { .compare-slot .search-box input { font-size: 13px; padding-left: 30px; padding-right: 6px; } .compare-slot .search-box > i { left: 10px; } }
