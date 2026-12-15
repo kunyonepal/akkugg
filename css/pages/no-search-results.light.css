@@ -1,0 +1,13 @@
+/* Light theme for pages/no-search-results.css: made by tools/make-light-theme.mjs, do not edit by hand (fixes go in light-extra.css). */
+html[data-theme="light"] .no-results__content { background: rgba(0, 0, 0, 0.011); border: 1px solid rgba(0, 0, 0, 0.028) }
+html[data-theme="light"] .new-search-box .search-input-wrapper { background: rgba(0, 0, 0, 0.028); border: 1px solid rgba(0, 0, 0, 0.055) }
+html[data-theme="light"] .new-search-box .search-input-wrapper:focus-within { background: rgba(0, 0, 0, 0.044) }
+html[data-theme="light"] .new-search-box .search-input-wrapper .btn-search { color: #121212 }
+html[data-theme="light"] .search-tags .search-tag { background: rgba(0, 0, 0, 0.028); border: 1px solid rgba(0, 0, 0, 0.055) }
+html[data-theme="light"] .category-card { background: rgba(0, 0, 0, 0.011); border: 1px solid rgba(0, 0, 0, 0.028) }
+html[data-theme="light"] .category-card:hover { background: rgba(0, 0, 0, 0.028) }
+html[data-theme="light"] .category-card:hover .category-icon i { color: #121212 }
+html[data-theme="light"] .product-card { background: rgba(0, 0, 0, 0.011); border: 1px solid rgba(0, 0, 0, 0.028) }
+html[data-theme="light"] .product-card .product-badge { color: #121212 }
+html[data-theme="light"] .product-card .product-image { background: rgba(247, 247, 247, 0.85) }
+html[data-theme="light"] .product-card .product-info .btn-view-product:hover { color: #121212 }

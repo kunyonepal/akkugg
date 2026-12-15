@@ -1,0 +1,14 @@
+/* Light theme for pages/testimonials.css: made by tools/make-light-theme.mjs, do not edit by hand (fixes go in light-extra.css). */
+html[data-theme="light"] body { background: linear-gradient(135deg, #f6f1f1 0%, #faf6f6 100%); color: #121212 }
+html[data-theme="light"] .testimonials-hero { background: linear-gradient(135deg, rgba(237, 50, 55, 0.1) 0%, rgba(249, 246, 246, 0.85) 100%) }
+html[data-theme="light"] .testimonials-hero p { color: rgba(0, 0, 0, 0.57) }
+html[data-theme="light"] .stat-card { background: linear-gradient(135deg, rgba(249, 246, 246, 0.95) 0%, rgba(249, 246, 246, 0.98) 100%) }
+html[data-theme="light"] .stat-label { color: rgba(0, 0, 0, 0.57) }
+html[data-theme="light"] .testimonial-card { background: linear-gradient(135deg, rgba(249, 246, 246, 0.95) 0%, rgba(249, 246, 246, 0.98) 100%) }
+html[data-theme="light"] .customer-info h3 { color: #121212 }
+html[data-theme="light"] .testimonial-text { color: rgba(0, 0, 0, 0.57) }
+html[data-theme="light"] .purchase-info span { color: rgba(0, 0, 0, 0.57) }
+html[data-theme="light"] .cta-section { background: linear-gradient(135deg, rgba(237, 50, 55, 0.1) 0%, rgba(249, 246, 246, 0.85) 100%) }
+html[data-theme="light"] .cta-section h2 { color: #121212 }
+html[data-theme="light"] .cta-section p { color: rgba(0, 0, 0, 0.57) }
+html[data-theme="light"] .cta-btn:hover { color: #121212 }

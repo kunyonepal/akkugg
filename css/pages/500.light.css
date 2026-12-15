@@ -1,0 +1,20 @@
+/* Light theme for pages/500.css: made by tools/make-light-theme.mjs, do not edit by hand (fixes go in light-extra.css). */
+html[data-theme="light"] .skip-link { color: #121212 }
+html[data-theme="light"] .error-bg-pattern { background-image: radial-gradient(circle at 20% 30%, rgba(237, 50, 55, 0.08) 0%, transparent 50%),radial-gradient(circle at 80% 70%, rgba(255, 107, 0, 0.08) 0%, transparent 50%),linear-gradient(180deg, rgba(247, 247, 247, 0.95) 0%, rgba(247, 247, 247, 0.98) 100%) }
+html[data-theme="light"] .error-bg-pattern::before { background-image: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0, 0, 0, 0.006) 2px, rgba(0, 0, 0, 0.006) 4px),repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(0, 0, 0, 0.006) 2px, rgba(0, 0, 0, 0.006) 4px) }
+html[data-theme="light"] .helpful-suggestions ul li { border-bottom: 1px solid rgba(0, 0, 0, 0.028) }
+html[data-theme="light"] .error-actions .btn-secondary { background: rgba(0, 0, 0, 0.028); border: 1px solid rgba(0, 0, 0, 0.055) }
+html[data-theme="light"] .error-actions .btn-secondary:hover { background: rgba(0, 0, 0, 0.055) }
+html[data-theme="light"] .popular-products .deal__card { background: #ffffff; border: 1px solid rgba(0, 0, 0, 0.055) }
+html[data-theme="light"] .popular-products .deal__card:hover { box-shadow: 0 12px 32px rgba(0, 0, 0, 0.112) }
+html[data-theme="light"] .popular-products .deal__image { background: rgba(247, 247, 247, 0.85) }
+html[data-theme="light"] .popular-products .deal__info { background: linear-gradient(180deg, rgba(237, 50, 55, 0.1) 0%, rgba(0, 0, 0, 0.006) 50%, rgba(255, 255, 255, 0) 100%); border-top: 1px solid rgba(0, 0, 0, 0.055) }
+html[data-theme="light"] .popular-products .deal__category { color: #575757 }
+html[data-theme="light"] .popular-products .deal__title { color: #121212 }
+html[data-theme="light"] .popular-products .deal__price::before { background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.12) 0%, rgba(247, 247, 247, 0.85) 10%, transparent 100%) }
+html[data-theme="light"] .popular-products .deal__price .price__old { color: #575757 }
+html[data-theme="light"] .quick-links .link-item { background: rgba(0, 0, 0, 0.017); border: 1px solid rgba(0, 0, 0, 0.044) }
+html[data-theme="light"] .quick-links .link-item:hover { background: rgba(0, 0, 0, 0.033); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.084) }
+html[data-theme="light"] .quick-links .link-item .link-icon { background: rgba(0, 0, 0, 0.028) }
+html[data-theme="light"] .report-issue .btn-report { background: rgba(0, 0, 0, 0.017); border: 1px solid rgba(0, 0, 0, 0.055) }
+html[data-theme="light"] .report-issue .btn-report:hover { background: rgba(0, 0, 0, 0.033) }

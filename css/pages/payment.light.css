@@ -1,0 +1,46 @@
+/* Light theme for pages/payment.css: made by tools/make-light-theme.mjs, do not edit by hand (fixes go in light-extra.css). */
+html[data-theme="light"] .settings-modal__header h3 { color: #121212 }
+html[data-theme="light"] .settings-section h4 { color: #121212 }
+html[data-theme="light"] .content-header h1 { color: #121212 }
+html[data-theme="light"] .profile-section__header h2 { color: #121212 }
+html[data-theme="light"] .payment-section { background: rgba(247, 247, 247, 0.85) }
+html[data-theme="light"] .section-title h2 { color: #121212 }
+html[data-theme="light"] .payment-method-card .method-content { background: rgba(249, 246, 246, 0.85) }
+html[data-theme="light"] .payment-method-card .method-info h3 { color: #121212 }
+html[data-theme="light"] .payment-method-card .method-info p { color: #484848 }
+html[data-theme="light"] .payment-method-card .method-info .card-types i { color: #656565 }
+html[data-theme="light"] .payment-method-card:hover .method-content { background: rgba(249, 246, 246, 0.85) }
+html[data-theme="light"] .credit-card::before { background: rgba(0, 0, 0, 0.055) }
+html[data-theme="light"] .credit-card .card-chip { background: linear-gradient(135deg, #ffffff, #ffffff) }
+html[data-theme="light"] .credit-card .card-chip i { color: #9e9e9e }
+html[data-theme="light"] .credit-card .card-number { color: #121212 }
+html[data-theme="light"] .credit-card .card-holder .card-label, html[data-theme="light"] .credit-card .card-expiry .card-label { color: rgba(0, 0, 0, 0.57) }
+html[data-theme="light"] .credit-card .card-holder .card-value, html[data-theme="light"] .credit-card .card-expiry .card-value { color: #121212 }
+html[data-theme="light"] .credit-card .card-logo { color: rgba(0, 0, 0, 0.57) }
+html[data-theme="light"] .card-form .form-group label { color: #121212 }
+html[data-theme="light"] .card-form .form-group .input-with-icon input { background: rgba(249, 246, 246, 0.85); color: #121212 }
+html[data-theme="light"] .card-form .form-group .input-with-icon input:focus { background: rgba(249, 246, 246, 0.85) }
+html[data-theme="light"] .card-form .form-group .input-with-icon input::placeholder { color: #9e9e9e }
+html[data-theme="light"] .card-form .form-group .input-with-icon i { color: #656565 }
+html[data-theme="light"] .billing-option .option-content { background: rgba(249, 246, 246, 0.85) }
+html[data-theme="light"] .billing-option .option-content span { color: #121212 }
+html[data-theme="light"] .billing-option:hover .option-content { background: rgba(249, 246, 246, 0.85) }
+html[data-theme="light"] .order-summary h2 { color: #121212 }
+html[data-theme="light"] .summary-delivery .delivery-info-box { background: rgba(249, 246, 246, 0.85) }
+html[data-theme="light"] .summary-delivery .delivery-info-box p { color: #484848 }
+html[data-theme="light"] .summary-delivery .delivery-info-box p strong { color: #121212 }
+html[data-theme="light"] .summary-items .summary-item-header span { color: #484848 }
+html[data-theme="light"] .summary-breakdown .summary-row span:first-child { color: #484848 }
+html[data-theme="light"] .summary-breakdown .summary-row span:last-child { color: #121212 }
+html[data-theme="light"] .summary-total>span { color: #121212 }
+html[data-theme="light"] .summary-total .total-price .currency { color: #484848 }
+html[data-theme="light"] .security-badges .security-item span { color: #656565 }
+html[data-theme="light"] .trust-card h3 { color: #121212 }
+html[data-theme="light"] .trust-card .trust-item { background: rgba(249, 246, 246, 0.85) }
+html[data-theme="light"] .trust-card .trust-item span { color: #484848 }
+html[data-theme="light"] .trust-card .trust-item:hover { background: rgba(249, 246, 246, 0.85) }
+html[data-theme="light"] .checkout-progress { background: linear-gradient(180deg, rgba(249, 246, 246, 0.85), rgba(249, 246, 246, 0.85)) }
+html[data-theme="light"] .checkout-progress .progress-step .step-circle { color: #656565 }
+html[data-theme="light"] .checkout-progress .progress-step>span:not(.sr-only) { color: #656565 }
+html[data-theme="light"] .checkout-progress .progress-step.active .step-circle { color: #121212 }
+html[data-theme="light"] .checkout-progress .progress-step:not(.active):hover>span:not(.sr-only) { color: #484848 }

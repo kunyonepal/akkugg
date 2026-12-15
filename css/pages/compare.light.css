@@ -1,0 +1,12 @@
+/* Light theme for pages/compare.css: made by tools/make-light-theme.mjs, do not edit by hand (fixes go in light-extra.css). */
+html[data-theme="light"] .clear-all-btn { border: 1px solid rgba(0, 0, 0, 0.055) }
+html[data-theme="light"] .comparison-container { box-shadow: 0 4px 24px rgba(0, 0, 0, 0.112) }
+html[data-theme="light"] .compare-slot { border: 2px dashed rgba(0, 0, 0, 0.055) }
+html[data-theme="light"] .compare-slot.has-product { border-color: rgba(0, 0, 0, 0.055) }
+html[data-theme="light"] .add-icon { border: 3px dashed rgba(0, 0, 0, 0.11) }
+html[data-theme="light"] .search-box input { border: 1px solid rgba(0, 0, 0, 0.055) }
+html[data-theme="light"] .specs-container { box-shadow: 0 4px 24px rgba(0, 0, 0, 0.112) }
+html[data-theme="light"] .filter-btn { border: 1px solid rgba(0, 0, 0, 0.055) }
+html[data-theme="light"] .filter-btn:hover, html[data-theme="light"] .filter-btn.active { color: #121212 }
+html[data-theme="light"] .spec-row { border-bottom: 1px solid rgba(0, 0, 0, 0.028) }
+html[data-theme="light"] .spec-value { border-left: 1px solid rgba(0, 0, 0, 0.028) }

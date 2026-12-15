@@ -511,6 +511,29 @@
     else window.addEventListener('resize', layout);
     layout();
   }
+  /* ------------------------------------------------------------------ light / dark theme (js/theme.js sets it before the page draws) */
+  function initTheme() {
+    var root = doc.documentElement, meta = $('meta[name="theme-color"]');
+    function show() {
+      var light = root.getAttribute('data-theme') === 'light';
+      $$('[data-theme-toggle]').forEach(function (b) {
+        b.setAttribute('aria-label', light ? 'Switch to the dark theme' : 'Switch to the light theme');
+        var i = b.querySelector('i'); if (i) i.className = 'fas ' + (light ? 'fa-moon' : 'fa-sun');
+        var l = b.querySelector('[data-theme-label]'); if (l) l.textContent = light ? 'Dark theme' : 'Light theme';
+      });
+      if (meta) meta.setAttribute('content', light ? '#ffffff' : '#160708');
+    }
+    doc.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('[data-theme-toggle]');
+      if (!b) return;
+      var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('akku-theme', next); } catch (err) { /* not kept */ }
+      show();
+    });
+    show();
+  }
+
   A.initCarousels = function (scope) { $$('[data-carousel]:not(.owl-loaded)', scope).forEach(Carousel); };
 
   /* horizontal scrollers with prev/next buttons (brand strip, related products) */
@@ -943,7 +966,7 @@
     initHeader(); initSettings(); initSearch(); initNewsletter(); initForms(); initPromo(); initWhatsAppButton(); initDeals(); initApp();
     var dayIn = $('[data-booking-form] [name="day"]');
     if (dayIn) { var t0 = new Date(Date.now() + 345 * 60000), days = (A.site.servicing && A.site.servicing.daysAhead) || 30; dayIn.min = t0.toISOString().slice(0, 10); dayIn.max = new Date(t0.getTime() + days * 864e5).toISOString().slice(0, 10); }
-    A.initCarousels(); initScrollers(); initCountdowns(); initPrivacyBits();
+    A.initCarousels(); initScrollers(); initCountdowns(); initPrivacyBits(); initTheme();
     updateBadges(); A.refresh();
     ['cart', 'wishlist', 'compare', 'orders'].forEach(function (n) { doc.addEventListener('akku:' + n, function () { updateBadges(); markStates(); }); });
     window.addEventListener('storage', function (e) { if (e.key && e.key.indexOf('akku.') === 0) { updateBadges(); markStates(); emit('sync'); } });

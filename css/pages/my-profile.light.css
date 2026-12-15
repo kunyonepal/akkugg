@@ -1,0 +1,19 @@
+/* Light theme for pages/my-profile.css: made by tools/make-light-theme.mjs, do not edit by hand (fixes go in light-extra.css). */
+html[data-theme="light"] .info-item { background-color: #f6f1f2; border: 1px solid #e2e2e2 }
+html[data-theme="light"] .info-item:hover { background-color: #f7f2f3 }
+html[data-theme="light"] .info-item label { color: #656565 }
+html[data-theme="light"] .info-item p { color: #121212 }
+html[data-theme="light"] .address-card { background-color: #f8f5f5; border: 1px solid #e2e2e2 }
+html[data-theme="light"] .address-card .btn-icon { background-color: #fdfdfd; border: 1px solid #dbdbdb; color: #656565 }
+html[data-theme="light"] .address-card h4, html[data-theme="light"] .address-card .h4 { color: #121212 }
+html[data-theme="light"] .address-card p { color: #3a3a3a }
+html[data-theme="light"] .address-card .address-phone { color: #656565 }
+html[data-theme="light"] .security-item { background-color: #f8f5f5; border: 1px solid #e2e2e2 }
+html[data-theme="light"] .security-item__info h4, html[data-theme="light"] .security-item__info .h4 { color: #121212 }
+html[data-theme="light"] .security-item__info p { color: #656565 }
+html[data-theme="light"] .security-item .btn-secondary { background-color: #fdfdfd; border: 1px solid #dbdbdb; color: #3a3a3a }
+html[data-theme="light"] .security-item .btn-secondary:hover { color: #121212 }
+html[data-theme="light"] .loading-skeleton { background: linear-gradient(90deg, #fdfdfd 25%, #ffffff 50%, #fdfdfd 75%) }
+html[data-theme="light"] .empty-state { color: #656565 }
+html[data-theme="light"] .empty-state i { color: #848484 }
+html[data-theme="light"] .empty-state h3, html[data-theme="light"] .empty-state .h3 { color: #3a3a3a }

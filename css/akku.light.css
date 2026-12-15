@@ -1,0 +1,198 @@
+/* Light theme for akku.css: made by tools/make-light-theme.mjs, do not edit by hand (fixes go in light-extra.css). */
+html[data-theme="light"] { --text-primary: #121212; --text-secondary: rgba(0, 0, 0, 0.57); --bg-primary: #f9f9f9; --bg-secondary: #fdfdfd; --akku-card: #ffffff; --akku-line: rgba(0, 0, 0, 0.055); --akku-muted: rgba(0, 0, 0, 0.57) }
+html[data-theme="light"] .skip-link { color: #121212 }
+html[data-theme="light"] .skip-link:focus { color: #121212 }
+html[data-theme="light"] .header__logo-suffix { color: #121212 }
+@media (max-width: 576px) {
+  html[data-theme="light"] .header__nav-extra { background: #fdfdfd; border-top: 1px solid #ededed }
+  html[data-theme="light"] .header__nav-extra a, html[data-theme="light"] .header__nav-extra button { background: #f7f2f3; color: #3a3a3a }
+  html[data-theme="light"] .header__nav-extra [data-count] { color: #121212 }
+}
+html[data-theme="light"] .settings-option .option-flag { color: rgba(0, 0, 0, 0.57) }
+html[data-theme="light"] .brand__item .brand__name { color: rgba(0, 0, 0, 0.57) }
+html[data-theme="light"] .brand__item:hover .brand__name { color: #121212 }
+html[data-theme="light"] .footer-v2__address { color: #575757 }
+html[data-theme="light"] .akku-ph { color: rgba(0, 0, 0, 0.57); background: radial-gradient(circle at 28% 18%, rgba(237, 50, 55, .18), transparent 62%), linear-gradient(160deg, #ffffff, #faf9fa) }
+html[data-theme="light"] .badge-btn.badge-btn--muted { background: rgba(0, 0, 0, 0.066); color: rgba(0, 0, 0, 0.57) }
+html[data-theme="light"] .product-card .product-card__cart { color: #121212 }
+html[data-theme="light"] .product-card .action-btn.active { color: #121212 }
+html[data-theme="light"] .product-badges .badge.badge-out { background: rgba(0, 0, 0, 0.088); color: #121212 }
+html[data-theme="light"] .akku-toast { background: linear-gradient(180deg, #fefdfe, #faf8f9); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.168); color: #121212 }
+html[data-theme="light"] .akku-toast__link:hover { color: #121212 }
+html[data-theme="light"] .akku-toast__close { color: rgba(0, 0, 0, 0.57) }
+html[data-theme="light"] .akku-toast__close:hover { color: #121212 }
+html[data-theme="light"] .akku-modal__backdrop { background: rgba(247, 247, 247, 0.85) }
+html[data-theme="light"] .akku-modal__panel { background: linear-gradient(180deg, #fdfcfc, #f8f7f7); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.224) }
+html[data-theme="light"] .akku-modal__close { background: rgba(247, 247, 247, 0.85); color: #121212 }
+html[data-theme="light"] .akku-quickview__media { background: rgba(247, 247, 247, 0.85) }
+html[data-theme="light"] .akku-quickview__badge { color: #121212 }
+html[data-theme="light"] .akku-quickview__body h3 { color: #121212 }
+html[data-theme="light"] .akku-quickview__chips li { background: rgba(0, 0, 0, 0.022); color: rgba(0, 0, 0, 0.57) }
+html[data-theme="light"] .akku-notice { color: rgba(0, 0, 0, 0.57) }
+html[data-theme="light"] .akku-notice strong { color: #121212 }
+html[data-theme="light"] .akku-empty { border: 1px dashed rgba(0, 0, 0, 0.077); background: rgba(0, 0, 0, 0.011) }
+html[data-theme="light"] .akku-empty h3 { color: #121212 }
+@media (max-width: 968px) {
+  html[data-theme="light"] .filters-close { background: rgba(0, 0, 0, 0.022); color: #121212 }
+  html[data-theme="light"] .filters-apply { background: linear-gradient(180deg, rgba(249, 246, 246, 0.85), #f7f3f4 40%) }
+  html[data-theme="light"] body.filters-open .filters-backdrop { background: rgba(247, 247, 247, 0.85) }
+  html[data-theme="light"] .filters-sidebar.active { background: #f7f3f4 }
+}
+html[data-theme="light"] .brand-item__name { color: rgba(0, 0, 0, 0.57) }
+html[data-theme="light"] .product-detail__tagline { color: rgba(0, 0, 0, 0.57) }
+html[data-theme="light"] .product-detail__chips li { background: rgba(0, 0, 0, 0.022); color: rgba(0, 0, 0, 0.57) }
+html[data-theme="light"] .option-current { color: #121212 }
+html[data-theme="light"] .quantity-selector { background: rgba(247, 247, 247, 0.85) }
+html[data-theme="light"] .quantity-selector .qty-btn { color: #121212 }
+html[data-theme="light"] .quantity-selector input { color: #121212 }
+html[data-theme="light"] .akku-pay-logos img { background: #ffffff }
+html[data-theme="light"] .akku-thumb { background: rgba(0, 0, 0, 0.028) }
+html[data-theme="light"] .payment-icon--logo { background: #ffffff !important }
+html[data-theme="light"] .akku-order-item__info a { color: #121212 }
+html[data-theme="light"] .akku-order-item strong { color: #121212 }
+html[data-theme="light"] .tracking-alert p { color: rgba(0, 0, 0, 0.57) }
+html[data-theme="light"] .profile-card__note { background: rgba(0, 0, 0, 0.017) }
+html[data-theme="light"] .akku-compare-suggest { background: #f9f7f8; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.168) }
+html[data-theme="light"] .akku-compare-suggest button { color: #121212 }
+html[data-theme="light"] .specs-table tr.is-different td.spec-value { color: #121212 }
+html[data-theme="light"] .required-badge.optional { background: rgba(0, 0, 0, 0.044) !important }
+html[data-theme="light"] .akku-modal-sort select { background: rgba(247, 247, 247, 0.85); color: #121212 }
+html[data-theme="light"] .bento-card__specs span { background: rgba(0, 0, 0, 0.055) }
+html[data-theme="light"] .akku-auth-note { color: rgba(0, 0, 0, 0.57) }
+html[data-theme="light"] body.dark-theme { background-color: #f7f2f3 }
+html[data-theme="light"] .akku-coupon label { color: var(--text-secondary, #413d3e) }
+html[data-theme="light"] .akku-coupon__row input { background: rgba(0, 0, 0, 0.033); border: 1px solid rgba(0, 0, 0, 0.077); color: #121212 }
+html[data-theme="light"] .akku-pay-btn { border: 1px solid rgba(0, 0, 0, 0.088); background: rgba(0, 0, 0, 0.028); color: #121212 }
+html[data-theme="light"] .akku-pay-btn img { background: #ffffff }
+html[data-theme="light"] .akku-pay-panel__note, html[data-theme="light"] .akku-pay-panel__cancel { color: var(--text-secondary, #413d3e) }
+html[data-theme="light"] [data-order-view].is-cancelled .checkmark-circle { background: #ffffff }
+html[data-theme="light"] .akku-cancelled .timeline-marker { background: #ffffff !important }
+html[data-theme="light"] .badge-status--cancelled { background: rgba(247, 247, 248, 0.85); color: #212225 }
+html[data-theme="light"] .akku-signout { background: rgba(0, 0, 0, 0.028); border: 1px solid rgba(0, 0, 0, 0.066); color: #121212 }
+html[data-theme="light"] .akku-form .form-group label { color: var(--text-secondary, #413d3e) }
+html[data-theme="light"] .akku-form .form-group input, html[data-theme="light"] .akku-form .form-group select { background: rgba(0, 0, 0, 0.033); border: 1px solid rgba(0, 0, 0, 0.077); color: #121212 }
+html[data-theme="light"] .akku-form .form-group select option { color: #515151 }
+html[data-theme="light"] .akku-forgot input { background: rgba(0, 0, 0, 0.033); border: 1px solid rgba(0, 0, 0, 0.077); color: #121212 }
+html[data-theme="light"] .akku-reviews__none { color: var(--text-secondary, #413d3e) }
+html[data-theme="light"] .akku-review { border-top: 1px solid rgba(0, 0, 0, 0.044) }
+html[data-theme="light"] .akku-review footer { color: var(--text-secondary, #413d3e) }
+html[data-theme="light"] .akku-review__reply { background: rgba(0, 0, 0, 0.022) }
+html[data-theme="light"] .akku-review-form { background: rgba(0, 0, 0, 0.022); border: 1px solid rgba(0, 0, 0, 0.055) }
+html[data-theme="light"] .akku-review-form input:not([type="radio"]), html[data-theme="light"] .akku-review-form textarea { background: rgba(0, 0, 0, 0.033); border: 1px solid rgba(0, 0, 0, 0.077); color: #121212 }
+html[data-theme="light"] .akku-review-form__note { color: var(--text-secondary, #413d3e) }
+html[data-theme="light"] .akku-rate legend { color: var(--text-secondary, #413d3e) }
+html[data-theme="light"] .akku-rate label { color: rgba(0, 0, 0, 0.57) }
+html[data-theme="light"] .akku-quote-form, html[data-theme="light"] .akku-stock-alert, html[data-theme="light"] .akku-proof-form { background: rgba(0, 0, 0, 0.017) }
+html[data-theme="light"] .akku-quote-form input, html[data-theme="light"] .akku-stock-alert input, html[data-theme="light"] .akku-proof-form input { border: 1px solid rgba(0, 0, 0, 0.099); background: rgba(247, 247, 247, 0.85); color: #121212 }
+html[data-theme="light"] .akku-deposit { border: 1px dashed rgba(0, 0, 0, 0.12) }
+html[data-theme="light"] .akku-qr img { background: #ffffff }
+html[data-theme="light"] .akku-pricelist__tools input { border: 1px solid rgba(0, 0, 0, 0.099); background: rgba(247, 247, 247, 0.85); color: #121212 }
+@media print {
+  html[data-theme="light"] body, html[data-theme="light"] .akku-pricelist__table th, html[data-theme="light"] .akku-pricelist__table td { color: #404040 !important; background: #ffffff !important }
+}
+html[data-theme="light"] .akku-question-form textarea { border: 1px solid rgba(0, 0, 0, 0.099); background: rgba(247, 247, 247, 0.85); color: #121212 }
+html[data-theme="light"] .akku-pairs { background: rgba(0, 0, 0, 0.017) }
+html[data-theme="light"] .akku-pairs__item { background: rgba(247, 247, 247, 0.85) }
+html[data-theme="light"] .akku-build__img { background: #f1f1f1 }
+html[data-theme="light"] .akku-build__count { background: rgba(247, 247, 247, 0.85); color: #121212 }
+html[data-theme="light"] .akku-lightbox { background: rgba(247, 247, 247, 0.92) }
+html[data-theme="light"] .akku-lightbox__close, html[data-theme="light"] .akku-lightbox__nav { background: rgba(0, 0, 0, 0.066); color: #121212 }
+html[data-theme="light"] .akku-lightbox__count { color: #121212 }
+html[data-theme="light"] .akku-proof-form select, html[data-theme="light"] .akku-proof-form textarea { border: 1px solid rgba(0, 0, 0, 0.099); background: rgba(247, 247, 247, 0.85); color: #121212 }
+html[data-theme="light"] .akku-consent { background: #fcfcfc; border: 1px solid rgba(0, 0, 0, 0.083); box-shadow: 0 12px 40px rgba(0, 0, 0, 0.14); color: #121212 }
+html[data-theme="light"] .akku-fonepay-qr svg { background: #ffffff }
+html[data-theme="light"] .akku-variant { border: 1px solid rgba(0, 0, 0, 0.11) }
+html[data-theme="light"] a.akku-variant:hover { border-color: rgba(0, 0, 0, 0.12) }
+html[data-theme="light"] .akku-landing__hero { background: linear-gradient(120deg, #fdfcfc, #f8f6f6) }
+html[data-theme="light"] .akku-landing__hero p { color: rgba(0, 0, 0, 0.57) }
+html[data-theme="light"] .akku-booking-form select, html[data-theme="light"] .akku-booking-form textarea, html[data-theme="light"] .akku-quote-form select { border: 1px solid rgba(0, 0, 0, 0.099); background: rgba(247, 247, 247, 0.85); color: #121212 }
+html[data-theme="light"] .akku-warranty-result { background: rgba(0, 0, 0, 0.028) }
+html[data-theme="light"] .akku-promo { background: rgba(247, 247, 247, 0.85) }
+html[data-theme="light"] .akku-promo__box { background: #fcfcfc; border: 1px solid rgba(0, 0, 0, 0.083); color: #121212 }
+html[data-theme="light"] .akku-promo__body p { color: rgba(0, 0, 0, 0.57) }
+html[data-theme="light"] .akku-promo__close { background: rgba(247, 247, 247, 0.85); color: #121212 }
+html[data-theme="light"] .akku-credit-moves div { border-top: 1px solid rgba(0, 0, 0, 0.044) }
+html[data-theme="light"] .akku-credit-moves span:first-child { color: var(--akku-muted, #4a4a4e) }
+html[data-theme="light"] .akku-wa { box-shadow: 0 6px 18px rgba(0, 0, 0, 0.126) }
+html[data-theme="light"] .akku-wa:hover, html[data-theme="light"] .akku-wa:focus-visible { color: #121212 }
+html[data-theme="light"] .legal-sidebar .sidebar-sticky .legal-sidebar__title { border-bottom: 2px solid rgba(0, 0, 0, 0.055) }
+html[data-theme="light"] .akku-business dl { border: 1px solid rgba(0, 0, 0, 0.055) }
+html[data-theme="light"] .akku-business dl > div { border-top: 1px solid rgba(0, 0, 0, 0.044) }
+html[data-theme="light"] .akku-business dd { color: #121212 }
+html[data-theme="light"] .akku-officer a { color: #121212 }
+html[data-theme="light"] .akku-request-form label { color: #121212 }
+html[data-theme="light"] .akku-request-form input, html[data-theme="light"] .akku-request-form select, html[data-theme="light"] .akku-request-form textarea { border: 1px solid rgba(0, 0, 0, 0.11); background: rgba(247, 247, 247, 0.85); color: #121212 }
+html[data-theme="light"] .akku-request-form select option { color: #515151 }
+html[data-theme="light"] .akku-request-done p { color: #121212 }
+html[data-theme="light"] .akku-map__ask { background: rgba(0, 0, 0, 0.017); border: 1px dashed rgba(0, 0, 0, 0.11) }
+html[data-theme="light"] .gaming-essentials__icon { color: rgba(0, 0, 0, 0.57) }
+html[data-theme="light"] .akku-remember { color: rgba(0, 0, 0, 0.57) }
+html[data-theme="light"] .footer-v2__fineprint { color: rgba(0, 0, 0, 0.57) }
+html[data-theme="light"] .footer-v2__legal a { color: rgba(0, 0, 0, 0.57) }
+html[data-theme="light"] .footer-v2__legal a:hover, html[data-theme="light"] .footer-v2__legal a:focus-visible { color: #121212 }
+html[data-theme="light"] .akku-privacy-tool { border: 1px solid rgba(0, 0, 0, 0.055); background: rgba(0, 0, 0, 0.011) }
+html[data-theme="light"] .badge-discount, html[data-theme="light"] .deal__badge, html[data-theme="light"] .top-selling__badge, html[data-theme="light"] .deal-card .deal-badge, html[data-theme="light"] .product-card .product-image .badge-discount, html[data-theme="light"] .product-card .product-image .product-badges .badge.badge-discount, html[data-theme="light"] .product__badge.hot-deal, html[data-theme="light"] .product-badges .badge.badge-bestseller, html[data-theme="light"] .cart-item .bestseller-ribbon { color: #6b4d2e !important }
+html[data-theme="light"] .hero__banner--medium.hero__banner--accessories { background: linear-gradient(135deg, #1f7a49 0%, #f5f2f4 100%) }
+html[data-theme="light"] .hero__banner--secondary.hero__banner--smartphones { background: linear-gradient(135deg, #4a5fb3 0%, #f5f2f4 100%) }
+html[data-theme="light"] .input-hint { color: #4e4e4e }
+html[data-theme="light"] .product-detail__rating .separator { color: #636363 }
+html[data-theme="light"] .gaming-product__badge { color: #6b4d2e !important }
+html[data-theme="light"] .akku-chip { border: 1px solid rgba(0, 0, 0, 0.088); background: rgba(0, 0, 0, 0.022); color: #121212 }
+html[data-theme="light"] a.akku-chip:hover, html[data-theme="light"] a.akku-chip:focus-visible { color: #121212 }
+html[data-theme="light"] .category-header .category-icon--logo { background: #ffffff }
+html[data-theme="light"] .akku-seo__guide { color: rgba(0, 0, 0, 0.57) }
+html[data-theme="light"] .akku-faq { background: rgba(0, 0, 0, 0.011) }
+html[data-theme="light"] .akku-faq p { color: rgba(0, 0, 0, 0.57) }
+html[data-theme="light"] .akku-brand-card { color: #121212 }
+html[data-theme="light"] .akku-brand-card img { background: #ffffff }
+html[data-theme="light"] a.akku-brand-card:hover, html[data-theme="light"] a.akku-brand-card:focus-visible { color: #121212 }
+html[data-theme="light"] .akku-emi { background: rgba(0, 0, 0, 0.017) }
+html[data-theme="light"] .akku-emi > summary strong { color: #121212 }
+html[data-theme="light"] .akku-emi__body select, html[data-theme="light"] .akku-emi__body input[type="number"] { border: 1px solid rgba(0, 0, 0, 0.099); background: rgba(247, 247, 247, 0.85); color: #121212 }
+html[data-theme="light"] .akku-emi__sums div { background: rgba(247, 247, 247, 0.85) }
+html[data-theme="light"] .akku-emi__sums dd { color: #121212 }
+html[data-theme="light"] .product-emi strong { color: #121212 }
+html[data-theme="light"] .akku-emi-plans tbody th { color: #121212 }
+html[data-theme="light"] .akku-emi-strip a { color: #121212 }
+html[data-theme="light"] .akku-uses a { color: #121212 }
+html[data-theme="light"] .akku-use { color: #121212 }
+html[data-theme="light"] .akku-use:hover { color: #121212 }
+html[data-theme="light"] .akku-sold-by a { color: #121212 }
+html[data-theme="light"] .akku-offers { background: rgba(0, 0, 0, 0.017) }
+html[data-theme="light"] .akku-offer { background: rgba(0, 0, 0, 0.022) }
+html[data-theme="light"] .akku-offer__who a { color: #121212 }
+html[data-theme="light"] .akku-cart-store { background: rgba(0, 0, 0, 0.022); color: #121212 }
+html[data-theme="light"] .akku-cart-store span { background: rgba(0, 0, 0, 0.077) }
+html[data-theme="light"] .cart-item__seller a { color: #121212 }
+html[data-theme="light"] .akku-co-store a { color: #121212 }
+html[data-theme="light"] .akku-store-head__logo { background: rgba(0, 0, 0, 0.033) }
+html[data-theme="light"] .akku-store-card { color: #121212 }
+html[data-theme="light"] .akku-store-card__logo { background: rgba(0, 0, 0, 0.033) }
+html[data-theme="light"] .akku-sell-terms { background: rgba(0, 0, 0, 0.017) }
+html[data-theme="light"] .akku-sell-page .akku-form textarea, html[data-theme="light"] .akku-seller .akku-form textarea, html[data-theme="light"] .akku-seller .akku-form select { background: rgba(0, 0, 0, 0.033); border: 1px solid rgba(0, 0, 0, 0.077); color: #121212 }
+html[data-theme="light"] .akku-seller .akku-form select option { color: #515151 }
+html[data-theme="light"] .akku-seller__tabs button.is-active { color: #121212 }
+html[data-theme="light"] .akku-seller__tabs span { background: rgba(0, 0, 0, 0.077) }
+html[data-theme="light"] .akku-seller-terms { background: rgba(0, 0, 0, 0.022) }
+html[data-theme="light"] .akku-seller-terms a { color: #121212 }
+html[data-theme="light"] .akku-seller-badge { background: rgba(0, 0, 0, 0.066) }
+html[data-theme="light"] .akku-seller-badge.is-cancelled { background: rgba(0, 0, 0, 0.055) }
+html[data-theme="light"] .akku-seller-order p strong { color: #121212 }
+html[data-theme="light"] .akku-seller-order p a { color: #121212 }
+html[data-theme="light"] .akku-seller-order__cancel input, html[data-theme="light"] .akku-seller-find input, html[data-theme="light"] .akku-seller-offers input, html[data-theme="light"] .akku-seller-found input { background: rgba(0, 0, 0, 0.033); border: 1px solid rgba(0, 0, 0, 0.077); color: #121212 }
+html[data-theme="light"] .akku-seller-find { background: rgba(0, 0, 0, 0.017) }
+html[data-theme="light"] .akku-seller-prod img { background: #ffffff }
+html[data-theme="light"] .akku-seller-prod a { color: #121212 }
+html[data-theme="light"] .akku-seller-photos img { background: #ffffff }
+html[data-theme="light"] .akku-seller-photos button { color: #121212 }
+html[data-theme="light"] .product-deal [data-deal-left], html[data-theme="light"] .akku-deal-line [data-deal-left] { color: #121212 }
+html[data-theme="light"] .akku-preorder-note strong { color: #121212 }
+html[data-theme="light"] .akku-price-alert summary:hover, html[data-theme="light"] .akku-price-alert[open] summary { color: #121212 }
+html[data-theme="light"] .akku-exchange-link a { color: #121212 }
+html[data-theme="light"] .akku-exchange-form select { background: rgba(0, 0, 0, 0.033); border: 1px solid rgba(0, 0, 0, 0.077); color: #121212 }
+html[data-theme="light"] .akku-exchange-form select option { color: #515151 }
+html[data-theme="light"] .akku-exchange-want { background: rgba(0, 0, 0, 0.028) }
+html[data-theme="light"] .akku-exchange-want a { color: #121212 }
+html[data-theme="light"] .akku-install { background: rgba(0, 0, 0, 0.028); color: #121212 }
+html[data-theme="light"] .recommended-item { background: #fbfbfb; border: 1px solid rgba(0, 0, 0, 0.044) }
+html[data-theme="light"] .recommended-item .btn-add-small { color: #121212 }

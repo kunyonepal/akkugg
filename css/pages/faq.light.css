@@ -1,0 +1,11 @@
+/* Light theme for pages/faq.css: made by tools/make-light-theme.mjs, do not edit by hand (fixes go in light-extra.css). */
+html[data-theme="light"] .faq-search .search-box input { background: rgba(0, 0, 0, 0.028); border: 2px solid rgba(0, 0, 0, 0.055) }
+html[data-theme="light"] .faq-search .search-box input:focus { background: rgba(0, 0, 0, 0.044) }
+html[data-theme="light"] .category-btn { background: rgba(0, 0, 0, 0.011); border: 1px solid rgba(0, 0, 0, 0.055) }
+html[data-theme="light"] .category-btn:hover { background: rgba(0, 0, 0, 0.028) }
+html[data-theme="light"] .category-btn.active { color: #121212 }
+html[data-theme="light"] .category-btn.active i { color: #121212 }
+html[data-theme="light"] .faq-section h2 { border-bottom: 2px solid rgba(0, 0, 0, 0.055) }
+html[data-theme="light"] .faq-item { background: rgba(0, 0, 0, 0.011); border: 1px solid rgba(0, 0, 0, 0.028) }
+html[data-theme="light"] .faq-item:hover { background: rgba(0, 0, 0, 0.022); border-color: rgba(0, 0, 0, 0.055) }
+html[data-theme="light"] .contact-card .btn-contact { color: #121212 }

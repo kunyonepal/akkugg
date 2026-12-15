@@ -1,0 +1,18 @@
+/* Light theme for pages/payment-failed.css: made by tools/make-light-theme.mjs, do not edit by hand (fixes go in light-extra.css). */
+html[data-theme="light"] .payment-failed__content { background: rgba(0, 0, 0, 0.011); border: 1px solid rgba(0, 0, 0, 0.028) }
+html[data-theme="light"] .transaction-details { background: rgba(0, 0, 0, 0.017); border: 1px solid rgba(0, 0, 0, 0.028) }
+html[data-theme="light"] .transaction-details .detail-row { border-bottom: 1px solid rgba(0, 0, 0, 0.028) }
+html[data-theme="light"] .step-card { background: rgba(0, 0, 0, 0.017); border: 1px solid rgba(0, 0, 0, 0.028) }
+html[data-theme="light"] .step-card:hover { background: rgba(0, 0, 0, 0.028) }
+html[data-theme="light"] .step-card:hover .step-icon i { color: #121212 }
+html[data-theme="light"] .btn-retry { color: #121212 }
+html[data-theme="light"] .btn-change { background: rgba(0, 0, 0, 0.028); border: 1px solid rgba(0, 0, 0, 0.055) }
+html[data-theme="light"] .btn-change:hover { background: rgba(0, 0, 0, 0.055) }
+html[data-theme="light"] .btn-cart { border: 1px solid rgba(0, 0, 0, 0.055) }
+html[data-theme="light"] .btn-cart:hover { border-color: rgba(0, 0, 0, 0.11) }
+html[data-theme="light"] .payment-method-card { background: rgba(0, 0, 0, 0.017); border: 1px solid rgba(0, 0, 0, 0.028) }
+html[data-theme="light"] .payment-method-card:hover { background: rgba(0, 0, 0, 0.028) }
+html[data-theme="light"] .payment-method-card .payment-icon { background: rgba(0, 0, 0, 0.028) }
+html[data-theme="light"] .help-card .help-link:hover { color: #121212 }
+html[data-theme="light"] .glow-button .btn-shimmer { background: linear-gradient(90deg, transparent, rgba(0, 0, 0, 0.12), transparent) }
+html[data-theme="light"] .ripple-btn .ripple { background: rgba(0, 0, 0, 0.12) }

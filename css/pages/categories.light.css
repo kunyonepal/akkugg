@@ -1,0 +1,6 @@
+/* Light theme for pages/categories.css: made by tools/make-light-theme.mjs, do not edit by hand (fixes go in light-extra.css). */
+html[data-theme="light"] .categories-hub__header p { color: rgba(0, 0, 0, 0.57) }
+html[data-theme="light"] .category-card { background: linear-gradient(180deg, rgba(237, 50, 55, 0.1) 0%, rgba(0, 0, 0, 0.006) 50%, rgba(255, 255, 255, 0) 100%); border-top: 1px solid rgba(0, 0, 0, 0.055); color: #121212 }
+html[data-theme="light"] .category-card__description { color: rgba(0, 0, 0, 0.57) }
+html[data-theme="light"] .category-card__stats { color: rgba(0, 0, 0, 0.57) }
+html[data-theme="light"] .featured-categories h2 { color: #121212 }

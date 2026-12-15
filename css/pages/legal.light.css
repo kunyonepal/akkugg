@@ -1,0 +1,12 @@
+/* Light theme for pages/legal.css: made by tools/make-light-theme.mjs, do not edit by hand (fixes go in light-extra.css). */
+html[data-theme="light"] .legal-sidebar .sidebar-sticky { background: rgba(0, 0, 0, 0.011); border: 1px solid rgba(0, 0, 0, 0.028) }
+html[data-theme="light"] .legal-sidebar .sidebar-sticky h3 { border-bottom: 2px solid rgba(0, 0, 0, 0.055) }
+html[data-theme="light"] .legal-nav .nav-link:hover { background: rgba(0, 0, 0, 0.028) }
+html[data-theme="light"] .legal-header h1 { color: #121212 }
+html[data-theme="light"] .legal-section { border-bottom: 1px solid rgba(0, 0, 0, 0.055) }
+html[data-theme="light"] .step { background: rgba(0, 0, 0, 0.011); border: 1px solid rgba(0, 0, 0, 0.028) }
+html[data-theme="light"] .step:hover { background: rgba(0, 0, 0, 0.022) }
+html[data-theme="light"] .step .step-number { color: #121212 }
+html[data-theme="light"] .legal-contact .contact-method { background: rgba(0, 0, 0, 0.028); border: 1px solid rgba(0, 0, 0, 0.055) }
+html[data-theme="light"] .legal-contact .contact-method:hover { background: rgba(0, 0, 0, 0.044) }
+html[data-theme="light"] .legal-contact .btn-contact-page { color: #121212 }

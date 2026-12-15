@@ -1,0 +1,34 @@
+/* Light ("bright") theme: hand-made fixes on top of the generated *.light.css files.
+   Everything here only applies when <html data-theme="light"> (set by js/theme.js). */
+
+html[data-theme="light"] { color-scheme: light; }
+html[data-theme="light"] body.dark-theme,
+html[data-theme="light"] .footer-v2 { background-image: none !important; background-color: #f4f2f2; color: #1d1b1c; }
+html[data-theme="light"] .footer-v2 { background-color: #ffffff; border-top: 1px solid rgba(0, 0, 0, .08); }
+
+/* the AKKU logo is white letters: draw it dark, keep the red */
+html[data-theme="light"] .header__logo img,
+html[data-theme="light"] .footer-v2__logo img,
+html[data-theme="light"] img[src*="logo.svg"] { filter: invert(1) hue-rotate(180deg); }
+
+/* header: white bar with a soft line under it */
+html[data-theme="light"] .header__main { background-color: #ffffff; box-shadow: 0 1px 0 rgba(0, 0, 0, .08), 0 4px 16px rgba(0, 0, 0, .04); }
+
+/* the theme button */
+.akku-theme-btn { cursor: pointer; font: inherit; }
+@media (max-width: 992px) { .header__actions .akku-theme-btn { display: flex; } }
+
+/* pictures with a dark backdrop baked in keep their dark well so they still look right */
+html[data-theme="light"] .pc-part-card__image,
+html[data-theme="light"] .component-card__full-image { filter: none; }
+
+/* home section title bars keep their dark brand gradient, so their words stay white */
+html[data-theme="light"] :is(.categories .section__header, .deals-week__header, .top-selling__header, .top-deals-smartphones__header, .featured-products__header) :is(h1, h2, h3, .section__title, [class*="__title"], [class*="__title"] *, i) { color: #fff; -webkit-text-fill-color: #fff; }
+html[data-theme="light"] :is(.categories .section__header, .deals-week__header, .top-selling__header, .top-deals-smartphones__header, .featured-products__header) :is(a, button) { color: #fff; background: rgba(255, 255, 255, .14); border-color: rgba(255, 255, 255, .25); }
+
+/* coloured badges and labels keep white words */
+html[data-theme="light"] :is(.badge, [class*="badge-"], [class*="__badge"], .deal-badge, .best-price-badge):not(.hero-badge):not([class*="badges"]) { color: #fff; }
+
+/* coloured picture cards on the home page keep white words */
+html[data-theme="light"] :is(.component-card, .pc-part-card, .hero, .promo-card, .deals-week__promo) :is(h1, h2, h3, h4, p, span, .promo-tag, [class*="__title"], [class*="__description"], [class*="subtitle"]) { color: #fff; }
+html[data-theme="light"] .component-card--dark-red .component-card__split-top { color: #fff; }

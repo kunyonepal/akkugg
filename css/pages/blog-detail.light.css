@@ -1,0 +1,12 @@
+/* Light theme for pages/blog-detail.css: made by tools/make-light-theme.mjs, do not edit by hand (fixes go in light-extra.css). */
+html[data-theme="light"] .blog-detail { background: #f5f5f5 }
+html[data-theme="light"] .blog-detail__title { color: #121212 }
+html[data-theme="light"] .blog-detail__meta { color: rgba(0, 0, 0, 0.57) }
+html[data-theme="light"] .blog-detail__content { color: rgba(0, 0, 0, 0.57) }
+html[data-theme="light"] .blog-detail__content h2 { color: #121212 }
+html[data-theme="light"] .blog-detail__content h3 { color: #121212 }
+html[data-theme="light"] .blog-detail__share { border-top: 1px solid rgba(0, 0, 0, 0.055) }
+html[data-theme="light"] .blog-detail__share-title { color: #121212 }
+html[data-theme="light"] .blog-detail__share-btn:hover { box-shadow: 0 8px 16px rgba(0, 0, 0, 0.084) }
+html[data-theme="light"] .related-posts { background: #f5f5f5; border-top: 1px solid rgba(0, 0, 0, 0.055) }
+html[data-theme="light"] .related-posts__title { color: #121212 }

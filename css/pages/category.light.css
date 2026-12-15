@@ -1,0 +1,61 @@
+/* Light theme for pages/category.css: made by tools/make-light-theme.mjs, do not edit by hand (fixes go in light-extra.css). */
+html[data-theme="light"] .settings-modal__header h3 { color: #121212 }
+html[data-theme="light"] .settings-section h4 { color: #121212 }
+html[data-theme="light"] .content-header h1 { color: #121212 }
+html[data-theme="light"] .profile-section__header h2 { color: #121212 }
+html[data-theme="light"] .category-header { border-bottom: 1px solid rgba(0, 0, 0, 0.028) }
+html[data-theme="light"] .category-header .category-info p { color: #575757 }
+html[data-theme="light"] .category-header .category-stats span { color: #575757 }
+html[data-theme="light"] .category-header .category-subcategories { border-top: 1px solid rgba(0, 0, 0, 0.044) }
+html[data-theme="light"] .subcategories .subcategory-header p, html[data-theme="light"] .category-subcategories .subcategory-header p { color: #575757 }
+html[data-theme="light"] .subcategories .subcategory-card, html[data-theme="light"] .category-subcategories .subcategory-card { background: rgba(0, 0, 0, 0.017); border: 1px solid rgba(0, 0, 0, 0.028) }
+html[data-theme="light"] .subcategories .subcategory-card .product-count, html[data-theme="light"] .category-subcategories .subcategory-card .product-count { color: #575757 }
+html[data-theme="light"] .brand-carousel .brand-item { background: rgba(0, 0, 0, 0.017); border: 1px solid rgba(0, 0, 0, 0.044) }
+html[data-theme="light"] .brand-carousel .brand-item:hover { background: rgba(0, 0, 0, 0.044); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.084) }
+html[data-theme="light"] .brand-carousel .carousel-nav { background: rgba(0, 0, 0, 0.028); border: 1px solid rgba(0, 0, 0, 0.055); color: #575757 }
+html[data-theme="light"] .filters-sidebar { background: rgba(0, 0, 0, 0.011); border: 1px solid rgba(0, 0, 0, 0.028) }
+html[data-theme="light"] .filters-sidebar .filter-header { border-bottom: 1px solid rgba(0, 0, 0, 0.028) }
+html[data-theme="light"] .filters-sidebar .filter-group { border-bottom: 1px solid rgba(0, 0, 0, 0.028) }
+html[data-theme="light"] .filters-sidebar .filter-title i { color: #575757 }
+html[data-theme="light"] .filters-sidebar .filter-search input { background: rgba(0, 0, 0, 0.017); border: 1px solid rgba(0, 0, 0, 0.044); color: #121212 }
+html[data-theme="light"] .filters-sidebar .filter-search i { color: #575757 }
+html[data-theme="light"] .filters-sidebar .filter-checkbox .checkmark { background: rgba(0, 0, 0, 0.017); border: 1.5px solid rgba(0, 0, 0, 0.11) }
+html[data-theme="light"] .filters-sidebar .filter-checkbox .checkmark::after { border: solid #4d4d4d }
+html[data-theme="light"] .filters-sidebar .filter-checkbox .label { color: #121212 }
+html[data-theme="light"] .filters-sidebar .filter-checkbox .count { color: #575757 }
+html[data-theme="light"] .filters-sidebar .filter-radio .radio-mark { background: rgba(0, 0, 0, 0.017); border: 1.5px solid rgba(0, 0, 0, 0.11) }
+html[data-theme="light"] .filters-sidebar .filter-radio .rating-text { color: #575757 }
+html[data-theme="light"] .filters-sidebar .price-inputs input { background: rgba(0, 0, 0, 0.017); border: 1px solid rgba(0, 0, 0, 0.044); color: #121212 }
+html[data-theme="light"] .filters-sidebar .price-inputs span { color: #575757 }
+html[data-theme="light"] .filters-sidebar .price-range input[type=range]::-webkit-slider-thumb { border: 2px solid #4d4d4d; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.084) }
+html[data-theme="light"] .filters-sidebar .price-range input[type=range]::-moz-range-thumb { border: 2px solid #4d4d4d; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.084) }
+html[data-theme="light"] .filters-sidebar .price-range .range-track { background: rgba(0, 0, 0, 0.055) }
+html[data-theme="light"] .filters-sidebar .price-labels { color: #575757 }
+html[data-theme="light"] .products-main .products-toolbar { background: rgba(0, 0, 0, 0.011); border: 1px solid rgba(0, 0, 0, 0.028) }
+html[data-theme="light"] .products-main .products-toolbar .results-info { color: #575757 }
+html[data-theme="light"] .products-main .products-toolbar .results-info strong { color: #121212 }
+html[data-theme="light"] .products-main .products-toolbar .view-toggle { background: rgba(0, 0, 0, 0.017) }
+html[data-theme="light"] .products-main .products-toolbar .view-toggle .view-btn { color: #575757 }
+html[data-theme="light"] .products-main .products-toolbar .view-toggle .view-btn:hover { color: #121212 }
+html[data-theme="light"] .products-main .products-toolbar .sort-dropdown select { background: rgba(0, 0, 0, 0.017); border: 1px solid rgba(0, 0, 0, 0.044); color: #121212 }
+html[data-theme="light"] .products-main .products-toolbar .sort-dropdown select option { background: #fdfdfd }
+html[data-theme="light"] .products-main .active-filters .filter-tag { color: #121212 }
+html[data-theme="light"] .product-card { background: rgba(0, 0, 0, 0.011); border: 1px solid rgba(0, 0, 0, 0.028) }
+html[data-theme="light"] .product-card:hover { box-shadow: 0 12px 32px rgba(0, 0, 0, 0.112) }
+html[data-theme="light"] .product-card .product-image { background: rgba(0, 0, 0, 0.017) }
+html[data-theme="light"] .product-card .product-image .product-actions .action-btn { background: rgba(247, 247, 247, 0.9); border: 1px solid rgba(0, 0, 0, 0.055); color: #121212 }
+html[data-theme="light"] .product-card .product-content { background: linear-gradient(180deg, rgba(237, 50, 55, 0.1) 0%, rgba(0, 0, 0, 0.006) 50%, rgba(255, 255, 255, 0) 100%) }
+html[data-theme="light"] .product-card .product-content .product-title a { color: #121212 }
+html[data-theme="light"] .product-card .product-content .product-rating .rating-count { color: #575757 }
+html[data-theme="light"] .product-card .product-content .product-specs { border-bottom: 1px solid rgba(0, 0, 0, 0.028) }
+html[data-theme="light"] .product-card .product-content .product-specs span { color: #575757; background: rgba(0, 0, 0, 0.017) }
+html[data-theme="light"] .product-card .product-content .product-price .price-original { color: #575757 }
+html[data-theme="light"] .pagination .page-btn { background: rgba(0, 0, 0, 0.017); border: 1px solid rgba(0, 0, 0, 0.044); color: #121212 }
+html[data-theme="light"] .pagination .page-dots { color: #575757 }
+html[data-theme="light"] .footer { background: rgba(0, 0, 0, 0.011); border-top: 1px solid rgba(0, 0, 0, 0.028) }
+html[data-theme="light"] .footer .footer-section p { color: #575757 }
+html[data-theme="light"] .footer .footer-section ul li a { color: #575757 }
+html[data-theme="light"] .footer .footer-section .social-links a { background: rgba(0, 0, 0, 0.028); color: #121212 }
+html[data-theme="light"] .footer .footer-bottom { border-top: 1px solid rgba(0, 0, 0, 0.028) }
+html[data-theme="light"] .footer .footer-bottom p { color: #575757 }
+html[data-theme="light"] .product-card .product-content .product-price::before { background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.12) 0%, rgba(247, 247, 247, 0.85) 10%, transparent 100%) }

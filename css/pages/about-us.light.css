@@ -1,0 +1,16 @@
+/* Light theme for pages/about-us.css: made by tools/make-light-theme.mjs, do not edit by hand (fixes go in light-extra.css). */
+html[data-theme="light"] .about-hero .hero-image img { box-shadow: 0 20px 60px rgba(0, 0, 0, 0.112) }
+html[data-theme="light"] .our-story .story-image .image-wrapper .image-overlay .overlay-icon i { color: #121212 }
+html[data-theme="light"] .our-story .story-image .floating-card { background: rgba(247, 247, 247, 0.95); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.14) }
+html[data-theme="light"] .value-card { background: rgba(0, 0, 0, 0.011); border: 1px solid rgba(0, 0, 0, 0.028) }
+html[data-theme="light"] .value-card:hover { background: rgba(0, 0, 0, 0.028); box-shadow: 0 15px 40px rgba(0, 0, 0, 0.084) }
+html[data-theme="light"] .value-card:hover .value-icon i { color: #121212 }
+html[data-theme="light"] .feature-card { background: rgba(0, 0, 0, 0.011); border: 1px solid rgba(0, 0, 0, 0.028) }
+html[data-theme="light"] .feature-card:hover { background: rgba(0, 0, 0, 0.028); box-shadow: 0 12px 35px rgba(0, 0, 0, 0.084) }
+html[data-theme="light"] .feature-card:hover .feature-icon i { color: #121212 }
+html[data-theme="light"] .feature-card:hover .feature-badge { color: #121212 }
+html[data-theme="light"] .team-member .member-image .member-overlay .social-links a { background: rgba(0, 0, 0, 0.11); color: #121212 }
+html[data-theme="light"] .team-member .member-image .member-overlay .social-links a:hover { background: #ffffff }
+html[data-theme="light"] .team-member:hover .member-badge { color: #121212 }
+html[data-theme="light"] .cta-section .cta-content .cta-icon i { color: #121212 }
+html[data-theme="light"] .cta-section .btn-cta-secondary:hover { color: #121212 }
