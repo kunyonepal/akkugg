@@ -92,6 +92,9 @@
     var s = A.subcategory(p.subcategory), c = A.category(p.category);
     return (s && s.name) || (c && c.name) || '';
   };
+  /* stock 'order': not on the shelf, the shop gets it when ordered; how long that takes is a shop setting */
+  A.orderNote = function () { var d = (A.site && A.site.delivery) || {}; return d.orderNote || 'Delivered in 1-3 days after we confirm your order'; };
+  A.stockWord = function (s) { return s === 'out' ? 'Out of stock' : s === 'low' ? 'Few left' : s === 'order' ? 'On order' : 'In stock'; };
   A.shortName = function (p) { return String(p.name).split(' - ')[0]; };
 
   /* ---------- marketplace: other stores' prices for a product (p.offers, cheapest in-stock first; p.seller = the best one) ---------- */
@@ -373,7 +376,7 @@
       '</div></a>';
   };
   R.stockPill = function (p) {
-    return p.upcoming ? '<span class="badge-btn badge-btn--muted">' + (A.preorder(p) ? 'Pre-order' : 'Coming soon') + '</span>' : p.stock === 'out' ? '<span class="badge-btn badge-btn--muted">Out of stock</span>' : '<span class="badge-btn badge-btn--primary">' + (p.stock === 'low' ? 'Few left' : 'In stock') + '</span>';
+    return p.upcoming ? '<span class="badge-btn badge-btn--muted">' + (A.preorder(p) ? 'Pre-order' : 'Coming soon') + '</span>' : p.stock === 'out' ? '<span class="badge-btn badge-btn--muted">Out of stock</span>' : p.stock === 'order' ? '<span class="badge-btn badge-btn--muted">On order</span>' : '<span class="badge-btn badge-btn--primary">' + (p.stock === 'low' ? 'Few left' : 'In stock') + '</span>';
   };
 
   /* Home: featured sidebar row */

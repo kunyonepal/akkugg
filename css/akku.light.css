@@ -199,3 +199,5 @@ html[data-theme="light"] .recommended-item .btn-add-small { color: #121212 }
 html[data-theme="light"] .product-description .description-more { color: var(--akku-muted, #413d3e) }
 html[data-theme="light"] .product-description .description-list { color: var(--akku-muted, #413d3e) }
 html[data-theme="light"] .product-card .product-content .product-specs span { color: var(--akku-muted, #413d3e); background: rgba(0, 0, 0, 0.028); border: 1px solid rgba(0, 0, 0, 0.033) }
+html[data-theme="light"] .akku-blog__empty { color: var(--akku-muted, #413d3e) }
+html[data-theme="light"] .akku-order-note { color: var(--akku-muted, #413d3e) }

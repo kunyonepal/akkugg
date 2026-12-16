@@ -65,7 +65,7 @@
         var price = Number(card.get('price'));
         if (price < F.price[0] || price > F.price[1]) return false;
       }
-      if (F.inStock && card.get('stock') === 'out') return false;
+      if (F.inStock && (card.get('stock') === 'out' || card.get('stock') === 'order')) return false;
       if (F.onSale && !(Number(card.get('discount')) > 0)) return false;
       return true;
     }

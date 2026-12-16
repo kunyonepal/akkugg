@@ -33,7 +33,7 @@
       if (!stores.length) { A.refresh(empty); return; }
       list.innerHTML = lines.map(function (l) {
         var m = A.lineMedia(l, 400, 400), p = l.product, st = p && l.seller ? (A.offer(p, l.seller) || {}).stock : p && p.shop ? p.shop.stock : p && p.stock;
-        var stock = st === 'low' ? '<span class="stock-status low-stock"><i class="fas fa-exclamation-circle"></i> Few left</span>' : '<span class="stock-status in-stock"><i class="fas fa-check-circle"></i> In Stock</span>';
+        var stock = st === 'order' ? '<span class="stock-status low-stock" title="' + A.esc(A.orderNote()) + '"><i class="fas fa-truck"></i> On order</span>' : st === 'low' ? '<span class="stock-status low-stock"><i class="fas fa-exclamation-circle"></i> Few left</span>' : '<span class="stock-status in-stock"><i class="fas fa-check-circle"></i> In Stock</span>';
         return '<div class="cart-item" data-key="' + A.esc(l.key) + '">' +
           '<div class="cart-item__image ' + m.cls + '"><a href="' + m.href + '" tabindex="-1" aria-hidden="true">' + m.html + '</a></div>' +
           '<div class="cart-item__details">' +

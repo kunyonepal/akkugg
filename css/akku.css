@@ -1151,3 +1151,10 @@ section.container.akku-emi-page { max-width: 980px; }
   .key-features .feature-card h5 { font-size: 13px !important; margin-bottom: 4px; overflow-wrap: anywhere; }
   .key-features .feature-card p { font-size: 12px; line-height: 1.4; margin: 0; overflow-wrap: anywhere; }
 }
+
+/* long spec values (part numbers, port lists) wrap instead of pushing the table wider than a phone */
+.specs-table td, .specs-table th { overflow-wrap: anywhere; word-break: normal; }
+.akku-blog__empty { text-align: center; color: var(--akku-muted, #b9b1b3); margin: 8px 0 40px; }
+/* "On order" products: how long they take, under the stock badge */
+.akku-order-note { display: block; font-size: 13px; line-height: 1.4; color: var(--akku-muted, #b9b1b3); margin-top: 6px; }
+.akku-order-note::before { content: "\f0d1"; font-family: "Font Awesome 5 Free"; font-weight: 900; margin-right: 6px; color: #ed3237; }
