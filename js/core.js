@@ -287,6 +287,14 @@
       var score = 0, all = true;
       words.forEach(function (w) {
         var s = 0;
+        /* a short number ("7" in "ryzen 7", "15" in "iphone 15") has to be a whole word, so it does not match 7500F or 150W */
+        if (/^\d{1,2}$/.test(w)) {
+          var re = new RegExp('(^|[^a-z0-9])' + w + '(?![0-9])');
+          s = re.test(name) ? 9 : re.test(extra) ? 2 : 0;
+          if (!s) all = false;
+          score += s;
+          return;
+        }
         if (name.indexOf(w) === 0) s = 12;
         else if (new RegExp('(^|[^a-z0-9])' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).test(name)) s = 9;
         else if (name.indexOf(w) !== -1) s = 6;
@@ -294,11 +302,12 @@
         else if (cat.indexOf(w) !== -1 || cat.indexOf(w.replace(/s$/, '')) !== -1) s = 4;
         else if (extra.indexOf(w) !== -1) s = 2;
         if (!s) all = false;
+        else if (s >= 6) { var at = name.indexOf(w); if (at !== -1 && at < 16) s += 2; }   // a word near the start of the name is what the product is
         score += s;
       });
       if (all) scored.push([score, p]);
     });
-    scored.sort(function (a, b) { return b[0] - a[0] || a[1].price - b[1].price; });
+    scored.sort(function (a, b) { return b[0] - a[0] || (b[1].rank || 0) - (a[1].rank || 0) || a[1].price - b[1].price; });
     var out = scored.map(function (x) { return x[1]; });
     return limit ? out.slice(0, limit) : out;
   };

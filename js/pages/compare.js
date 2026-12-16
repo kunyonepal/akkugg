@@ -7,6 +7,9 @@
     var grid = $('#comparisonGrid');
     if (!grid) return;
     var specs = $('#specsSection'), table = $('#specsTable'), diffOnly = false;
+    /* js/specs.js (loaded only here) holds every product's full specification list */
+    var full = A.fullSpecs || {};
+    (A.catalog.products || []).forEach(function (p) { if (full[p.id]) p.specs = full[p.id]; });
 
     function render() {
       var items = A.compare.all().map(A.product).filter(Boolean);

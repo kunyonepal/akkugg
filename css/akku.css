@@ -969,7 +969,10 @@ section.container.akku-emi-page { max-width: 980px; }
   .product-card .product-category { font-size: 10px; margin-bottom: 4px; }
   .product-card .product-title { font-size: 13px; line-height: 1.35; margin-bottom: 6px; }
   .product-card .product-title a { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; white-space: normal; }
-  .product-card .product-specs { display: none; }
+  .product-card .product-content .product-specs { gap: 4px; margin-bottom: 8px; }
+  .product-card .product-content .product-specs span { font-size: 10px; padding: 3px 6px; }
+  .product-card .product-content .product-specs span:nth-child(n+3) { display: none; }
+  .product-card .product-content .product-specs span i { display: none; }
   .product-card .product-price { flex-wrap: wrap; gap: 2px 6px; align-items: baseline; }
   .product-card .price-current { font-size: 15px; }
   .product-card .price-original { font-size: 11px; }
@@ -1128,3 +1131,23 @@ section.container.akku-emi-page { max-width: 980px; }
 .akku-checkout-empty { text-align: center; }
 .akku-checkout-empty .empty-cart__content, .akku-checkout-empty .akku-empty-icon { margin-left: auto; margin-right: auto; }
 @media (max-width: 576px) { .compare-slot .search-box input { font-size: 13px; padding-left: 30px; padding-right: 6px; } .compare-slot .search-box > i { left: 10px; } }
+
+/* product description: extra paragraphs and lists written in the admin */
+.product-description .description-more { color: var(--akku-muted, #b9b1b3); line-height: 1.7; margin: 12px 0 0; }
+.product-description .description-sub { font-weight: 600; margin: 16px 0 6px; }
+.product-description .description-list { margin: 0 0 8px; padding-left: 20px; line-height: 1.7; color: var(--akku-muted, #b9b1b3); }
+
+/* product cards: two-line names and the key specs (processor, memory, screen ...) under them */
+.product-card .product-content .product-title { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.75em; }
+.product-card .product-content .product-title a { white-space: normal; }
+.product-card .product-content .product-specs { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; padding: 0; border: 0; min-height: 22px; }
+.product-card .product-content .product-specs span { font-size: 11px; line-height: 1.3; color: var(--akku-muted, #b9b1b3); background: rgba(255, 255, 255, .05); border: 1px solid rgba(255, 255, 255, .06); padding: 3px 8px; border-radius: 6px; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.product-card .product-content .product-specs span i { color: #ed3237; font-size: 10px; }
+@media (max-width: 576px) {
+  /* product page key features: two small cards per row */
+  .key-features .features-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px; }
+  .key-features .feature-card { padding: 12px !important; text-align: left; min-width: 0; }
+  .key-features .feature-card .feature-icon { width: 34px !important; height: 34px !important; margin: 0 0 8px !important; font-size: 14px; }
+  .key-features .feature-card h5 { font-size: 13px !important; margin-bottom: 4px; overflow-wrap: anywhere; }
+  .key-features .feature-card p { font-size: 12px; line-height: 1.4; margin: 0; overflow-wrap: anywhere; }
+}
