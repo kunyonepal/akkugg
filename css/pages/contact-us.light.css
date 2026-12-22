@@ -1,16 +1,30 @@
 /* Light theme for pages/contact-us.css: made by tools/make-light-theme.mjs, do not edit by hand (fixes go in light-extra.css). */
-html[data-theme="light"] .info-card { background: rgba(0, 0, 0, 0.011); border: 1px solid rgba(0, 0, 0, 0.028) }
-html[data-theme="light"] .info-card:hover { background: rgba(0, 0, 0, 0.028) }
-html[data-theme="light"] .info-card:hover .info-icon i { color: #121212 }
-html[data-theme="light"] .social-links .social-icons a { background: rgba(0, 0, 0, 0.028); border: 1px solid rgba(0, 0, 0, 0.055) }
-html[data-theme="light"] .social-links .social-icons a:hover { color: #121212 }
-html[data-theme="light"] .contact-form-section { background: rgba(0, 0, 0, 0.011); border: 1px solid rgba(0, 0, 0, 0.028) }
+html[data-theme="light"] .contact-header__badge { background: linear-gradient(135deg, rgba(237, 50, 55, 0.06), rgba(255, 107, 0, 0.06)); border: 1px solid rgba(20, 20, 24, 0.12); color: #c21116 }
+html[data-theme="light"] .contact-header h1 { background: linear-gradient(135deg, #c21116, #a34400); -webkit-background-clip: text; -webkit-text-fill-color: transparent }
+html[data-theme="light"] .info-card { background: #ffffff; border: 1px solid rgba(0, 0, 0, 0.028) }
+html[data-theme="light"] .info-card:hover { background: rgba(0, 0, 0, 0.028); border-color: var(--primary-color) }
+html[data-theme="light"] .info-card:hover .info-icon { background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)) }
+html[data-theme="light"] .info-card:hover .info-icon i { color: #fff }
+html[data-theme="light"] .info-card .info-icon { background: rgba(237, 50, 55, 0.04) }
+html[data-theme="light"] .info-card .info-icon i { color: #c21116 }
+html[data-theme="light"] .social-links { background: linear-gradient(135deg, rgba(237, 50, 55, 0.04), rgba(255, 107, 0, 0.04)); border: 1px solid rgba(20, 20, 24, 0.12) }
+html[data-theme="light"] .social-links .social-icons a { background: #ffffff; border: 1px solid rgba(0, 0, 0, 0.055) }
+html[data-theme="light"] .social-links .social-icons a:hover { background: var(--primary-color); border-color: var(--primary-color); color: #fff }
+html[data-theme="light"] .contact-form-section { background: #ffffff; border: 1px solid rgba(0, 0, 0, 0.028) }
 html[data-theme="light"] .contact-form-section .form-header { border-bottom: 1px solid rgba(0, 0, 0, 0.028) }
-html[data-theme="light"] .contact-form .form-group input, html[data-theme="light"] .contact-form .form-group select, html[data-theme="light"] .contact-form .form-group textarea { background: rgba(0, 0, 0, 0.028); border: 1px solid rgba(0, 0, 0, 0.055) }
-html[data-theme="light"] .contact-form .form-group input:focus, html[data-theme="light"] .contact-form .form-group select:focus, html[data-theme="light"] .contact-form .form-group textarea:focus { background: rgba(0, 0, 0, 0.044) }
-html[data-theme="light"] .contact-form .form-group input::placeholder, html[data-theme="light"] .contact-form .form-group select::placeholder, html[data-theme="light"] .contact-form .form-group textarea::placeholder { color: rgba(0, 0, 0, 0.57) }
-html[data-theme="light"] .contact-form .btn-submit { color: #121212 }
+html[data-theme="light"] .contact-form-section .form-header h2 i { color: #c21116 }
+html[data-theme="light"] .contact-form .form-group label i { color: #c21116 }
+html[data-theme="light"] .contact-form .form-group input, html[data-theme="light"] .contact-form .form-group select, html[data-theme="light"] .contact-form .form-group textarea { background: #ffffff; border: 1px solid rgba(0, 0, 0, 0.055) }
+html[data-theme="light"] .contact-form .form-group input:focus, html[data-theme="light"] .contact-form .form-group select:focus, html[data-theme="light"] .contact-form .form-group textarea:focus { outline: none; border-color: var(--primary-color); background: rgba(0, 0, 0, 0.044); box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.03) }
+html[data-theme="light"] .contact-form .form-group input::placeholder, html[data-theme="light"] .contact-form .form-group select::placeholder, html[data-theme="light"] .contact-form .form-group textarea::placeholder { color: rgba(0, 0, 0, 0.66) }
+html[data-theme="light"] .contact-form .form-group input.error, html[data-theme="light"] .contact-form .form-group select.error, html[data-theme="light"] .contact-form .form-group textarea.error { background: rgba(255, 68, 68, 0.02) }
+html[data-theme="light"] .contact-form .form-group .error-message { color: #c30000 }
+html[data-theme="light"] .contact-form .form-footer .form-note { background: rgba(40, 167, 69, 0.04); border: 1px solid rgba(20, 20, 24, 0.12); color: #306f33 }
+html[data-theme="light"] .contact-form .btn-submit { background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); border: none; border-radius: 12px; color: #fff }
 html[data-theme="light"] .contact-form .btn-submit::before { background: linear-gradient(90deg, transparent, rgba(0, 0, 0, 0.11), transparent) }
-html[data-theme="light"] .faq-link-card { background: rgba(0, 0, 0, 0.011); border: 1px solid rgba(0, 0, 0, 0.028) }
-html[data-theme="light"] .faq-link-card:hover { background: rgba(0, 0, 0, 0.028) }
+html[data-theme="light"] .contact-form .btn-submit:hover { box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1) }
+html[data-theme="light"] .form-success i { color: #1a6d2d }
+html[data-theme="light"] .faq-link-card { background: #ffffff; border: 1px solid rgba(0, 0, 0, 0.028) }
+html[data-theme="light"] .faq-link-card:hover { background: rgba(0, 0, 0, 0.028); border-color: var(--primary-color) }
+html[data-theme="light"] .faq-link-card:hover i { color: #c21116 }
 html[data-theme="light"] .map-container { border: 1px solid rgba(0, 0, 0, 0.028) }

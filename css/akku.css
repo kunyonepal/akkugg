@@ -422,7 +422,7 @@ a.view-product-btn { text-decoration: none; display: inline-flex; align-items: c
 .akku-rate label { font-size: 26px; color: rgba(255,255,255,.25); cursor: pointer; }
 .akku-rate input:checked ~ label, .akku-rate label:hover, .akku-rate label:hover ~ label { color: #fbbf24; }
 .akku-rate input:focus-visible + label { outline: 2px solid #ED3237; outline-offset: 2px; }
-.akku-preview-bar { background: #ED3237; color: #fff; text-align: center; font-size: 13px; font-weight: 600; padding: 6px 12px; line-height: 1.4; }
+.akku-preview-bar { background: #c8171d; color: #fff; text-align: center; font-size: 13px; font-weight: 600; padding: 6px 12px; line-height: 1.4; }
 .akku-preview-bar i { margin-right: 6px; }
 
 /* ---------- ask for price, quotation and back-in-stock forms ---------- */
@@ -1154,7 +1154,30 @@ section.container.akku-emi-page { max-width: 980px; }
 
 /* long spec values (part numbers, port lists) wrap instead of pushing the table wider than a phone */
 .specs-table td, .specs-table th { overflow-wrap: anywhere; word-break: normal; }
+@media (max-width: 576px) { .specs-table :is(td, th):first-child { min-width: 118px; overflow-wrap: break-word; } }
 .akku-blog__empty { text-align: center; color: var(--akku-muted, #b9b1b3); margin: 8px 0 40px; }
 /* "On order" products: how long they take, under the stock badge */
 .akku-order-note { display: block; font-size: 13px; line-height: 1.4; color: var(--akku-muted, #b9b1b3); margin-top: 6px; }
 .akku-order-note::before { content: "\f0d1"; font-family: "Font Awesome 5 Free"; font-weight: 900; margin-right: 6px; color: #ed3237; }
+/* On order: the delivery note gets its own line under the badge and item code (no dangling "|" on phones) */
+.product-detail__rating .akku-order-note { flex-basis: 100%; order: 2; margin-top: -6px; }
+.product-detail__rating:has(.akku-order-note) .separator { display: none; }
+/* a payment method with no logo (cash on delivery) shown as icon + name in the footer */
+.footer-v2__payment-methods .payment-logo--text { display: inline-flex; align-items: center; gap: 8px; height: 40px; font-size: .85rem; font-weight: 600; color: var(--akku-muted, #b9b1b3); }
+.footer-v2__payment-methods .payment-logo--text i { color: #ed3237; }
+/* cart summary: a payment method with no logo; wishlist: On order badge; deeper green so the white words read */
+.akku-pay-text { display: inline-flex; align-items: center; gap: 6px; font-size: .85rem; font-weight: 600; color: #fff; }
+.akku-pay-text i { color: #ed3237; }
+.stock-badge--in { background: #1b7a35; color: #fff; }
+.stock-badge--order { background: #1f5fa8; color: #fff; }
+.category-card__badge { background: linear-gradient(135deg, #c8171d 0%, #a8350a 100%); color: #fff; }
+/* phones: the PC Components card grows with its words instead of cutting them off */
+@media (max-width: 768px) {
+  .pc-components__column--center .component-card { height: auto; min-height: 0; }
+  .component-card--dark-red .component-card__content { height: auto; }
+  .component-card--dark-red .component-card__split-top { height: auto; padding: 24px 16px; }
+  .component-card--dark-red .component-card__split-bottom { height: 200px; flex: none; }
+}
+/* small red labels on tinted dark panels: a lighter red so they read (the light theme has its own shade) */
+html:not([data-theme="light"]) :is(.specs-table .specs-category td, .component-card__header .required-badge, .contact-header__badge, .contact-header__badge span) { color: #ff6b6f; }
+:is(.top-deals-smartphones__view-all, .top-selling__view-all, .featured-products__view-all, .section__link) { white-space: nowrap; flex-shrink: 0; }

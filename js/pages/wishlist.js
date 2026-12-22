@@ -13,7 +13,7 @@
       if (s === 'price-high') items.sort(function (a, b) { return b.price - a.price; });
       if (s === 'discount') items.sort(function (a, b) { return A.discount(b) - A.discount(a); });
       $('[data-w-total]').textContent = items.length;
-      $('[data-w-stock]').textContent = items.filter(function (p) { return p.stock !== 'out'; }).length;
+      $('[data-w-stock]').textContent = items.filter(function (p) { return p.stock !== 'out' && p.stock !== 'order' && !p.upcoming; }).length;
       $('[data-w-sale]').textContent = items.filter(function (p) { return A.discount(p) > 0; }).length;
       var value = items.reduce(function (n, p) { return n + p.price; }, 0), v = $('[data-w-value]');
       v.setAttribute('data-price', value); v.textContent = A.money(value);
@@ -25,7 +25,7 @@
         return '<div class="wishlist-item' + (out ? ' out-of-stock' : '') + '" data-pid="' + p.id + '">' +
           '<button class="wishlist-remove" type="button" data-w-remove aria-label="Remove ' + A.esc(A.shortName(p)) + ' from wishlist"><i class="fas fa-times"></i></button>' +
           '<a class="wishlist-item__image ' + A.mediaClass(p) + '" href="' + A.productUrl(p) + '" tabindex="-1" aria-hidden="true">' + A.media(p, 400, 300) +
-            '<span class="stock-badge ' + (out ? 'stock-badge--out">Out of Stock' : 'stock-badge--in">In Stock') + '</span></a>' +
+            '<span class="stock-badge ' + (out ? 'stock-badge--out">Out of Stock' : p.stock === 'order' ? 'stock-badge--order">On order' : 'stock-badge--in">In Stock') + '</span></a>' +
           '<div class="wishlist-item__content">' +
             '<h3><a href="' + A.productUrl(p) + '">' + A.esc(A.shortName(p)) + '</a></h3>' +
             '<p class="wishlist-item__desc">' + A.esc((p.chips || []).join(' | ')) + '</p>' +

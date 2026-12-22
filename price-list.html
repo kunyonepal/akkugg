@@ -23,14 +23,14 @@
     <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
     <link rel="preload" href="assets/fonts/bai-jamjuree-400.woff" as="font" type="font/woff" crossorigin>
     <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css?v=93a39c7b56">
-    <script src="js/theme.js?v=610d74958a"></script>
-    <link rel="stylesheet" href="css/base.css?v=f441a2e3bd">
-    <link rel="stylesheet" href="css/base.light.css?v=c91d5c3666">
-    <link rel="stylesheet" href="css/pages/category.css?v=d931d68642">
-    <link rel="stylesheet" href="css/pages/category.light.css?v=ef6ab5db60">
-    <link rel="stylesheet" href="css/akku.css?v=233a9eb095">
-    <link rel="stylesheet" href="css/akku.light.css?v=1fabc2faef">
-    <link rel="stylesheet" href="css/light-extra.css?v=d374583df7">
+    <script src="js/theme.js?v=ab639285bf"></script>
+    <link rel="stylesheet" href="css/base.css?v=899a39b7b4">
+    <link rel="stylesheet" href="css/base.light.css?v=e6836a17db">
+    <link rel="stylesheet" href="css/pages/category.css?v=9071ed604c">
+    <link rel="stylesheet" href="css/pages/category.light.css?v=fbdce31ac9">
+    <link rel="stylesheet" href="css/akku.css?v=9f5c6ebfd5">
+    <link rel="stylesheet" href="css/akku.light.css?v=d7bf2de788">
+    <link rel="stylesheet" href="css/light-extra.css?v=b2c454959d">
 </head>
 <body class="dark-theme" data-page="price-list">
     <div class="akku-preview-bar" role="note"><i class="fas fa-eye"></i> Preview of the Akku.GG store. Orders placed here are not sent to the store.</div>
@@ -78,14 +78,47 @@
         <nav class="header__nav" id="mainNav" aria-label="Main">
             <ul>
                 <li><a href="index.html">Home</a></li>
-                <li><a href="laptops.html">Laptops</a></li>
-                <li><a href="desktops.html">Desktop PCs</a></li>
+                <li class="has-dropdown">
+                    <a href="laptops.html">Laptops</a>
+                    <button class="dropdown-toggle" type="button" aria-label="Toggle Laptops menu" aria-expanded="false"><i class="fas fa-chevron-down"></i></button>
+                    <div class="dropdown-menu">
+                        <a href="laptops/gaming-laptops.html" class="dropdown-item">Gaming Laptops</a>
+                        <a href="laptops/business-laptops.html" class="dropdown-item">Business Laptops</a>
+                        <a href="laptops/student-laptops.html" class="dropdown-item">Student Laptops</a>
+                        <a href="laptops/ultrabooks.html" class="dropdown-item">Ultrabooks</a>
+                    </div>
+                </li>
+                <li class="has-dropdown">
+                    <a href="desktops.html">Desktop PCs</a>
+                    <button class="dropdown-toggle" type="button" aria-label="Toggle Desktop PCs menu" aria-expanded="false"><i class="fas fa-chevron-down"></i></button>
+                    <div class="dropdown-menu">
+                        <a href="desktops/gaming-pcs.html" class="dropdown-item">Gaming PCs</a>
+                        <a href="desktops/all-in-one.html" class="dropdown-item">All-in-One PCs</a>
+                        <a href="desktops/mini-pcs.html" class="dropdown-item">Mini PCs</a>
+                    </div>
+                </li>
                 <li><a href="pc-builder.html">Custom PC Build</a></li>
-                <li><a href="mobiles.html">Mobile Phones</a></li>
+                <li class="has-dropdown">
+                    <a href="mobiles.html">Mobile Phones</a>
+                    <button class="dropdown-toggle" type="button" aria-label="Toggle Mobile Phones menu" aria-expanded="false"><i class="fas fa-chevron-down"></i></button>
+                    <div class="dropdown-menu">
+                        <a href="mobiles/smartphones.html" class="dropdown-item">Smartphones</a>
+                        <a href="mobiles/tablets.html" class="dropdown-item">Tablets</a>
+                    </div>
+                </li>
                 <li class="has-dropdown">
                     <a href="peripherals.html">Peripherals</a>
                     <button class="dropdown-toggle" type="button" aria-label="Toggle Peripherals menu" aria-expanded="false"><i class="fas fa-chevron-down"></i></button>
                     <div class="dropdown-menu">
+                        <a href="peripherals/keyboards.html" class="dropdown-item">Keyboards</a>
+                        <a href="peripherals/mice.html" class="dropdown-item">Mice</a>
+                        <a href="peripherals/headsets.html" class="dropdown-item">Headsets</a>
+                        <a href="peripherals/microphones.html" class="dropdown-item">Microphones</a>
+                        <a href="peripherals/webcams.html" class="dropdown-item">Webcams</a>
+                        <a href="peripherals/mouse-pads.html" class="dropdown-item">Mouse Pads</a>
+                        <a href="peripherals/usb-hubs.html" class="dropdown-item">USB Hubs</a>
+                        <a href="peripherals/monitor-stands.html" class="dropdown-item">Monitor Stands</a>
+                        <a href="peripherals/laptop-accessories.html" class="dropdown-item">Laptop Accessories</a>
                         <a href="monitors.html" class="dropdown-item">Monitors</a>
                     </div>
                 </li>
@@ -141,7 +174,204 @@
 
         <section class="akku-pricelist container">
             <div class="akku-pricelist__tools"><input type="search" placeholder="Filter by product or brand" aria-label="Filter the price list" data-pl-filter><button type="button" class="btn btn-secondary" data-pl-print><i class="fas fa-print"></i> Print</button></div>
-            <p class="akku-muted">Our price list appears here when products are added.</p>
+            <h2 id="laptops">Laptops</h2>
+            <div class="akku-pricelist__wrap"><table class="akku-pricelist__table">
+                <thead><tr><th>Product</th><th>Brand</th><th class="num">Price</th><th>Stock</th></tr></thead>
+                <tbody>
+                    <tr data-pl-text="acer gadget e10 etbook m14p (amd ryzen 3 3200u | radeon vega 3 graphics) acer"><td><a href="product/acer-gadget-e10-etbook-m14p-amd-ryzen-3-3200u-radeon-vega-3-graphics.html">Acer Gadget E10 ETBook M14P (AMD Ryzen 3 3200U | Radeon Vega 3 Graphics)</a></td><td>Acer</td><td class="num"><span data-price="55859">Rs. 55,859</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="lenovo ideapad flex 5 2022 16iau7 (12th gen intel core i7-1255u | intel iris xe graphics) lenovo"><td><a href="product/lenovo-ideapad-flex-5-2022-16iau7-12th-gen-intel-core-i7-1255u-intel-iris-xe-grap.html">Lenovo IdeaPad Flex 5 2022 16IAU7 (12th Gen Intel Core i7-1255U | Intel Iris Xe Graphics)</a></td><td>Lenovo</td><td class="num"><span data-price="171500">Rs. 171,500</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="asus vivobook 14 2023 (13th gen intel core i5-1335u) asus"><td><a href="product/asus-vivobook-14-2023-13th-gen-intel-core-i5-1335u.html">ASUS VivoBook 14 2023 (13th Gen Intel Core i5-1335U)</a></td><td>ASUS</td><td class="num"><span data-price="93100">Rs. 93,100</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="asus vivobook go 14 2023 (13th gen intel core i3-n305 | intel uhd graphics) asus"><td><a href="product/asus-vivobook-go-14-2023-13th-gen-intel-core-i3-n305-intel-uhd-graphics.html">ASUS VivoBook Go 14 2023 (13th Gen Intel Core i3-N305 | Intel UHD Graphics)</a></td><td>ASUS</td><td class="num"><span data-price="108682">Rs. 108,682</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="lenovo ideapad slim 5 2-in-1 2025 (amd ryzen ai 7 350 | amd radeon graphics) lenovo"><td><a href="product/lenovo-ideapad-slim-5-2-in-1-2025-amd-ryzen-ai-7-350-amd-radeon-graphics.html">Lenovo IdeaPad Slim 5 2-in-1 2025 (AMD Ryzen AI 7 350 | AMD Radeon Graphics)</a></td><td>Lenovo</td><td class="num"><span data-price="125439">Rs. 125,439</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="dell latitude 3340 (intel core i3-1315u | intel uhd graphics) dell"><td><a href="product/dell-latitude-3340-intel-core-i3-1315u-intel-uhd-graphics.html">Dell Latitude 3340 (Intel Core i3-1315U | Intel UHD Graphics)</a></td><td>Dell</td><td class="num"><span data-price="80359">Rs. 80,359</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="lenovo thinkbook 14 g6 2024 g6 irl (13th gen intel core i7-1355u | intel iris xe graphics) lenovo"><td><a href="product/lenovo-thinkbook-14-g6-2024-g6-irl-13th-gen-intel-core-i7-1355u-intel-iris-xe-gra.html">Lenovo ThinkBook 14 G6 2024 G6 IRL (13th Gen Intel Core i7-1355U | Intel Iris Xe Graphics)</a></td><td>Lenovo</td><td class="num"><span data-price="165619">Rs. 165,619</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="dell vostro 3520 (core i3-1215u, intel uhd, 8gb ram, 512gb ssd, 15.6″ fhd) dell"><td><a href="product/dell-vostro-3520-coretm-i3-1215u-intel-uhd-8gb-ram-512gb-ssd-15-6-fhd.html">Dell Vostro 3520 (Core i3-1215U, intel UHD, 8GB RAM, 512GB SSD, 15.6″ FHD)</a></td><td>Dell</td><td class="num"><span data-price="88935">Rs. 88,935</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="msi modern 14 2021 (11th gen i7-1165g7, mx450) msi"><td><a href="product/msi-modern-14-2021-11th-gen-i7-1165g7-mx450.html">MSI Modern 14 2021 (11th Gen i7-1165G7, MX450)</a></td><td>MSI</td><td class="num"><span data-price="107800">Rs. 107,800</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="msi summit b15 a11m (i7 11th gen, intel iris xe) msi"><td><a href="product/msi-summit-b15-a11m-i7-11th-gen-intel-iris-xe.html">MSI Summit B15 A11M (i7 11th Gen, Intel Iris Xe)</a></td><td>MSI</td><td class="num"><span data-price="131320">Rs. 131,320</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="dell xps 13 dx13260 2026 (intel core 5 320 | intel graphics) dell"><td><a href="product/dell-xps-13-dx13260-2026-intel-core-5-320-intel-graphics.html">Dell XPS 13 DX13260 2026 (Intel Core 5 320 | Intel Graphics)</a></td><td>Dell</td><td class="num"><span data-price="130339">Rs. 130,339</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="lenovo yoga 7 2024 2-in-1 14ahp9 (amd ryzen 7 8840hs | amd radeon 780m graphics) lenovo"><td><a href="product/lenovo-yoga-7-2024-2-in-1-14ahp9-amd-ryzen-7-8840hs-amd-radeon-780m-graphics.html">Lenovo Yoga 7 2024 2-in-1 14AHP9 (AMD Ryzen 7 8840HS | AMD Radeon 780M Graphics)</a></td><td>Lenovo</td><td class="num"><span data-price="245979">Rs. 245,979</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="hp envy 13 2021(intel-i5 11th gen, 8gb ram, 256gb ssd, 13.3&quot; fhd display) hp"><td><a href="product/hp-envy-13-2021-intel-i5-11th-gen-8gb-ram-256gb-ssd-13-3-fhd-display.html">HP Envy 13 2021(Intel-i5 11th Gen, 8GB RAM, 256GB SSD, 13.3&quot; FHD Display)</a></td><td>HP</td><td class="num"><span data-price="112700">Rs. 112,700</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="apple macbook air m2 13 inch apple"><td><a href="product/apple-macbook-air-m2-13-inch.html">Apple MacBook Air M2 13 inch</a></td><td>Apple</td><td class="num"><span data-price="151899">Rs. 151,899</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="asus zenbook 14 2025 (intel core ultra 9 285h | intel arc graphics) asus"><td><a href="product/asus-zenbook-14-2025-intel-core-ultra-9-285h-intel-arc-graphics.html">ASUS Zenbook 14 2025 (Intel Core Ultra 9 285H | Intel Arc Graphics)</a></td><td>ASUS</td><td class="num"><span data-price="215599">Rs. 215,599</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="acer nitro v15 2023 anv15-41-r5je (amd ryzen 5 7535hs | rtx 3050 graphics) acer"><td><a href="product/acer-nitro-v15-2023-anv15-41-r5je-amd-ryzen-5-7535hs-rtx-3050-graphics.html">Acer Nitro V15 2023 ANV15-41-R5JE (AMD Ryzen 5 7535HS | RTX 3050 Graphics)</a></td><td>Acer</td><td class="num"><span data-price="142099">Rs. 142,099</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="lenovo legion 7 2024 16irx9 (14th gen intel core i7-14700hx | rtx 4060 graphics) lenovo"><td><a href="product/lenovo-legion-7-2024-16irx9-14th-gen-intel-core-i7-14700hx-rtx-4060-graphics.html">Lenovo Legion 7 2024 16IRX9 (14th Gen Intel Core i7-14700HX | RTX 4060 Graphics)</a></td><td>Lenovo</td><td class="num"><span data-price="263522">Rs. 263,522</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="hp victus 15 2023 (r5-7535hs, rtx 2050, 8gb/16gb, 512gb, 15.6″ fhd 144hz) hp"><td><a href="product/hp-victus-15-2023-r5-7535hs-rtx-2050-8gb-16gb-512gb-15-6-fhd-144hz.html">HP Victus 15 2023 (R5-7535HS, RTX 2050, 8GB/16GB, 512GB, 15.6″ FHD 144Hz)</a></td><td>HP</td><td class="num"><span data-price="156800">Rs. 156,800</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="hp omen 16 2024 (14th gen intel core i7-14650hx | rtx 4060 graphics) hp"><td><a href="product/hp-omen-16-2024-14th-gen-intel-core-i7-14650hx-rtx-4060-graphics-omen-series.html">HP Omen 16 2024 (14th Gen Intel Core i7-14650HX | RTX 4060 Graphics)</a></td><td>HP</td><td class="num"><span data-price="195019">Rs. 195,019</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="lenovo legion slim 5 2024 (amd ryzen 7 8845hs | rtx 4070 graphics) lenovo"><td><a href="product/lenovo-legion-slim-5-2024-amd-ryzen-7-8845hs-rtx-4070-graphics.html">Lenovo Legion Slim 5 2024 (AMD Ryzen 7 8845HS | RTX 4070 Graphics)</a></td><td>Lenovo</td><td class="num"><span data-price="230202">Rs. 230,202</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="acer swift go 16 ai sfg16-a71t-r5u (amd ryzen ai 7 445 | amd radeon 840m) acer"><td><a href="product/acer-swift-go-16-ai-sfg16-a71t-r5u-amd-ryzen-ai-7-445-amd-radeon-840m.html">Acer Swift Go 16 AI SFG16-A71T-R5U (AMD Ryzen AI 7 445 | AMD Radeon 840M)</a></td><td>Acer</td><td class="num"><span data-price="149939">Rs. 149,939</span></td><td class="is-order">On order</td></tr>
+                </tbody></table></div>
+            <h2 id="desktops">Desktop PCs</h2>
+            <div class="akku-pricelist__wrap"><table class="akku-pricelist__table">
+                <thead><tr><th>Product</th><th>Brand</th><th class="num">Price</th><th>Stock</th></tr></thead>
+                <tbody>
+                    <tr data-pl-text="apple mac mini m6 (2026) apple"><td><a href="product/apple-mac-mini-m6-2026.html">Apple Mac Mini M6 (2026)</a></td><td>Apple</td><td class="num"><span data-price="164639">Rs. 164,639</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="apple mac mini with m4 chip 10-core cpu 10-core gpu apple"><td><a href="product/apple-mac-mini-with-m4-chip-10-core-cpu-10-core-gpu.html">Apple Mac mini with M4 Chip 10-Core CPU 10-Core GPU</a></td><td>Apple</td><td class="num"><span data-price="142099">Rs. 142,099</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="apple mac mini m2 (2023) apple"><td><a href="product/apple-mac-mini-m2-2023.html">Apple Mac Mini M2 (2023)</a></td><td>Apple</td><td class="num"><span data-price="99960">Rs. 99,960</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="pc build under rs. 1 lakh (intel) intel"><td><a href="product/pc-build-under-rs-1-lakh-intel.html">PC Build Under Rs. 1 Lakh (Intel)</a></td><td>Intel</td><td class="num"><span data-price="97999">Rs. 97,999</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="pc build under rs. 3 lakhs (amd) amd"><td><a href="product/pc-build-under-rs-3-lakhs-amd.html">PC Build Under Rs. 3 Lakhs (AMD)</a></td><td>AMD</td><td class="num"><span data-price="293999">Rs. 293,999</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="pc build under rs. 5 lakhs (intel) intel"><td><a href="product/pc-build-under-rs-5-lakhs-intel.html">PC Build Under Rs. 5 Lakhs (Intel)</a></td><td>Intel</td><td class="num"><span data-price="489999">Rs. 489,999</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="apple imac 24&quot; with m4 chip 8-core cpu 8-core gpu 16/256gb apple"><td><a href="product/apple-imac-24-with-m4-chip-8-core-cpu-8-core-gpu-16-256gb.html">Apple iMac 24&quot; with M4 Chip 8-Core CPU 8-Core GPU 16/256GB</a></td><td>Apple</td><td class="num"><span data-price="225399">Rs. 225,399</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="apple imac 24&quot; with m4 chip 10-core cpu 10-core gpu 24/512gb apple"><td><a href="product/apple-imac-24-with-m4-chip-10-core-cpu-10-core-gpu-24-512gb.html">Apple iMac 24&quot; with M4 Chip 10-Core CPU 10-Core GPU 24/512GB</a></td><td>Apple</td><td class="num"><span data-price="328299">Rs. 328,299</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="apple imac 24&quot; silver(8-core cpu, 8-core gpu, 16gb ram, 1tb ssd) apple"><td><a href="product/apple-imac-24-silver-8-core-cpu-8-core-gpu-16gb-ram-1tb-ssd.html">Apple iMac 24&quot; Silver(8-Core CPU, 8-Core GPU, 16GB RAM, 1TB SSD)</a></td><td>Apple</td><td class="num"><span data-price="243040">Rs. 243,040</span></td><td class="is-order">On order</td></tr>
+                </tbody></table></div>
+            <h2 id="mobiles">Mobile Phones</h2>
+            <div class="akku-pricelist__wrap"><table class="akku-pricelist__table">
+                <thead><tr><th>Product</th><th>Brand</th><th class="num">Price</th><th>Stock</th></tr></thead>
+                <tbody>
+                    <tr data-pl-text="honor choice t10 honor"><td><a href="product/honor-choice-t10.html">Honor Choice T10</a></td><td>Honor</td><td class="num"><span data-price="16169">Rs. 16,169</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="infinix note 60 pro infinix"><td><a href="product/infinix-note-60-pro.html">Infinix Note 60 Pro</a></td><td>Infinix</td><td class="num"><span data-price="61739">Rs. 61,739</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="apple iphone duo apple"><td><a href="product/apple-iphone-duo.html">Apple iPhone Duo</a></td><td>Apple</td><td class="num"><span data-price="411109">Rs. 411,109</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="tecno spark 30 tecno"><td><a href="product/tecno-spark-30.html">Tecno Spark 30</a></td><td>Tecno</td><td class="num"><span data-price="22049">Rs. 22,049</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="tecno pova 6 tecno"><td><a href="product/tecno-pova-6.html">Tecno Pova 6</a></td><td>Tecno</td><td class="num"><span data-price="34290">Rs. 34,290</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="samsung galaxy a54 samsung"><td><a href="product/samsung-galaxy-a54.html">Samsung Galaxy A54</a></td><td>Samsung</td><td class="num"><span data-price="50959">Rs. 50,959</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="honor 600 honor"><td><a href="product/honor-600.html">Honor 600</a></td><td>Honor</td><td class="num"><span data-price="83299">Rs. 83,299</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="honor pad x7 honor"><td><a href="product/honor-pad-x7.html">Honor Pad X7</a></td><td>Honor</td><td class="num"><span data-price="21559">Rs. 21,559</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="infinix xpad 20 pro infinix"><td><a href="product/infinix-xpad-20-pro.html">Infinix Xpad 20 Pro</a></td><td>Infinix</td><td class="num"><span data-price="26459">Rs. 26,459</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="oneplus pad lite oneplus"><td><a href="product/oneplus-pad-lite.html">OnePlus Pad Lite</a></td><td>OnePlus</td><td class="num"><span data-price="34299">Rs. 34,299</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="xiaomi pad 8 xiaomi"><td><a href="product/xiaomi-pad-8.html">Xiaomi Pad 8</a></td><td>Xiaomi</td><td class="num"><span data-price="58799">Rs. 58,799</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="apple ipad air 11-inch m3 chip 7th gen (2025) apple"><td><a href="product/apple-ipad-air-11-inch-m3-chip-7th-gen-2025.html">Apple iPad Air 11-inch M3 Chip 7th Gen (2025)</a></td><td>Apple</td><td class="num"><span data-price="106820">Rs. 106,820</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="honor pad x9a honor"><td><a href="product/honor-pad-x9a.html">Honor Pad X9a</a></td><td>Honor</td><td class="num"><span data-price="24989">Rs. 24,989</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="xiaomi redmi pad 2 xiaomi"><td><a href="product/xiaomi-redmi-pad-2.html">Xiaomi Redmi Pad 2</a></td><td>Xiaomi</td><td class="num"><span data-price="34299">Rs. 34,299</span></td><td class="is-order">On order</td></tr>
+                </tbody></table></div>
+            <h2 id="peripherals">Peripherals</h2>
+            <div class="akku-pricelist__wrap"><table class="akku-pricelist__table">
+                <thead><tr><th>Product</th><th>Brand</th><th class="num">Price</th><th>Stock</th></tr></thead>
+                <tbody>
+                    <tr data-pl-text="track tm-16 wireless mouse track"><td><a href="product/track-tm-16-wireless-mouse.html">Track TM-16 Wireless Mouse</a></td><td>Track</td><td class="num"><span data-price="390">Rs. 390</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="redragon m601 centrophorus wired gaming mouse redragon"><td><a href="product/redragon-m601-centrophorus-wired-gaming-mouse.html">Redragon M601 Centrophorus Wired Gaming Mouse</a></td><td>Redragon</td><td class="num"><span data-price="2499">Rs. 2,499</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="rapoo n100 wired optical mouse rapoo"><td><a href="product/rapoo-n100-wired-optical-mouse.html">Rapoo N100 Wired Optical Mouse</a></td><td>Rapoo</td><td class="num"><span data-price="548">Rs. 548</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="rapoo nk2600 wired usb keyboard rapoo"><td><a href="product/rapoo-nk2600-wired-usb-keyboard.html">RAPOO NK2600 Wired USB Keyboard</a></td><td>Rapoo</td><td class="num"><span data-price="1038">Rs. 1,038</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="redragon k616 fizz pro wired mechanical keyboard redragon"><td><a href="product/redragon-k616-fizz-pro-wired-mechanical-keyboard.html">Redragon K616 Fizz Pro Wired Mechanical Keyboard</a></td><td>Redragon</td><td class="num"><span data-price="6565">Rs. 6,565</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="genius km-8101 wireless keyboard &amp; mouse combo genius"><td><a href="product/genius-km-8101-wireless-keyboard-and-mouse-combo.html">Genius KM-8101 Wireless Keyboard &amp; Mouse Combo</a></td><td>Genius</td><td class="num"><span data-price="2960">Rs. 2,960</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="wiwu zolo 5 in 1 usb-c/usb-a hub wiwu"><td><a href="product/wiwu-zolo-5-in-1-usb-c-usb-a-hub.html">WiWU ZOLO 5 in 1 USB-C/USB-A Hub</a></td><td>WiWU</td><td class="num"><span data-price="1470">Rs. 1,470</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="verbatim essentials hub 7 ports verbatim"><td><a href="product/verbatim-essentials-hub-7-ports.html">Verbatim Essentials Hub 7 Ports</a></td><td>Verbatim</td><td class="num"><span data-price="4831">Rs. 4,831</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="anker premium 5-in-1 usb-c hub anker"><td><a href="product/anker-premium-5-in-1-usb-c-hub.html">Anker Premium 5-in-1 USB-C Hub</a></td><td>Anker</td><td class="num"><span data-price="5389">Rs. 5,389</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="track t2 dual fan laptop cooling pad track"><td><a href="product/track-t2-dual-fan-laptop-cooling-pad.html">TRACK T2 Dual Fan Laptop Cooling Pad</a></td><td>Track</td><td class="num"><span data-price="1960">Rs. 1,960</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="redragon gb-76 travel laptop backpack redragon"><td><a href="product/redragon-gb-76-travel-laptop-backpack.html">Redragon GB-76 Travel Laptop Backpack</a></td><td>Redragon</td><td class="num"><span data-price="4213">Rs. 4,213</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="redragon ivy gcp500 laptop cooler redragon"><td><a href="product/redragon-ivy-gcp500-laptop-cooler.html">Redragon IVY GCP500 Laptop Cooler</a></td><td>Redragon</td><td class="num"><span data-price="6271">Rs. 6,271</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="genius hs-610 adjustable headset genius"><td><a href="product/genius-hs-610-adjustable-headset.html">Genius HS-610 Adjustable Headset</a></td><td>Genius</td><td class="num"><span data-price="2548">Rs. 2,548</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="razer opus x quartz gaming headphone razer"><td><a href="product/razer-opus-x-quartz-gaming-headphone.html">Razer Opus X Quartz gaming headphone</a></td><td>Razer</td><td class="num"><span data-price="11050">Rs. 11,050</span></td><td class="is-undefined">In stock</td></tr>
+                    <tr data-pl-text="meetion hp021 lightweight stereo gaming headphone with noise cancelling mic - white and orange edition meetion"><td><a href="product/meetion-hp021-lightweight-stereo-gaming-headphone-with-noise-cancelling-mi-6055be.html">Meetion HP021 Lightweight Stereo Gaming Headphone With Noise Cancelling Mic - White and Orange Edition</a></td><td>Meetion</td><td class="num"><span data-price="1529">Rs. 1,529</span></td><td class="is-undefined">In stock</td></tr>
+                    <tr data-pl-text="boya by-m100uc miniature condenser microphone boya"><td><a href="product/boya-by-m100uc-miniature-condenser-microphone.html">Boya BY-M100UC Miniature Condenser Microphone</a></td><td>Boya</td><td class="num"><span data-price="3233">Rs. 3,233</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="hollyland lark m2 wireless lavalier microphone hollyland"><td><a href="product/hollyland-lark-m2-wireless-lavalier-microphone.html">Hollyland Lark M2 Wireless Lavalier Microphone</a></td><td>Hollyland</td><td class="num"><span data-price="25479">Rs. 25,479</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="hollyland lark m2s wireless lavalier microphone system hollyland"><td><a href="product/hollyland-lark-m2s-wireless-lavalier-microphone-system.html">Hollyland Lark M2S Wireless Lavalier Microphone System</a></td><td>Hollyland</td><td class="num"><span data-price="23519">Rs. 23,519</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="redragon gw600 webcam redragon"><td><a href="product/redragon-gw600-webcam.html">Redragon GW600 Webcam</a></td><td>Redragon</td><td class="num"><span data-price="5193">Rs. 5,193</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="redragon gw801 webcam redragon"><td><a href="product/redragon-gw801-webcam.html">Redragon GW801 Webcam</a></td><td>Redragon</td><td class="num"><span data-price="8329">Rs. 8,329</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="redragon gw911 4k webcam redragon"><td><a href="product/redragon-gw911-4k-webcam.html">Redragon GW911 4K Webcam</a></td><td>Redragon</td><td class="num"><span data-price="11269">Rs. 11,269</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="msi gaming mouse pad xield 5 gaming mouse pad msi"><td><a href="product/msi-gaming-mouse-pad-xield-5-gaming-mouse-pad.html">MSI Gaming Mouse PAD Xield 5 GAMING Mouse Pad</a></td><td>MSI</td><td class="num"><span data-price="882">Rs. 882</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="kunyo ember mandala gaming mousepad kunyo"><td><a href="product/kunyo-ember-mandala-gaming-mousepad.html">Kunyo Ember Mandala Gaming Mousepad</a></td><td>Kunyo</td><td class="num"><span data-price="999">Rs. 999</span></td><td class="is-undefined">In stock</td></tr>
+                    <tr data-pl-text="fantech mpr800 firefly rgb large gaming mousepad fantech"><td><a href="product/fantech-mpr800-firefly-rgb-large-gaming-mousepad.html">Fantech MPR800 Firefly RGB Large Gaming Mousepad</a></td><td>Fantech</td><td class="num"><span data-price="2499">Rs. 2,499</span></td><td class="is-undefined">In stock</td></tr>
+                    <tr data-pl-text="xiaomi tag xiaomi"><td><a href="product/xiaomi-tag.html">Xiaomi Tag</a></td><td>Xiaomi</td><td class="num"><span data-price="2939">Rs. 2,939</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="north bayou f80 single monitor arm north bayou"><td><a href="product/north-bayou-f80-single-monitor-arm.html">North Bayou F80 Single Monitor Arm</a></td><td>North Bayou</td><td class="num"><span data-price="4409">Rs. 4,409</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="axcends titan rgb single arm mount axcends"><td><a href="product/axcends-titan-rgb-single-arm-mount.html">Axcends Titan RGB Single Arm Mount</a></td><td>Axcends</td><td class="num"><span data-price="9999">Rs. 9,999</span></td><td class="is-undefined">In stock</td></tr>
+                    <tr data-pl-text="axcends apex white and orange single arm monitor mount axcends"><td><a href="product/axcends-apex-white-and-orange-single-arm-monitor-mount.html">Axcends Apex White and Orange Single Arm Monitor Mount</a></td><td>Axcends</td><td class="num"><span data-price="4999">Rs. 4,999</span></td><td class="is-undefined">In stock</td></tr>
+                </tbody></table></div>
+            <h2 id="monitors">Monitors</h2>
+            <div class="akku-pricelist__wrap"><table class="akku-pricelist__table">
+                <thead><tr><th>Product</th><th>Brand</th><th class="num">Price</th><th>Stock</th></tr></thead>
+                <tbody>
+                    <tr data-pl-text="huntkey e2238fv 21.5″ fhd monitor huntkey"><td><a href="product/huntkey-e2238fv-21-5-fhd-monitor.html">Huntkey E2238FV 21.5″ FHD Monitor</a></td><td>Huntkey</td><td class="num"><span data-price="11759">Rs. 11,759</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="dahua dhi-lm22-b201sw 21.45&quot; monitor dahua"><td><a href="product/dahua-dhi-lm22-b201sw-21-45-monitor.html">Dahua DHI-LM22-B201SW 21.45&quot; Monitor</a></td><td>Dahua</td><td class="num"><span data-price="12249">Rs. 12,249</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="koorui 27n1 27&quot; 75hz refresh rate full hd business monitor koorui"><td><a href="product/koorui-27n1-27-75hz-refresh-rate-full-hd-business-monitor.html">Koorui 27N1 27&quot; 75Hz Refresh Rate Full HD Business Monitor</a></td><td>KOORUI</td><td class="num"><span data-price="25480">Rs. 25,480</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="dell 27 u series 4k monitor dell"><td><a href="product/dell-27-u-series-4k-monitor.html">Dell 27 U Series 4K Monitor</a></td><td>Dell</td><td class="num"><span data-price="76440">Rs. 76,440</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="dahua lm24-e230c curved gaming monitor dahua"><td><a href="product/dahua-lm24-e230c-curved-gaming-monitor.html">Dahua LM24-E230C Curved Gaming Monitor</a></td><td>Dahua</td><td class="num"><span data-price="22539">Rs. 22,539</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="koorui 24 inch office gaming monitor koorui"><td><a href="product/koorui-24-inch-office-gaming-monitor.html">KOORUI 24 inch Office Gaming Monitor</a></td><td>KOORUI</td><td class="num"><span data-price="25480">Rs. 25,480</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="msi g32c4x gaming monitor msi"><td><a href="product/msi-g32c4x-gaming-monitor.html">MSI G32C4X Gaming Monitor</a></td><td>MSI</td><td class="num"><span data-price="44099">Rs. 44,099</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="acer kg271b 27 inch gaming monitor acer"><td><a href="product/acer-kg271b-27-inch-gaming-monitor.html">Acer KG271B 27 inch Gaming Monitor</a></td><td>Acer</td><td class="num"><span data-price="68600">Rs. 68,600</span></td><td class="is-order">On order</td></tr>
+                </tbody></table></div>
+            <h2 id="components">PC Components</h2>
+            <div class="akku-pricelist__wrap"><table class="akku-pricelist__table">
+                <thead><tr><th>Product</th><th>Brand</th><th class="num">Price</th><th>Stock</th></tr></thead>
+                <tbody>
+                    <tr data-pl-text="lexar jumpdrive s60 usb 2.0 flash drive - 32gb lexar"><td><a href="product/lexar-jumpdrive-s60-usb-2-0-flash-drive-32gb.html">Lexar JumpDrive S60 USB 2.0 Flash Drive - 32GB</a></td><td>Lexar</td><td class="num"><span data-price="1959">Rs. 1,959</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="transcend - ts2tesd270c - esd270c - 500gb/2tb external ssd transcend"><td><a href="product/transcend-ts2tesd270c-esd270c-500gb-2tb-external-ssd.html">Transcend - TS2TESD270C - ESD270C - 500GB/2TB External SSD</a></td><td>Transcend</td><td class="num"><span data-price="97020">Rs. 97,020</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="transcend - ts1tsj25m3s - storejet 25m3 - 1tb transcend"><td><a href="product/transcend-ts1tsj25m3s-storejet-25m3-1tb.html">Transcend - TS1TSJ25M3S - StoreJet 25M3 - 1TB</a></td><td>Transcend</td><td class="num"><span data-price="29400">Rs. 29,400</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="huntkey cpu cooler fan frozen 200 cpu air-cooled radiator huntkey"><td><a href="product/huntkey-cpu-cooler-fan-frozen-200-cpu-air-cooled-radiator.html">Huntkey CPU Cooler Fan Frozen 200 CPU Air-Cooled Radiator</a></td><td>Huntkey</td><td class="num"><span data-price="1960">Rs. 1,960</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="thermaltake la360-s argb sync aio liquid cooler thermaltake"><td><a href="product/thermaltake-la360-s-argb-sync-aio-liquid-cooler.html">Thermaltake LA360-S ARGB Sync AIO Liquid Cooler</a></td><td>Thermaltake</td><td class="num"><span data-price="16660">Rs. 16,660</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="thermaltake minecube 360 ultra argb aio cooler thermaltake"><td><a href="product/thermaltake-minecube-360-ultra-argb-aio-cooler.html">Thermaltake MINECUBE 360 Ultra ARGB AIO Cooler</a></td><td>Thermaltake</td><td class="num"><span data-price="48020">Rs. 48,020</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="deepcool fan hub control 4pwm fan speed supports fan with 3pin/4pin cooling fh-04 deepcool"><td><a href="product/deepcool-fan-hub-control-4pwm-fan-speed-supports-fan-with-3pin-4pin-cooling-fh-04.html">DeepCool Fan Hub Control 4PWM Fan Speed Supports Fan with 3Pin/4Pin Cooling FH-04</a></td><td>DeepCool</td><td class="num"><span data-price="4292">Rs. 4,292</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="thermaltake toughpower gf3 1350w gold power supply thermaltake"><td><a href="product/thermaltake-toughpower-gf3-1350w-gold-power-supply.html">Thermaltake Toughpower GF3 1350W Gold Power Supply</a></td><td>Thermaltake</td><td class="num"><span data-price="44100">Rs. 44,100</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="mpe-6001-acabn- entry level 600watt atx power supply unit cooler master"><td><a href="product/mpe-6001-acabn-entry-level-600watt-atx-power-supply-unit.html">MPE-6001-ACABN- ENTRY LEVEL 600Watt ATX POWER SUPPLY UNIT</a></td><td>Cooler Master</td><td class="num"><span data-price="15925">Rs. 15,925</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="gabinete gamer acegeek elysium, mid-tower, lateral de vidro, preto, ag-elysium-bk acegeek"><td><a href="product/gabinete-gamer-acegeek-elysium-mid-tower-lateral-de-vidro-preto-ag-elysium-bk.html">Gabinete Gamer Acegeek Elysium, Mid-Tower, Lateral de Vidro, Preto, AG-ELYSIUM-BK</a></td><td>Acegeek</td><td class="num"><span data-price="8330">Rs. 8,330</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="thermaltake view 23 tg argb, atx mid-tower chassis with one 4mm thick left tempered glass window thermaltake"><td><a href="product/thermaltake-view-23-tg-argb-atx-mid-tower-chassis-with-one-4mm-thick-left-tempere.html">Thermaltake View 23 TG ARGB, ATX mid-tower chassis with one 4mm thick left tempered glass window</a></td><td>Thermaltake</td><td class="num"><span data-price="15190">Rs. 15,190</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="thermaltake core p3 pro snow e-atx tempered glass mid tower gaming computer chassis thermaltake"><td><a href="product/thermaltake-core-p3-pro-snow-e-atx-tempered-glass-mid-tower-gaming-computer-chass.html">Thermaltake Core P3 Pro Snow E-ATX Tempered Glass Mid Tower Gaming Computer Chassis</a></td><td>Thermaltake</td><td class="num"><span data-price="24500">Rs. 24,500</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="gigabyte a520m k v2 motherboard gigabyte"><td><a href="product/gigabyte-a520m-k-v2-motherboard.html">GIGABYTE A520M K V2 Motherboard</a></td><td>Gigabyte</td><td class="num"><span data-price="13719">Rs. 13,719</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="msi z790 gaming plus wifi intel motherboard msi"><td><a href="product/msi-z790-gaming-plus-wifi-intel-motherboard.html">MSI Z790 GAMING PLUS WIFI Intel Motherboard</a></td><td>MSI</td><td class="num"><span data-price="40229">Rs. 40,229</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="gigabyte b760m h ddr4 matx motherboard gigabyte"><td><a href="product/gigabyte-b760m-h-ddr4-matx-motherboard.html">GIGABYTE B760M H DDR4 mATX Motherboard</a></td><td>Gigabyte</td><td class="num"><span data-price="15875">Rs. 15,875</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="amd ryzen 3 1200 amd"><td><a href="product/amd-ryzentm-3-1200.html">AMD Ryzen 3 1200</a></td><td>AMD</td><td class="num"><span data-price="14700">Rs. 14,700</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="intel core ultra 7 265k intel"><td><a href="product/intel-core-ultra-7-265k.html">Intel Core Ultra 7 265K</a></td><td>Intel</td><td class="num"><span data-price="58799">Rs. 58,799</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="amd ryzen 5 7600 amd"><td><a href="product/amd-ryzen-5-7600.html">AMD Ryzen 5 7600</a></td><td>AMD</td><td class="num"><span data-price="27439">Rs. 27,439</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="hiksemi hiker ddr4 16gb 3200mhz sodimm laptop memory hiksemi"><td><a href="product/hiksemi-hiker-ddr4-16gb-3200mhz-sodimm-laptop-memory.html">Hiksemi HIKER DDR4 16GB 3200MHz SODIMM Laptop Memory</a></td><td>Hiksemi</td><td class="num"><span data-price="23519">Rs. 23,519</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="transcend so-dimm module laptop ram 32gb ddr5 5600mhz transcend"><td><a href="product/transcend-so-dimm-module-laptop-ram-32gb-ddr5-5600mhz.html">Transcend SO-DIMM Module Laptop RAM 32GB DDR5 5600MHz</a></td><td>Transcend</td><td class="num"><span data-price="97999">Rs. 97,999</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="g. skill trident z g.skill"><td><a href="product/g-skill-trident-z.html">G. Skill Trident Z</a></td><td>G.Skill</td><td class="num"><span data-price="12250">Rs. 12,250</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="gigabyte geforce rtx 3050 windforce oc 6gb gigabyte"><td><a href="product/gigabyte-geforce-rtx-3050-windforce-oc-6gb.html">GIGABYTE GeForce RTX 3050 WINDFORCE OC 6GB</a></td><td>Gigabyte</td><td class="num"><span data-price="56839">Rs. 56,839</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="gigabyte geforce rtx 4060 ti eagle oc 8g graphics card gigabyte"><td><a href="product/gigabyte-geforce-rtx-4060-ti-eagle-oc-8g-graphics-card.html">GIGABYTE GeForce RTX 4060 Ti EAGLE OC 8G Graphics Card</a></td><td>Gigabyte</td><td class="num"><span data-price="67619">Rs. 67,619</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="msi geforce rtx 3080 ti ventus 3x 12g oc graphics card msi"><td><a href="product/msi-geforce-rtx-3080-ti-ventus-3x-12g-oc-graphics-card.html">MSI GeForce RTX 3080 Ti VENTUS 3X 12G OC Graphics Card</a></td><td>MSI</td><td class="num"><span data-price="151410">Rs. 151,410</span></td><td class="is-order">On order</td></tr>
+                </tbody></table></div>
+            <h2 id="gaming">Gaming Gear</h2>
+            <div class="akku-pricelist__wrap"><table class="akku-pricelist__table">
+                <thead><tr><th>Product</th><th>Brand</th><th class="num">Price</th><th>Stock</th></tr></thead>
+                <tbody>
+                    <tr data-pl-text="genius gx-uh100 headphone stand genius"><td><a href="product/genius-gx-uh100-headphone-stand.html">Genius GX-UH100 Headphone Stand</a></td><td>Genius</td><td class="num"><span data-price="2842">Rs. 2,842</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="kunyo electric height adjustable table desk frame - white edition kunyo"><td><a href="product/kunyo-electric-height-adjustable-table-desk-frame-white-edition.html">Kunyo Electric Height Adjustable Table Desk Frame - White Edition</a></td><td>Kunyo</td><td class="num"><span data-price="24960">Rs. 24,960</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="redragon g713 ephemera gaming console redragon"><td><a href="product/redragon-g713-ephemera-gaming-console.html">Redragon G713 Ephemera Gaming Console</a></td><td>Redragon</td><td class="num"><span data-price="3528">Rs. 3,528</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="redragon g821 tophis gaming console redragon"><td><a href="product/redragon-g821-tophis-gaming-console.html">Redragon G821 Tophis Gaming Console</a></td><td>Redragon</td><td class="num"><span data-price="4851">Rs. 4,851</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="redragon g820 darkflame gaming console redragon"><td><a href="product/redragon-g820-darkflame-gaming-console.html">Redragon G820 Darkflame Gaming Console</a></td><td>Redragon</td><td class="num"><span data-price="7644">Rs. 7,644</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="sony playstation 5 pro sony"><td><a href="product/sony-playstation-5-pro.html">Sony PlayStation 5 Pro</a></td><td>Sony</td><td class="num"><span data-price="264600">Rs. 264,600</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="gaming chair ag52-7 u-ah0032r07n40tg/ag52 unigamer"><td><a href="product/gaming-chair-ag52-7-u-ah0032r07n40tg-ag52.html">Gaming Chair AG52-7 U-AH0032R07N40TG/AG52</a></td><td>UniGamer</td><td class="num"><span data-price="23128">Rs. 23,128</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="gaming chair queclub u-ah0012r02a40tg unigamer"><td><a href="product/gaming-chair-queclub-u-ah0012r02a40tg.html">Gaming Chair QUECLUB U-AH0012R02A40TG</a></td><td>UniGamer</td><td class="num"><span data-price="26068">Rs. 26,068</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="4merical lavish gaming chair 4merical"><td><a href="product/4merical-lavish-gaming-chair.html">4merical Lavish Gaming Chair</a></td><td>4Merical</td><td class="num"><span data-price="37999">Rs. 37,999</span></td><td class="is-undefined">In stock</td></tr>
+                    <tr data-pl-text="axcends titan premium ergonomic gaming chair axcends"><td><a href="product/axcends-titan-premium-ergonomic-gaming-chair.html">Axcends Titan Premium Ergonomic Gaming Chair</a></td><td>Axcends</td><td class="num"><span data-price="49999">Rs. 49,999</span></td><td class="is-undefined">In stock</td></tr>
+                    <tr data-pl-text="dji fpv remote controller 2 dji"><td><a href="product/dji-fpv-remote-controller-2.html">DJI FPV Remote Controller 2</a></td><td>DJI</td><td class="num"><span data-price="23422">Rs. 23,422</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="dji rc pro (remote controller) dji"><td><a href="product/dji-rc-pro-remote-controller.html">DJI RC Pro (Remote Controller)</a></td><td>DJI</td><td class="num"><span data-price="168560">Rs. 168,560</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="fantech wgp15 v2 eos pro ii gamepad multi platform wireless/ white fantech"><td><a href="product/fantech-wgp15-v2-eos-pro-ii-gamepad-multi-platform-wireless-white.html">Fantech WGP15 V2 EOS PRO II Gamepad Multi Platform Wireless/ White</a></td><td>Fantech</td><td class="num"><span data-price="6199">Rs. 6,199</span></td><td class="is-undefined">In stock</td></tr>
+                    <tr data-pl-text="fantech wgp15 v2 eos pro ii gamepad multi platform wireless/black fantech"><td><a href="product/fantech-wgp15-v2-eos-pro-ii-gamepad-multi-platform-wireless-black.html">Fantech WGP15 V2 EOS PRO II Gamepad Multi Platform Wireless/black</a></td><td>Fantech</td><td class="num"><span data-price="6199">Rs. 6,199</span></td><td class="is-undefined">In stock</td></tr>
+                </tbody></table></div>
+            <h2 id="audio">Audio &amp; Wearables</h2>
+            <div class="akku-pricelist__wrap"><table class="akku-pricelist__table">
+                <thead><tr><th>Product</th><th>Brand</th><th class="num">Price</th><th>Stock</th></tr></thead>
+                <tbody>
+                    <tr data-pl-text="kick aeropods verve kick"><td><a href="product/kick-aeropods-verve.html">Kick Aeropods Verve</a></td><td>Kick</td><td class="num"><span data-price="979">Rs. 979</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="hifuture hi5 deep and balanced bass hi-res stereo sound hifuture"><td><a href="product/hifuture-hi5-deep-and-balanced-bass-hi-res-stereo-sound.html">HiFuture HI5 Deep and Balanced Bass Hi-Res Stereo Sound</a></td><td>HiFuture</td><td class="num"><span data-price="1763">Rs. 1,763</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="hp dhs-2111 wired multimedia usb speaker hp"><td><a href="product/hp-dhs-2111-wired-multimedia-usb-speaker.html">HP DHS-2111 Wired Multimedia USB Speaker</a></td><td>HP</td><td class="num"><span data-price="1960">Rs. 1,960</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="ultima watch flex: your fitness companion ultima"><td><a href="product/ultima-watch-flex-your-fitness-companion.html">Ultima Watch Flex: Your Fitness Companion</a></td><td>Ultima</td><td class="num"><span data-price="2449">Rs. 2,449</span></td><td class="is-order">On order</td></tr>
+                </tbody></table></div>
+            <h2 id="mobile-accessories">Mobile Accessories</h2>
+            <div class="akku-pricelist__wrap"><table class="akku-pricelist__table">
+                <thead><tr><th>Product</th><th>Brand</th><th class="num">Price</th><th>Stock</th></tr></thead>
+                <tbody>
+                    <tr data-pl-text="promate 25w charger and 60w cable promate"><td><a href="product/promate-25w-charger-and-60w-cable.html">Promate 25W Charger and 60W Cable</a></td><td>Promate</td><td class="num"><span data-price="979">Rs. 979</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="oraimo magcable 1m 60w type-c to type-c data cable oraimo"><td><a href="product/oraimo-magcable-1m-60w-type-c-to-type-c-data-cable.html">Oraimo MagCable 1M 60W Type-C to Type-C Data Cable</a></td><td>Oraimo</td><td class="num"><span data-price="1469">Rs. 1,469</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="dahua c100 microsd memory card dahua"><td><a href="product/dahua-c100-microsd-memory-card.html">Dahua C100 microSD Memory Card</a></td><td>Dahua</td><td class="num"><span data-price="2351">Rs. 2,351</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="ultima boost 10k mini 10000mah powerbank (wireless charging) ultima"><td><a href="product/ultima-boost-10k-mini-10000mah-powerbank-wireless-charging.html">Ultima Boost 10K Mini 10000mAh Powerbank (Wireless Charging)</a></td><td>Ultima</td><td class="num"><span data-price="2449">Rs. 2,449</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="wiwu capacitive active universal tablet smart pressure touch pencil wiwu"><td><a href="product/wiwu-capacitive-active-universal-tablet-smart-pressure-touch-pencil.html">WiWU Capacitive Active Universal Tablet Smart Pressure Touch Pencil</a></td><td>WiWU</td><td class="num"><span data-price="5390">Rs. 5,390</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="boya by-vg350 bluetooth smartphone video rig boya"><td><a href="product/boya-by-vg350-bluetooth-smartphone-video-rig.html">Boya BY-VG350 Bluetooth Smartphone Video Rig</a></td><td>Boya</td><td class="num"><span data-price="19599">Rs. 19,599</span></td><td class="is-order">On order</td></tr>
+                </tbody></table></div>
+            <h2 id="cameras-drones">Cameras &amp; Drones</h2>
+            <div class="akku-pricelist__wrap"><table class="akku-pricelist__table">
+                <thead><tr><th>Product</th><th>Brand</th><th class="num">Price</th><th>Stock</th></tr></thead>
+                <tbody>
+                    <tr data-pl-text="dahua hero a1 wireless surveillance camera dahua"><td><a href="product/dahua-hero-a1-wireless-surveillance-camera.html">Dahua Hero A1 Wireless Surveillance Camera</a></td><td>Dahua</td><td class="num"><span data-price="4410">Rs. 4,410</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="dji osmo mobile 6 dji"><td><a href="product/dji-osmo-mobile-6.html">DJI Osmo Mobile 6</a></td><td>DJI</td><td class="num"><span data-price="19109">Rs. 19,109</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="insta360 ace insta360"><td><a href="product/insta360-ace.html">Insta360 Ace</a></td><td>Insta360</td><td class="num"><span data-price="55859">Rs. 55,859</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="dji neo 2 dji"><td><a href="product/dji-neo-2.html">DJI Neo 2</a></td><td>DJI</td><td class="num"><span data-price="92119">Rs. 92,119</span></td><td class="is-order">On order</td></tr>
+                </tbody></table></div>
+            <h2 id="office-electronics">Office Electronics</h2>
+            <div class="akku-pricelist__wrap"><table class="akku-pricelist__table">
+                <thead><tr><th>Product</th><th>Brand</th><th class="num">Price</th><th>Stock</th></tr></thead>
+                <tbody>
+                    <tr data-pl-text="dahua dh-pfm350-360 360va ups dahua"><td><a href="product/dahua-dh-pfm350-360-360va-ups.html">Dahua DH-PFM350-360 360VA UPS</a></td><td>Dahua</td><td class="num"><span data-price="5096">Rs. 5,096</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="havit pj235 pro smart projector havit"><td><a href="product/havit-pj235-pro-smart-projector.html">HAVIT PJ235 PRO Smart Projector</a></td><td>Havit</td><td class="num"><span data-price="27597">Rs. 27,597</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="epson perfection v39 ii color photo and document flatbed scanner epson"><td><a href="product/epson-perfection-v39-ii-color-photo-and-document-flatbed-scanner.html">Epson Perfection V39 II Color Photo and Document Flatbed Scanner</a></td><td>Epson</td><td class="num"><span data-price="11759">Rs. 11,759</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="riotouch ifp stand ltc75 riotouch"><td><a href="product/riotouch-ifp-stand-ltc75.html">RioTouch IFP Stand LTC75</a></td><td>RioTouch</td><td class="num"><span data-price="25284">Rs. 25,284</span></td><td class="is-order">On order</td></tr>
+                    <tr data-pl-text="riotouch video conference kit s4k riotouch"><td><a href="product/riotouch-video-conference-kit-s4k.html">RioTouch Video Conference Kit S4K</a></td><td>RioTouch</td><td class="num"><span data-price="45472">Rs. 45,472</span></td><td class="is-order">On order</td></tr>
+                </tbody></table></div>
+            <h2 id="accessories">Accessories</h2>
+            <div class="akku-pricelist__wrap"><table class="akku-pricelist__table">
+                <thead><tr><th>Product</th><th>Brand</th><th class="num">Price</th><th>Stock</th></tr></thead>
+                <tbody>
+                    <tr data-pl-text="chengji toys rc robot for kids, remote control robot intelligent programmable gesture sensing robot toys chenji"><td><a href="product/chengji-toys-rc-robot-for-kids-remote-control-robot-intelligent-programmable-gest.html">Chengji Toys RC Robot for Kids, Remote Control Robot Intelligent Programmable Gesture Sensing Robot Toys</a></td><td>Chenji</td><td class="num"><span data-price="3920">Rs. 3,920</span></td><td class="is-order">On order</td></tr>
+                </tbody></table></div>
             <p class="akku-muted" data-pl-empty hidden>No product matches that.</p>
         </section>
     </main>
@@ -177,6 +407,7 @@
                             <li><a href="about-us.html">About Us</a></li>
                             <li><a href="store-locations.html">Store Location</a></li>
                             <li><a href="categories.html">All Categories</a></li>
+                            <li><a href="brands.html">All Brands</a></li>
                         </ul>
                     </div>
                     <div class="footer-v2__column">
@@ -216,6 +447,7 @@
                     <div class="footer-v2__payment-section">
                         <h2 class="footer-v2__bottom-title">We Accept:</h2>
                         <div class="footer-v2__payment-methods">
+                            <span class="payment-logo payment-logo--text"><i class="fas fa-money-bill-wave" aria-hidden="true"></i> Cash on Delivery</span>
                             <img src="assets/img/pay/esewa.png" alt="eSewa" class="payment-logo" width="122" height="36" loading="lazy">
                             <img src="assets/img/pay/khalti.png" alt="Khalti" class="payment-logo" width="70" height="36" loading="lazy">
                             <img src="assets/img/pay/connectips.png" alt="ConnectIPS" class="payment-logo" width="123" height="36" loading="lazy">
@@ -292,9 +524,9 @@
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://akku.gg/"},{"@type":"ListItem","position":2,"name":"Price List","item":"https://akku.gg/price-list.html"}]}</script>
     <script type="speculationrules">{"prefetch":[{"source":"document","eagerness":"moderate","where":{"and":[{"href_matches":"/*"},{"not":{"or":[{"href_matches":{"pathname":"/admin/*"}},{"href_matches":{"pathname":"/api/*"}},{"href_matches":{"pathname":"/uploads/*"}},{"href_matches":{"pathname":"/feeds/*"}}]}},{"not":{"selector_matches":"[rel~=nofollow], [target=_blank], [download], [data-no-prefetch]"}}]}}]}</script>
     <script src="vendor/bootstrap/bootstrap.bundle.min.js?v=69f688858b" defer></script>
-    <script src="js/data.js?v=d7c537c36f" defer></script>
-    <script src="js/core.js?v=5d3c2969ed" defer></script>
-    <script src="js/app.js?v=4eebfb6eb1" defer></script>
+    <script src="js/data.js?v=1f8f8ea947" defer></script>
+    <script src="js/core.js?v=8e2612cdec" defer></script>
+    <script src="js/app.js?v=b7b16a6b74" defer></script>
     <script src="js/pages/price-list.js?v=9ab651c50f" defer></script>
 </body>
 </html>

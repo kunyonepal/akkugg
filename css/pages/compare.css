@@ -334,7 +334,7 @@
 
         .filter-btn:hover,
         .filter-btn.active {
-            background: var(--primary-color);
+            background: #c8171d;
             color: white;
             border-color: var(--primary-color);
         }

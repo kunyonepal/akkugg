@@ -387,7 +387,13 @@
       renderRecent();
       input.value = prefill || '';
       if (prefill) run(prefill); else showInitial();
-      setTimeout(function () { input.focus(); }, 60);
+      /* letters typed into the header box before the overlay has the focus are carried over, not lost */
+      var from = opener && opener.tagName === 'INPUT' ? opener : null, had = from ? from.value : '';
+      input.focus();
+      setTimeout(function () {
+        if (from && from.value !== had) { input.value = (prefill || '') + from.value.slice(from.value.indexOf(had) === 0 ? had.length : 0) + input.value.slice((prefill || '').length); from.value = had; run(input.value); }
+        input.focus();
+      }, 60);
     }
     function close() {
       overlay.classList.remove('active'); doc.body.classList.remove('search-overlay-open');

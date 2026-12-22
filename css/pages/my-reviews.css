@@ -42,7 +42,7 @@
 .filter-btn:hover::before{width:200px;height:200px}
 .filter-btn:hover i{transform:scale(1.1)}
 .filter-btn.active{background:linear-gradient(90deg, rgba(237, 50, 55, 0.25) 0%, rgba(237, 50, 55, 0.15) 100%);border-color:#ed3237;color:#fff;box-shadow:0 4px 12px rgba(237,50,55,.3)}
-.filter-btn.active .filter-count{background:#ed3237;color:#fff}
+.filter-btn.active .filter-count{background:#c8171d;color:#fff}
 .filter-btn.active i{color:#ed3237}
 .sort-options{display:flex;align-items:center;gap:8px}
 @media(max-width: 576px){.sort-options{width:100%}}

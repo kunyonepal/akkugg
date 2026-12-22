@@ -138,8 +138,8 @@
 .product-card .product-image .badge-gaming{background:linear-gradient(135deg, #9C27B0 0%, #E91E63 100%);color:#fff}
 .product-card .product-image .product-actions{position:absolute;top:12px;right:12px;display:flex;flex-direction:column;gap:8px;opacity:0;transition:opacity .3s;z-index:2}
 .product-card .product-image .product-actions .action-btn{width:36px;height:36px;background:rgba(18,18,18,.9);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.1);border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;cursor:pointer;transition:all .3s}
-.product-card .product-image .product-actions .action-btn:hover{background:#ed3237;color:#fff;border-color:#ed3237;transform:scale(1.1)}
-.product-card .product-image .product-actions .action-btn.active{background:#ed3237;color:#fff;border-color:#ed3237}
+.product-card .product-image .product-actions .action-btn:hover{background:#c8171d;color:#fff;border-color:#c8171d;transform:scale(1.1)}
+.product-card .product-image .product-actions .action-btn.active{background:#c8171d;color:#fff;border-color:#c8171d}
 .product-card .product-image .product-actions .action-btn i{font-size:14px}
 .product-card .product-content{padding:20px;display:flex;flex-direction:column;background:linear-gradient(180deg, rgba(237, 50, 55, 0.1) 0%, rgba(255, 255, 255, 0.01) 50%, rgba(255, 255, 255, 0) 100%);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%)}
 .product-card .product-content .product-category{font-size:12px;color:#ed3237;font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px}

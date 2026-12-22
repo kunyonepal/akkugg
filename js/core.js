@@ -280,11 +280,30 @@
   var BADGES = { 'new': ['badge-new', 'New'], hot: ['badge-hot', 'Hot'], gaming: ['badge-gaming', 'Gaming'], bestseller: ['badge-bestseller', 'Bestseller'], trending: ['badge-trending', 'Trending'] };
 
   /* ---------- search ---------- */
+  /* "laptop under 1 lakh", "phone below 30k", "monitor above rs 50,000": a price limit, taken out of the words */
+  var MULT = { k: 1000, thousand: 1000, l: 100000, lakh: 100000, lakhs: 100000, lac: 100000, lacs: 100000 };
+  A.searchPrice = function (query) {
+    var q = ' ' + String(query || '').toLowerCase() + ' ', min = 0, max = 0;
+    var num = '(?:rs\\.?|npr|nrs)?\\s*([\\d][\\d,]*(?:\\.\\d+)?)\\s*(k|thousand|lakhs?|lacs?|l)?(?![a-z0-9])';
+    q = q.replace(new RegExp('\\b(?:under|below|within|less than|upto|up to|max|budget|<)\\s*' + num, 'g'), function (m, n, u) { max = parseFloat(n.replace(/,/g, '')) * (MULT[u] || 1); return ' '; });
+    q = q.replace(new RegExp('\\b(?:above|over|more than|from|min|>)\\s*' + num, 'g'), function (m, n, u) { min = parseFloat(n.replace(/,/g, '')) * (MULT[u] || 1); return ' '; });
+    return { text: q, min: min, max: max };
+  };
+  /* words that say nothing about the product ("best laptop for gaming", "price in nepal") */
+  var STOP = { for: 1, with: 1, and: 1, the: 1, a: 1, an: 1, of: 1, in: 1, best: 1, new: 1, latest: 1, price: 1, prices: 1, nepal: 1, rs: 1, 'rs.': 1, npr: 1, buy: 1, online: 1, cheap: 1 };
+  /* irregular plurals and everyday names, so "mice" finds a mouse and "headphones" finds headsets */
+  var ALIAS = { mice: 'mouse', mouse: 'mice', headphones: 'headphone', earbuds: 'earbud', pc: 'pc', ps5: 'playstation 5', gpu: 'graphics card', vga: 'graphics card', cpu: 'processor', mobile: 'phone', smartphone: 'phone', bag: 'backpack', bags: 'backpack' };
+  /* accessories: a "gaming mouse" search shows mice before mouse pads, an "iphone 15" search the phone before its cases */
+  var ACCESSORY = /\b(pad|pads|mousepad|case|cases|cover|covers|cable|cables|charger|adapter|stand|bag|backpack|sleeve|protector|skin|strap|holder|tempered|glass|bumper|cooler|coolers|power bank|accessory|accessories|hub|dock|mount)\b/;
   A.search = function (query, limit) {
-    var words = String(query || '').toLowerCase().split(/\s+/).filter(Boolean);
-    if (!words.length) return [];
+    var pq = A.searchPrice(query);
+    var words = pq.text.split(/\s+/).filter(function (w) { return w && !STOP[w]; });
+    if (!words.length && !(pq.min || pq.max)) return [];
+    var qAcc = (pq.text.match(ACCESSORY) || [])[0];
     var scored = [];
     A.catalog.products.forEach(function (p) {
+      if (pq.max && !(p.price > 0 && p.price <= pq.max)) return;
+      if (pq.min && !(p.price >= pq.min)) return;
       var name = p.name.toLowerCase(), brand = (p.brand || '').toLowerCase(), cat = (A.categoryName(p) + ' ' + ((A.category(p.category) || {}).name || '')).toLowerCase();
       var extra = ((p.chips || []).join(' ') + ' ' + Object.keys(p.specs || {}).map(function (k) { return p.specs[k]; }).join(' ')).toLowerCase();
       var score = 0, all = true;
@@ -298,16 +317,22 @@
           score += s;
           return;
         }
+        var alt = ALIAS[w] || (w.length > 3 && /s$/.test(w) && !/ss$/.test(w) ? w.slice(0, -1) : '');   // "laptops" finds "laptop"
+        if (alt && name.indexOf(w) === -1 && name.indexOf(alt) !== -1) w = alt;
         if (name.indexOf(w) === 0) s = 12;
         else if (new RegExp('(^|[^a-z0-9])' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).test(name)) s = 9;
-        else if (name.indexOf(w) !== -1) s = 6;
+        else if (name.indexOf(w) !== -1) s = 3;   // inside another word ("phone" in "headphone") counts little
         else if (brand.indexOf(w) !== -1) s = 6;
-        else if (cat.indexOf(w) !== -1 || cat.indexOf(w.replace(/s$/, '')) !== -1) s = 4;
+        else if (cat.indexOf(w) !== -1 || cat.indexOf(w.replace(/s$/, '')) !== -1 || (alt && cat.indexOf(alt) !== -1)) s = 4;
         else if (extra.indexOf(w) !== -1) s = 2;
         if (!s) all = false;
         else if (s >= 6) { var at = name.indexOf(w); if (at !== -1 && at < 16) s += 2; }   // a word near the start of the name is what the product is
         score += s;
       });
+      if (all && !qAcc && ACCESSORY.test(name)) score -= 6;
+      /* a word that names the product's own department ("laptop", "phone", "monitor") puts that department first */
+      var dept = ((A.category(p.category) || {}).name || '').toLowerCase();
+      if (all && dept && words.some(function (w) { var a = ALIAS[w] || w.replace(/s$/, ''); return w.length > 2 && (dept.indexOf(w) !== -1 || dept.indexOf(a) !== -1); })) score += 6;
       if (all) scored.push([score, p]);
     });
     scored.sort(function (a, b) { return b[0] - a[0] || (b[1].rank || 0) - (a[1].rank || 0) || a[1].price - b[1].price; });

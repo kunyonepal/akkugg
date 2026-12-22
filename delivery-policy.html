@@ -23,14 +23,14 @@
     <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
     <link rel="preload" href="assets/fonts/bai-jamjuree-400.woff" as="font" type="font/woff" crossorigin>
     <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css?v=93a39c7b56">
-    <script src="js/theme.js?v=610d74958a"></script>
-    <link rel="stylesheet" href="css/base.css?v=f441a2e3bd">
-    <link rel="stylesheet" href="css/base.light.css?v=c91d5c3666">
+    <script src="js/theme.js?v=ab639285bf"></script>
+    <link rel="stylesheet" href="css/base.css?v=899a39b7b4">
+    <link rel="stylesheet" href="css/base.light.css?v=e6836a17db">
     <link rel="stylesheet" href="css/pages/legal.css?v=2669ffd759">
-    <link rel="stylesheet" href="css/pages/legal.light.css?v=b7af72e9c9">
-    <link rel="stylesheet" href="css/akku.css?v=233a9eb095">
-    <link rel="stylesheet" href="css/akku.light.css?v=1fabc2faef">
-    <link rel="stylesheet" href="css/light-extra.css?v=d374583df7">
+    <link rel="stylesheet" href="css/pages/legal.light.css?v=89e19e0e1f">
+    <link rel="stylesheet" href="css/akku.css?v=9f5c6ebfd5">
+    <link rel="stylesheet" href="css/akku.light.css?v=d7bf2de788">
+    <link rel="stylesheet" href="css/light-extra.css?v=b2c454959d">
 </head>
 <body class="dark-theme" data-page="delivery-policy">
     <div class="akku-preview-bar" role="note"><i class="fas fa-eye"></i> Preview of the Akku.GG store. Orders placed here are not sent to the store.</div>
@@ -78,14 +78,47 @@
         <nav class="header__nav" id="mainNav" aria-label="Main">
             <ul>
                 <li><a href="index.html">Home</a></li>
-                <li><a href="laptops.html">Laptops</a></li>
-                <li><a href="desktops.html">Desktop PCs</a></li>
+                <li class="has-dropdown">
+                    <a href="laptops.html">Laptops</a>
+                    <button class="dropdown-toggle" type="button" aria-label="Toggle Laptops menu" aria-expanded="false"><i class="fas fa-chevron-down"></i></button>
+                    <div class="dropdown-menu">
+                        <a href="laptops/gaming-laptops.html" class="dropdown-item">Gaming Laptops</a>
+                        <a href="laptops/business-laptops.html" class="dropdown-item">Business Laptops</a>
+                        <a href="laptops/student-laptops.html" class="dropdown-item">Student Laptops</a>
+                        <a href="laptops/ultrabooks.html" class="dropdown-item">Ultrabooks</a>
+                    </div>
+                </li>
+                <li class="has-dropdown">
+                    <a href="desktops.html">Desktop PCs</a>
+                    <button class="dropdown-toggle" type="button" aria-label="Toggle Desktop PCs menu" aria-expanded="false"><i class="fas fa-chevron-down"></i></button>
+                    <div class="dropdown-menu">
+                        <a href="desktops/gaming-pcs.html" class="dropdown-item">Gaming PCs</a>
+                        <a href="desktops/all-in-one.html" class="dropdown-item">All-in-One PCs</a>
+                        <a href="desktops/mini-pcs.html" class="dropdown-item">Mini PCs</a>
+                    </div>
+                </li>
                 <li><a href="pc-builder.html">Custom PC Build</a></li>
-                <li><a href="mobiles.html">Mobile Phones</a></li>
+                <li class="has-dropdown">
+                    <a href="mobiles.html">Mobile Phones</a>
+                    <button class="dropdown-toggle" type="button" aria-label="Toggle Mobile Phones menu" aria-expanded="false"><i class="fas fa-chevron-down"></i></button>
+                    <div class="dropdown-menu">
+                        <a href="mobiles/smartphones.html" class="dropdown-item">Smartphones</a>
+                        <a href="mobiles/tablets.html" class="dropdown-item">Tablets</a>
+                    </div>
+                </li>
                 <li class="has-dropdown">
                     <a href="peripherals.html">Peripherals</a>
                     <button class="dropdown-toggle" type="button" aria-label="Toggle Peripherals menu" aria-expanded="false"><i class="fas fa-chevron-down"></i></button>
                     <div class="dropdown-menu">
+                        <a href="peripherals/keyboards.html" class="dropdown-item">Keyboards</a>
+                        <a href="peripherals/mice.html" class="dropdown-item">Mice</a>
+                        <a href="peripherals/headsets.html" class="dropdown-item">Headsets</a>
+                        <a href="peripherals/microphones.html" class="dropdown-item">Microphones</a>
+                        <a href="peripherals/webcams.html" class="dropdown-item">Webcams</a>
+                        <a href="peripherals/mouse-pads.html" class="dropdown-item">Mouse Pads</a>
+                        <a href="peripherals/usb-hubs.html" class="dropdown-item">USB Hubs</a>
+                        <a href="peripherals/monitor-stands.html" class="dropdown-item">Monitor Stands</a>
+                        <a href="peripherals/laptop-accessories.html" class="dropdown-item">Laptop Accessories</a>
                         <a href="monitors.html" class="dropdown-item">Monitors</a>
                     </div>
                 </li>
@@ -152,7 +185,7 @@
 
 <section class="legal-section" id="times">
 <h2><i class="fas fa-shipping-fast" aria-hidden="true"></i> 2. Delivery times</h2>
-<p>The note next to each area above shows the usual delivery time. It starts when we confirm your order and, for online payments, once the payment has gone through. Times are estimates: we tell you as soon as we know of a delay. If we cannot deliver within the time we told you, you can cancel the order and get a full refund.</p>
+<p>We tell you the expected delivery time when we confirm your order. The time starts when we confirm your order and, for online payments, once the payment has gone through. Times are estimates: we tell you as soon as we know of a delay. If we cannot deliver within the time we told you, you can cancel the order and get a full refund.</p>
 </section>
 
 <section class="legal-section" id="steps">
@@ -214,6 +247,7 @@
                             <li><a href="about-us.html">About Us</a></li>
                             <li><a href="store-locations.html">Store Location</a></li>
                             <li><a href="categories.html">All Categories</a></li>
+                            <li><a href="brands.html">All Brands</a></li>
                         </ul>
                     </div>
                     <div class="footer-v2__column">
@@ -253,6 +287,7 @@
                     <div class="footer-v2__payment-section">
                         <h2 class="footer-v2__bottom-title">We Accept:</h2>
                         <div class="footer-v2__payment-methods">
+                            <span class="payment-logo payment-logo--text"><i class="fas fa-money-bill-wave" aria-hidden="true"></i> Cash on Delivery</span>
                             <img src="assets/img/pay/esewa.png" alt="eSewa" class="payment-logo" width="122" height="36" loading="lazy">
                             <img src="assets/img/pay/khalti.png" alt="Khalti" class="payment-logo" width="70" height="36" loading="lazy">
                             <img src="assets/img/pay/connectips.png" alt="ConnectIPS" class="payment-logo" width="123" height="36" loading="lazy">
@@ -329,8 +364,8 @@
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://akku.gg/"},{"@type":"ListItem","position":2,"name":"Delivery Policy","item":"https://akku.gg/delivery-policy.html"}]}</script>
     <script type="speculationrules">{"prefetch":[{"source":"document","eagerness":"moderate","where":{"and":[{"href_matches":"/*"},{"not":{"or":[{"href_matches":{"pathname":"/admin/*"}},{"href_matches":{"pathname":"/api/*"}},{"href_matches":{"pathname":"/uploads/*"}},{"href_matches":{"pathname":"/feeds/*"}}]}},{"not":{"selector_matches":"[rel~=nofollow], [target=_blank], [download], [data-no-prefetch]"}}]}}]}</script>
     <script src="vendor/bootstrap/bootstrap.bundle.min.js?v=69f688858b" defer></script>
-    <script src="js/data.js?v=d7c537c36f" defer></script>
-    <script src="js/core.js?v=5d3c2969ed" defer></script>
-    <script src="js/app.js?v=4eebfb6eb1" defer></script>
+    <script src="js/data.js?v=1f8f8ea947" defer></script>
+    <script src="js/core.js?v=8e2612cdec" defer></script>
+    <script src="js/app.js?v=b7b16a6b74" defer></script>
 </body>
 </html>

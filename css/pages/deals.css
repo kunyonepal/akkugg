@@ -41,7 +41,7 @@
 .deal-filters-section{margin-bottom:2.5rem}
 .deal-filters-section .deal-categories__tabs{display:flex;gap:.625rem;margin-bottom:1.75rem;flex-wrap:wrap}
 .deal-filters-section .deal-categories__tab{background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.05);padding:.75rem 1.375rem;border-radius:8px;font-weight:600;font-size:.875rem;cursor:pointer;transition:all .25s cubic-bezier(0.4, 0, 0.2, 1);color:#fff;white-space:nowrap}
-.deal-filters-section .deal-categories__tab.active{background:#ed3237;border-color:#ed3237;color:#fff;box-shadow:0 4px 12px rgba(237,50,55,.3)}
+.deal-filters-section .deal-categories__tab.active{background:#c8171d;border-color:#c8171d;color:#fff;box-shadow:0 4px 12px rgba(237,50,55,.3)}
 .deal-filters-section .deal-categories__tab:hover:not(.active){background:rgba(237,50,55,.08);border-color:rgba(237,50,55,.25);transform:translateY(-1px)}
 .deal-filters-section .deal-search-filter{display:flex;gap:.875rem;margin-bottom:1.5rem;align-items:stretch}
 @media(max-width: 768px){.deal-filters-section .deal-search-filter{flex-direction:column}}
@@ -75,7 +75,7 @@
 .deal-card:hover{transform:translateY(-6px);box-shadow:0 16px 40px rgba(0,0,0,.5);border-color:rgba(237,50,55,.4)}
 .deal-card .wishlist-btn{position:absolute;top:10px;left:10px;width:36px;height:36px;background:rgba(18,18,18,.92);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.1);border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;cursor:pointer;transition:all .25s cubic-bezier(0.4, 0, 0.2, 1);z-index:2}
 .deal-card .wishlist-btn i{font-size:.9rem;transition:transform .25s}
-.deal-card .wishlist-btn:hover,.deal-card .wishlist-btn.active{background:#ed3237;color:#fff;border-color:#ed3237;transform:scale(1.08)}
+.deal-card .wishlist-btn:hover,.deal-card .wishlist-btn.active{background:#c8171d;color:#fff;border-color:#c8171d;transform:scale(1.08)}
 .deal-card .wishlist-btn:hover i,.deal-card .wishlist-btn.active i{transform:scale(1.15)}
 .deal-card .wishlist-btn.active i{font-weight:900}
 .deal-card .deal-badge{position:absolute;top:12px;right:12px;background:linear-gradient(135deg, #FF6B00 0%, #FFD700 100%);color:#fff;padding:4px 10px;border-radius:6px;font-weight:600;font-size:11px;z-index:2;text-transform:uppercase;letter-spacing:.5px}

@@ -1,12 +1,27 @@
 /* Light theme for pages/compare.css: made by tools/make-light-theme.mjs, do not edit by hand (fixes go in light-extra.css). */
 html[data-theme="light"] .clear-all-btn { border: 1px solid rgba(0, 0, 0, 0.055) }
+html[data-theme="light"] .clear-all-btn:hover { background: rgba(239, 68, 68, 0.04); border-color: #ef4444; color: #c21111 }
 html[data-theme="light"] .comparison-container { box-shadow: 0 4px 24px rgba(0, 0, 0, 0.112) }
 html[data-theme="light"] .compare-slot { border: 2px dashed rgba(0, 0, 0, 0.055) }
+html[data-theme="light"] .compare-slot:hover { border-color: var(--primary-color); background: rgba(59, 130, 246, 0.02) }
 html[data-theme="light"] .compare-slot.has-product { border-color: rgba(0, 0, 0, 0.055) }
+html[data-theme="light"] .compare-slot.has-product:hover { border-color: var(--primary-color) }
+html[data-theme="light"] .remove-product-btn { background: rgba(239, 68, 68, 0.04); color: #c21111 }
+html[data-theme="light"] .remove-product-btn:hover { background: #ef4444; color: white }
+html[data-theme="light"] .product-price { color: #c21116 }
+html[data-theme="light"] .product-rating .stars { color: #7f5c02 }
+html[data-theme="light"] .view-product-btn { background: linear-gradient(135deg, var(--primary-color) 0%, #2563eb 100%); color: white; border: none; border-radius: 8px }
+html[data-theme="light"] .view-product-btn:hover { box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1) }
 html[data-theme="light"] .add-icon { border: 3px dashed rgba(0, 0, 0, 0.11) }
+html[data-theme="light"] .compare-slot:hover .add-icon { border-color: var(--primary-color); background: rgba(59, 130, 246, 0.04) }
+html[data-theme="light"] .compare-slot:hover .add-icon i { color: #c21116 }
 html[data-theme="light"] .search-box input { border: 1px solid rgba(0, 0, 0, 0.055) }
+html[data-theme="light"] .search-box input:focus { outline: none; border-color: var(--primary-color); box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.03) }
 html[data-theme="light"] .specs-container { box-shadow: 0 4px 24px rgba(0, 0, 0, 0.112) }
 html[data-theme="light"] .filter-btn { border: 1px solid rgba(0, 0, 0, 0.055) }
-html[data-theme="light"] .filter-btn:hover, html[data-theme="light"] .filter-btn.active { color: #121212 }
+html[data-theme="light"] .filter-btn:hover, html[data-theme="light"] .filter-btn.active { background: #c8171d; color: white; border-color: var(--primary-color) }
+html[data-theme="light"] .specs-category { background: rgba(59, 130, 246, 0.04) }
+html[data-theme="light"] .specs-category td { color: #c21116 }
 html[data-theme="light"] .spec-row { border-bottom: 1px solid rgba(0, 0, 0, 0.028) }
 html[data-theme="light"] .spec-value { border-left: 1px solid rgba(0, 0, 0, 0.028) }
+html[data-theme="light"] .spec-value.highlight { background: rgba(59, 130, 246, 0.04); color: #c21116 }

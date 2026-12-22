@@ -45,7 +45,7 @@
 .product-detail__price .current-price{font-size:2.25rem;font-weight:bold;color:#fff}
 @media(max-width: 576px){.product-detail__price .current-price{font-size:1.75rem}}
 .product-detail__price .original-price{font-size:1.25rem;color:#666;text-decoration:line-through}
-.product-detail__price .discount{background-color:#ed3237;color:#fff;padding:4px 10px;border-radius:4px;font-weight:600;font-size:.75rem;text-transform:uppercase}
+.product-detail__price .discount{background-color:#c8171d;color:#fff;padding:4px 10px;border-radius:4px;font-weight:600;font-size:.75rem;text-transform:uppercase}
 .product-detail__description{margin-bottom:30px;line-height:1.7;color:#bbb;font-size:.95rem}
 .product-detail__options{margin-bottom:30px}
 .product-detail__options .option-group{margin-bottom:25px}
@@ -53,7 +53,7 @@
 .product-detail__options .option-group .option-buttons{display:flex;gap:10px;flex-wrap:wrap}
 .product-detail__options .option-group .option-buttons .option-btn{padding:10px 18px;border:1px solid #333;background-color:#100405;border-radius:6px;cursor:pointer;transition:all .3s;font-weight:500;color:#bbb;font-size:.9rem}
 .product-detail__options .option-group .option-buttons .option-btn:hover{border-color:#ed3237;color:#fff;background-color:#100405}
-.product-detail__options .option-group .option-buttons .option-btn.active{border-color:#ed3237;background-color:#ed3237;color:#fff}
+.product-detail__options .option-group .option-buttons .option-btn.active{border-color:#c8171d;background-color:#c8171d;color:#fff}
 .product-detail__options .option-group .option-buttons .option-btn.color-btn{width:35px;height:35px;padding:0;border-radius:50%;position:relative;border-width:2px}
 .product-detail__options .option-group .option-buttons .option-btn.color-btn.active{border-color:#ed3237;box-shadow:0 0 0 2px #0a0a0a,0 0 0 4px #ed3237}
 .product-detail__options .option-group .option-buttons .option-btn.color-btn.active::after{content:"";font-family:"Font Awesome 6 Free";font-weight:900;position:absolute;top:50%;left:50%;transform:translate(-50%, -50%);color:#fff;font-size:.75rem;text-shadow:0 0 3px rgba(0,0,0,.8)}
@@ -64,7 +64,7 @@
 .product-detail__actions .quantity-selector input{width:60px;height:50px;border:none;border-left:1px solid #333;border-right:1px solid #333;text-align:center;font-size:1rem;font-weight:600;outline:none;background-color:transparent;color:#fff}
 .product-detail__actions .btn{padding:14px 28px;border:none;border-radius:6px;font-weight:600;font-size:.95rem;cursor:pointer;transition:all .3s;display:flex;align-items:center;justify-content:center;gap:8px;text-transform:uppercase;letter-spacing:.5px}
 .product-detail__actions .btn i{font-size:1rem}
-.product-detail__actions .btn-primary{background-color:#ed3237;color:#fff;flex:1}
+.product-detail__actions .btn-primary{background-color:#c8171d;color:#fff;flex:1}
 .product-detail__actions .btn-primary:hover{background-color:#e21419;transform:translateY(-1px);box-shadow:0 4px 12px rgba(237,50,55,.3)}
 .product-detail__actions .btn-secondary{background-color:transparent;color:#fff;flex:1;border:1px solid #333}
 .product-detail__actions .btn-secondary:hover{background-color:#100405;border-color:#555}
@@ -108,7 +108,7 @@
 .product-tabs__header .tab-btn:hover{color:#fff}
 .product-tabs__header .tab-btn.active{color:#ed3237}
 @media(min-width: 577px){.product-tabs__header .tab-btn.active::after{content:"";position:absolute;bottom:-1px;left:0;right:0;height:2px;background-color:#ed3237}}
-@media(max-width: 576px){.product-tabs__header .tab-btn.active{background-color:#ed3237;color:#fff;border-color:#ed3237}}
+@media(max-width: 576px){.product-tabs__header .tab-btn.active{background-color:#c8171d;color:#fff;border-color:#c8171d}}
 .product-tabs__content{display:none}
 .product-tabs__content.active{display:block}
 .product-tabs__content h3,.product-tabs__content .h3{margin-bottom:20px;color:#fff;font-size:1.3rem}
@@ -140,7 +140,7 @@
 .review-item__header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:15px}
 @media(max-width: 576px){.review-item__header{flex-direction:column;gap:10px}}
 .review-item__header .reviewer-info{display:flex;gap:15px;align-items:center}
-.review-item__header .reviewer-info .avatar{width:45px;height:45px;border-radius:50%;background-color:#ed3237;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:1rem}
+.review-item__header .reviewer-info .avatar{width:45px;height:45px;border-radius:50%;background-color:#c8171d;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:1rem}
 .review-item__header .reviewer-info strong{display:block;margin-bottom:5px;color:#fff;font-size:.95rem}
 .review-item__header .reviewer-info .stars{display:flex;gap:3px}
 .review-item__header .reviewer-info .stars i{color:orange;font-size:.85rem}
@@ -168,7 +168,7 @@
 .pricing-info__actions .btn.btn-primary:hover{background:linear-gradient(135deg, #eb1b20 0%, #d91318 100%);box-shadow:0 6px 16px rgba(237,50,55,.4);transform:translateY(-2px)}
 .pricing-info__actions .btn.btn-primary:active{transform:translateY(0)}
 .pricing-info__actions .btn.btn-secondary{background-color:#080203;color:#fff;border:2px solid #ed3237}
-.pricing-info__actions .btn.btn-secondary:hover{background-color:#ed3237;color:#fff;transform:translateY(-2px)}
+.pricing-info__actions .btn.btn-secondary:hover{background-color:#c8171d;color:#fff;transform:translateY(-2px)}
 .pricing-info__actions .btn.btn-secondary:active{transform:translateY(0)}
 .pricing-info__actions .btn:disabled{opacity:.6;cursor:not-allowed;transform:none !important}
 .pricing-info__delivery-options{margin-bottom:20px;padding-bottom:20px;border-bottom:1px solid #1a1a1a}
@@ -186,7 +186,7 @@
 .pricing-info__actions{margin-bottom:20px}
 .pricing-info__actions .btn{width:100%;padding:12px 20px;border:none;border-radius:6px;font-weight:600;font-size:.9rem;cursor:pointer;transition:all .3s;display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:10px;text-transform:uppercase;letter-spacing:.5px}
 .pricing-info__actions .btn i{font-size:1rem}
-.pricing-info__actions .btn-primary{background-color:#ed3237;color:#fff}
+.pricing-info__actions .btn-primary{background-color:#c8171d;color:#fff}
 .pricing-info__actions .btn-primary:hover{background-color:#e21419;box-shadow:0 4px 12px rgba(237,50,55,.3)}
 .pricing-info__actions .btn-secondary{background-color:transparent;color:#fff;border:1px solid #333}
 .pricing-info__actions .btn-secondary:hover{background-color:#100405;border-color:#555}
@@ -215,7 +215,7 @@
 .product-detail__price-display .price-main .current{font-size:2.25rem;font-weight:bold;color:#fff;display:inline-block;margin-right:15px}
 @media(max-width: 576px){.product-detail__price-display .price-main .current{font-size:1.75rem}}
 .product-detail__price-display .price-main .original{font-size:1.25rem;color:#666;text-decoration:line-through}
-.product-detail__price-display .discount-badge{display:inline-block;background-color:#ed3237;color:#fff;padding:6px 14px;border-radius:4px;font-weight:600;font-size:.85rem;margin-bottom:15px}
+.product-detail__price-display .discount-badge{display:inline-block;background-color:#c8171d;color:#fff;padding:6px 14px;border-radius:4px;font-weight:600;font-size:.85rem;margin-bottom:15px}
 .product-detail__price-display .price-info{color:#999;font-size:.85rem;display:flex;align-items:center;gap:6px}
 .product-detail__price-display .price-info i{color:#666}
 .mobile-sticky-cart{display:none;position:fixed;bottom:0;left:0;right:0;background-color:#100405;border-top:2px solid #ed3237;box-shadow:0 -4px 20px rgba(0,0,0,.5);z-index:1000;padding:12px 15px}
@@ -231,7 +231,7 @@
 @media(max-width: 576px){.mobile-sticky-cart .actions{width:100%;flex:1}}
 .mobile-sticky-cart .actions .btn{padding:12px 24px;border:none;border-radius:6px;font-weight:600;font-size:.9rem;cursor:pointer;transition:all .3s;display:flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}
 @media(max-width: 576px){.mobile-sticky-cart .actions .btn{flex:1;padding:12px 16px;font-size:.85rem}}
-.mobile-sticky-cart .actions .btn-cart{background-color:#ed3237;color:#fff}
+.mobile-sticky-cart .actions .btn-cart{background-color:#c8171d;color:#fff}
 .mobile-sticky-cart .actions .btn-cart:hover{background-color:#e21419;transform:translateY(-2px)}
 .mobile-sticky-cart .actions .btn-buy{background-color:#fff;color:#1a1a2e}
 .mobile-sticky-cart .actions .btn-buy:hover{background-color:#f0f0f0;transform:translateY(-2px)}
@@ -290,7 +290,7 @@
 #pickupModal .store-modal__list .store-item .store-info .store-stock.in-stock{color:#27ae60}
 #pickupModal .store-modal__list .store-item .store-info .store-stock.out-of-stock{color:#e74c3c}
 #pickupModal .store-modal__list .store-item .select-store{padding:6px 16px;font-size:.85rem;white-space:nowrap;border-color:#ed3237;color:#ed3237}
-#pickupModal .store-modal__list .store-item .select-store:hover:not(:disabled){background-color:#ed3237;color:#fff}
+#pickupModal .store-modal__list .store-item .select-store:hover:not(:disabled){background-color:#c8171d;color:#fff}
 #pickupModal .store-modal__list .store-item .select-store:disabled{opacity:.3;cursor:not-allowed}
 .product-detail__accordion{margin-top:30px}
 .product-detail__accordion .accordion-item{background-color:#100405;border:none;border-top:1px solid #555 !important;border-bottom:1px solid #555 !important;border-radius:0;margin-bottom:0}
@@ -379,7 +379,7 @@
 .reviews-container .reviews-controls .reviews-filter .filter-btn{padding:8px 16px;background-color:transparent;border:1px solid #333;border-radius:6px;color:#ccc;font-size:.85rem;cursor:pointer;transition:all .3s;display:flex;align-items:center;gap:6px}
 .reviews-container .reviews-controls .reviews-filter .filter-btn i{font-size:.9rem}
 .reviews-container .reviews-controls .reviews-filter .filter-btn:hover{border-color:#ed3237;color:#fff}
-.reviews-container .reviews-controls .reviews-filter .filter-btn.active{background-color:#ed3237;border-color:#ed3237;color:#fff}
+.reviews-container .reviews-controls .reviews-filter .filter-btn.active{background-color:#c8171d;border-color:#c8171d;color:#fff}
 .reviews-container .reviews-controls .reviews-sort{display:flex;align-items:center;gap:10px}
 .reviews-container .reviews-controls .reviews-sort label{color:#999;font-size:.85rem;margin:0}
 .reviews-container .reviews-controls .reviews-sort select{padding:8px 12px;background-color:#100405;border:1px solid #333;border-radius:6px;color:#fff;font-size:.85rem;cursor:pointer}
