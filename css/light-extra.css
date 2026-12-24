@@ -55,3 +55,181 @@ html[data-theme="light"] :is(main, .akku-modal, .product-detail, .filters-sideba
 html[data-theme="light"] :is(.filter-option, .filter-checkbox, .checkbox-label) :is(.checkmark, .checkbox-custom) { border-color: #a9a9b2 !important; }
 html[data-theme="light"] .akku-rate label { color: #c6c6cd; }
 html[data-theme="light"] .akku-rate :is(input:checked ~ label, label:hover, label:hover ~ label) { color: #e08a00; }
+
+
+/* =====================================================================================================
+   THE WHITE DESIGN. White page, near-black words, one quiet grey (#f5f5f7) behind product photos,
+   one red (#c8171d) kept for what people press. No boxes round headings, no pink, no colour fades.
+   ([data-theme] is repeated only to outrank the page sheets, whose selectors are long.)
+   ===================================================================================================== */
+html[data-theme="light"][data-theme][data-theme][data-theme] { --w-ink: #121215; --w-soft: #5b5b64; --w-line: #e8e8ec; --w-tile: #f5f5f7; --w-red: #c8171d; --w-red-d: #a51218; }
+html[data-theme="light"][data-theme][data-theme][data-theme] body.dark-theme { background-color: #fff; color: var(--w-ink); }
+
+/* header: one white block, quiet icons */
+html[data-theme="light"][data-theme][data-theme][data-theme] .header__main { box-shadow: none; }
+html[data-theme="light"][data-theme][data-theme][data-theme] :is(.header__nav, .header__navigation, .header__bottom) { background: #fff; border-top: 0; border-bottom: 1px solid var(--w-line); box-shadow: none; }
+html[data-theme="light"][data-theme][data-theme][data-theme] .header__search { background: var(--w-tile); border-color: transparent; }
+html[data-theme="light"][data-theme][data-theme][data-theme] .header__search:focus-within { background: #fff; border-color: var(--w-ink); }
+html[data-theme="light"][data-theme][data-theme][data-theme] .header__search input { background: transparent; }
+html[data-theme="light"][data-theme][data-theme][data-theme] .header__action-item { background: transparent; border-color: transparent; }
+html[data-theme="light"][data-theme][data-theme][data-theme] .header__action-item:hover { background: var(--w-tile); color: var(--w-ink); }
+html[data-theme="light"][data-theme][data-theme][data-theme] .header__login-btn { background: var(--w-ink); border-color: var(--w-ink); box-shadow: none; color: #fff; }
+html[data-theme="light"][data-theme][data-theme][data-theme] .header__login-btn:hover { background: #2c2c32; }
+
+/* section headings: large words on the page itself, link at the end of the line */
+html[data-theme="light"][data-theme][data-theme][data-theme] :is(.categories .section__header, .brands .section__header, .blog .section__header, .deals-week__header, .top-selling__header, .top-deals-smartphones__header, .featured-products__header) { background: none; border: 0; padding: 0; margin-bottom: 24px; border-radius: 0; }
+html[data-theme="light"][data-theme][data-theme][data-theme] :is(.section__title, .top-selling__title, .top-deals-smartphones__title, .featured-products__title, .deals-week__title) { font-size: 28px !important; line-height: 1.2 !important; font-weight: 700; letter-spacing: -.01em; color: var(--w-ink); }
+html[data-theme="light"][data-theme][data-theme][data-theme] .brands .section__title::after { display: none; }
+html[data-theme="light"][data-theme][data-theme][data-theme] :is(.categories .section__header, .deals-week__header, .top-selling__header, .top-deals-smartphones__header, .featured-products__header, .blog .section__header) a { background: none; border: 0; padding: 8px 0; font-size: 15px; font-weight: 600; color: var(--w-red); }
+html[data-theme="light"][data-theme][data-theme][data-theme] :is(.categories .section__header, .deals-week__header, .top-selling__header, .top-deals-smartphones__header, .featured-products__header, .blog .section__header) a:hover { color: var(--w-red-d); text-decoration: underline; text-underline-offset: 4px; }
+html[data-theme="light"][data-theme][data-theme][data-theme] :is(.categories, .top-selling, .top-deals-smartphones, .gaming-essentials, .pc-components, .brands, .featured-products, .deals-week, .blog) { background: none; padding: 36px 0; }
+html[data-theme="light"][data-theme][data-theme][data-theme] .hero { padding: 20px 0; }
+
+/* the four facts */
+html[data-theme="light"][data-theme][data-theme][data-theme] .akku-services { padding: 4px 0 12px; }
+html[data-theme="light"][data-theme][data-theme][data-theme] .akku-services__list { gap: 0; border: 1px solid var(--w-line); border-radius: 16px; overflow: hidden; }
+html[data-theme="light"][data-theme][data-theme][data-theme] .akku-services__list a { background: #fff; border: 0; border-radius: 0; color: var(--w-ink); }
+html[data-theme="light"][data-theme][data-theme][data-theme] .akku-services__list li + li a { box-shadow: -1px 0 0 var(--w-line); }
+html[data-theme="light"][data-theme][data-theme][data-theme] .akku-services__list a:hover { background: var(--w-tile); }
+html[data-theme="light"][data-theme][data-theme][data-theme] .akku-services__list i { background: none; color: var(--w-red); width: 28px; font-size: 20px; }
+html[data-theme="light"][data-theme][data-theme][data-theme] .akku-services__list small { color: var(--w-soft); }
+
+/* photos: every product sits on the same soft grey; the white round the photo melts into it */
+html[data-theme="light"][data-theme][data-theme][data-theme] :is(.product-card .product-image, .top-selling__image, .smartphone-deal__image, .gaming-product__image, .deal__image, .category__image, .related-product__image, .product-detail__main-image, .recommended-item .akku-media, .cart-item__image) { background: var(--w-tile); border-color: transparent; }
+html[data-theme="light"][data-theme][data-theme][data-theme] :is(.product-card .product-image, .top-selling__image, .smartphone-deal__image, .gaming-product__image, .deal__image, .category__image, .related-product__image, .product-detail__main-image, .product-detail__thumbnails, .recommended-item .akku-media, .cart-item__image) img { mix-blend-mode: multiply; }
+
+/* cards: no frame, the photo tile does the work */
+html[data-theme="light"][data-theme][data-theme][data-theme] :is(.top-selling__card, .smartphone-deal__card, .gaming-product__card, .deal__card) { background: none; border-color: transparent; box-shadow: none; border-radius: 16px; }
+html[data-theme="light"][data-theme][data-theme][data-theme] :is(.top-selling__card, .gaming-product__card, .deal__card):hover { transform: none; box-shadow: none; border-color: transparent; }
+html[data-theme="light"][data-theme][data-theme][data-theme] :is(.top-selling__image, .gaming-product__image, .deal__image) { border-radius: 16px; overflow: hidden; }
+html[data-theme="light"][data-theme][data-theme][data-theme] :is(.top-selling__info, .gaming-product__info, .deal__info) { background: none; padding: 14px 4px 4px; }
+html[data-theme="light"][data-theme][data-theme][data-theme] :is(.top-selling__category, .smartphone-deal__category, .gaming-product__category, .deal__category) { color: var(--w-soft); font-size: 12px; letter-spacing: 0; text-transform: none; }
+html[data-theme="light"][data-theme][data-theme][data-theme] :is(.top-selling__product-title, .smartphone-deal__title, .gaming-product__title, .deal__title) { color: var(--w-ink); font-size: 15px; font-weight: 600; line-height: 1.4; }
+html[data-theme="light"][data-theme][data-theme][data-theme] :is(.top-selling__card, .smartphone-deal__card, .gaming-product__card):hover :is(h3) { color: var(--w-red); }
+
+/* price: plain near-black figures everywhere */
+html[data-theme="light"][data-theme][data-theme][data-theme] :is(.price-current, .current-price, .price-now, .top-selling__price span:first-child, .smartphone-deal__price span:first-child, .gaming-product__price span:first-child) { background: none; -webkit-text-fill-color: var(--w-ink); color: var(--w-ink); font-weight: 700; }
+
+/* category tiles */
+html[data-theme="light"][data-theme][data-theme][data-theme] .category__card { background: none; border: 0; box-shadow: none; }
+html[data-theme="light"][data-theme][data-theme][data-theme] .category__image { border-radius: 16px; border: 0; transition: background .2s; }
+html[data-theme="light"][data-theme][data-theme][data-theme] .category__card:hover .category__image { background: #ebebef; }
+html[data-theme="light"][data-theme][data-theme][data-theme] .category__title { font-weight: 600; font-size: 14px; color: var(--w-ink); }
+
+/* phones row */
+html[data-theme="light"][data-theme][data-theme][data-theme] .smartphone-deal__card { background: #fff; border: 1px solid var(--w-line); padding: 12px; }
+html[data-theme="light"][data-theme][data-theme][data-theme] .smartphone-deal__card:hover { border-color: #c9c9d0; box-shadow: none; transform: none; }
+html[data-theme="light"][data-theme][data-theme][data-theme] .smartphone-deal__image { border-radius: 12px; }
+
+/* gaming essentials: a plain tab list beside the products */
+html[data-theme="light"][data-theme][data-theme][data-theme] .gaming-essentials__layout { background: #fff; border: 1px solid var(--w-line); box-shadow: none; border-radius: 20px; }
+html[data-theme="light"][data-theme][data-theme][data-theme] .gaming-essentials__sidebar { background: #fff; border-right: 1px solid var(--w-line); }
+html[data-theme="light"][data-theme][data-theme][data-theme] .gaming-essentials__content, html[data-theme="light"][data-theme][data-theme][data-theme] .gaming-essentials__products { background: #fff; }
+html[data-theme="light"][data-theme][data-theme][data-theme] .gaming-essentials__title { background: none; color: var(--w-ink); }
+html[data-theme="light"][data-theme][data-theme][data-theme] .gaming-essentials__menu .menu__item.active { background: var(--w-tile); color: var(--w-ink); border-color: var(--w-red); font-weight: 600; }
+
+/* PC parts: once is enough; the photo tiles get their names back */
+html[data-theme="light"][data-theme][data-theme][data-theme] .pc-parts-grid { display: none; }
+
+/* brands */
+html[data-theme="light"][data-theme][data-theme][data-theme] .brand__item { background: #fff; border: 1px solid var(--w-line); border-radius: 14px; box-shadow: none; }
+html[data-theme="light"][data-theme][data-theme][data-theme] .brand__item:hover { border-color: #b9b9c2; transform: none; box-shadow: none; }
+html[data-theme="light"][data-theme][data-theme][data-theme] .brand__item img { filter: none; opacity: 1; }
+
+/* category pages: a calm heading, no colour block */
+html[data-theme="light"][data-theme][data-theme][data-theme] .category-header { background: #fff; border: 0; padding: 28px 0 12px; }
+html[data-theme="light"][data-theme][data-theme][data-theme] .category-header::before, html[data-theme="light"][data-theme][data-theme][data-theme] .category-header::after { display: none; }
+html[data-theme="light"][data-theme][data-theme][data-theme] .category-header .category-icon:not(.category-icon--logo) { background: var(--w-tile); color: var(--w-red); box-shadow: none; }
+html[data-theme="light"][data-theme][data-theme][data-theme] .category-header .category-icon:not(.category-icon--logo) i { color: var(--w-red); }
+html[data-theme="light"][data-theme][data-theme][data-theme] .category-header h1 { background: none; -webkit-text-fill-color: var(--w-ink); color: var(--w-ink); letter-spacing: -.015em; }
+html[data-theme="light"][data-theme][data-theme][data-theme] .category-stats i { color: var(--w-soft); }
+
+/* listing cards */
+html[data-theme="light"][data-theme][data-theme][data-theme] .product-card { border-color: var(--w-line); border-radius: 16px; box-shadow: none; transition: border-color .2s, box-shadow .2s; }
+html[data-theme="light"][data-theme][data-theme][data-theme] .product-card:hover { transform: none; border-color: #cfcfd6; box-shadow: 0 10px 30px rgba(18, 18, 21, .08); }
+html[data-theme="light"][data-theme][data-theme][data-theme] .product-card .product-category { color: var(--w-soft); letter-spacing: .02em; }
+html[data-theme="light"][data-theme][data-theme][data-theme] .product-card :is(.btn-add-cart, .add-to-cart, .add-to-cart-btn) { background: #fff; border: 1px solid var(--w-ink); color: var(--w-ink); box-shadow: none; text-transform: none; letter-spacing: 0; font-weight: 600; }
+html[data-theme="light"][data-theme][data-theme][data-theme] .product-card :is(.btn-add-cart, .add-to-cart, .add-to-cart-btn):hover { background: var(--w-ink); color: #fff; }
+html[data-theme="light"][data-theme][data-theme][data-theme] :is(.filters-sidebar, .products-toolbar) { background: #fff; border: 1px solid var(--w-line); box-shadow: none; border-radius: 16px; }
+html[data-theme="light"][data-theme][data-theme][data-theme] .view-btn.active { background: var(--w-ink); border-color: var(--w-ink); color: #fff; }
+
+/* product page */
+html[data-theme="light"][data-theme][data-theme][data-theme] .product-detail { padding-top: 24px; }
+html[data-theme="light"][data-theme][data-theme][data-theme] .product-detail__main-image { border: 0; border-radius: 20px; }
+html[data-theme="light"][data-theme][data-theme][data-theme] .product-detail__title { letter-spacing: -.015em; }
+html[data-theme="light"][data-theme][data-theme][data-theme] .pricing-info__card { background: #fff; border: 1px solid var(--w-line); border-radius: 20px; box-shadow: 0 12px 40px rgba(18, 18, 21, .06); }
+html[data-theme="light"][data-theme][data-theme][data-theme] .pricing-info__actions .btn-add-cart { background: var(--w-red); box-shadow: none; border-radius: 12px; }
+html[data-theme="light"][data-theme][data-theme][data-theme] .pricing-info__actions .btn-add-cart:hover { background: var(--w-red-d); }
+html[data-theme="light"][data-theme][data-theme][data-theme] .pricing-info__actions .btn-buy-now { background: #fff; border: 1px solid var(--w-ink); color: var(--w-ink); border-radius: 12px; }
+html[data-theme="light"][data-theme][data-theme][data-theme] .pricing-info__actions .btn-buy-now:hover { background: var(--w-ink); color: #fff; }
+html[data-theme="light"][data-theme][data-theme][data-theme] .akku-glance li { background: var(--w-tile); }
+html[data-theme="light"][data-theme][data-theme][data-theme] .akku-glance li i { color: var(--w-ink); }
+html[data-theme="light"][data-theme][data-theme][data-theme] .akku-glance small { color: var(--w-soft); }
+html[data-theme="light"][data-theme][data-theme][data-theme] .product-tabs { background: #fff; border-color: var(--w-line); border-radius: 20px; }
+html[data-theme="light"][data-theme][data-theme][data-theme] .description-hero { background: none; border: 0; padding: 8px 0; text-align: left; }
+html[data-theme="light"][data-theme][data-theme][data-theme] .description-hero :is(h3, p) { margin-left: 0; text-align: left; }
+html[data-theme="light"][data-theme][data-theme][data-theme] .description-hero h3 { font-size: 22px; }
+
+/* one red for every main button */
+html[data-theme="light"][data-theme][data-theme][data-theme] .btn-primary { background: var(--w-red); border-color: var(--w-red); box-shadow: none; color: #fff; }
+html[data-theme="light"][data-theme][data-theme][data-theme] .btn-primary:hover { background: var(--w-red-d); border-color: var(--w-red-d); color: #fff; }
+
+html[data-theme="light"][data-theme][data-theme][data-theme] .footer-v2 { background-color: var(--w-tile); border-top: 0; }
+
+@media (max-width: 576px) {
+  html[data-theme="light"][data-theme][data-theme][data-theme] :is(.section__title, .top-selling__title, .top-deals-smartphones__title, .featured-products__title, .deals-week__title) { font-size: 22px !important; }
+  html[data-theme="light"][data-theme][data-theme][data-theme] :is(.categories, .top-selling, .top-deals-smartphones, .gaming-essentials, .pc-components, .brands, .featured-products, .deals-week, .blog) { padding: 22px 0; }
+  html[data-theme="light"][data-theme][data-theme][data-theme] :is(.categories .section__header, .top-selling__header, .top-deals-smartphones__header) { margin-bottom: 14px; }
+  html[data-theme="light"][data-theme][data-theme][data-theme] .akku-services__list li:nth-child(odd) a { box-shadow: none; }
+  html[data-theme="light"][data-theme][data-theme][data-theme] .akku-services__list li:nth-child(n + 3) { border-top: 1px solid var(--w-line); }
+}
+html[data-theme="light"][data-theme][data-theme][data-theme] .product-description .description-hero { background: none; border: 0; padding: 8px 0 24px; text-align: left; }
+html[data-theme="light"][data-theme][data-theme][data-theme] .product-description .description-hero h3 { font-size: 22px; color: var(--w-ink); }
+html[data-theme="light"][data-theme][data-theme][data-theme] .product-description .description-hero .description-lead { margin: 0; color: #3c3c44; font-size: 16px; }
+html[data-theme="light"][data-theme][data-theme][data-theme] .owl-dots .owl-dot span { background: #d2d2d9; width: 8px; }
+html[data-theme="light"][data-theme][data-theme][data-theme] .owl-dots .owl-dot.active span { background: var(--w-ink); width: 24px; }
+html[data-theme="light"][data-theme][data-theme][data-theme] :is(.akku-breadcrumb, .breadcrumb-section, .breadcrumb-nav) { background: #fff; border-bottom: 0; }
+@media (min-width: 992px) {
+  /* wide tiles instead of tall squares: dark photos take less of a white page */
+  html[data-theme="light"][data-theme][data-theme][data-theme] .pc-components .component-card--large { padding-top: 72%; }
+}
+html[data-theme="light"][data-theme][data-theme][data-theme] .pricing-info__actions .btn-add-cart { background-image: none; }
+html[data-theme="light"][data-theme][data-theme][data-theme] .product-detail__thumbnails img { border-radius: 12px; }
+html[data-theme="light"][data-theme][data-theme][data-theme] .btn-secondary { background: #fff; border: 1px solid var(--w-ink); color: var(--w-ink); box-shadow: none; }
+html[data-theme="light"][data-theme][data-theme][data-theme] .btn-secondary:hover { background: var(--w-ink); color: #fff; }
+
+html[data-theme="light"][data-theme][data-theme][data-theme] :is(.breadcrumb, .breadcrumb .container, .breadcrumb ol) { background: #fff !important; }
+html[data-theme="light"][data-theme][data-theme][data-theme] .breadcrumb { border: 0; box-shadow: none; }
+html[data-theme="light"][data-theme][data-theme][data-theme] .products-toolbar { border: 0; padding-left: 0; padding-right: 0; border-radius: 0; }
+html[data-theme="light"][data-theme][data-theme][data-theme] .product-card .product-content .product-price::before { display: none; }
+html[data-theme="light"][data-theme][data-theme][data-theme] .product-card .product-specs { border: 0; }
+html[data-theme="light"][data-theme][data-theme][data-theme] .product-card .product-specs span { background: var(--w-tile); border-color: transparent; color: #3c3c44; }
+html[data-theme="light"][data-theme][data-theme][data-theme] .product-card .product-specs i { color: var(--w-soft); }
+html[data-theme="light"][data-theme][data-theme][data-theme] .product-card .btn-add-cart { background-image: none; }
+
+/* gaming essentials: room round the products, a plain dark strip instead of the red-to-blue one */
+html[data-theme="light"][data-theme][data-theme][data-theme] .gaming-essentials__banner { background: #17171b; height: 112px; margin-bottom: 20px; }
+html[data-theme="light"][data-theme][data-theme][data-theme] .gaming-essentials__banner::before { display: none; }
+html[data-theme="light"][data-theme][data-theme][data-theme] .gaming-essentials__icon i { color: #ff5a5f; opacity: .9; }
+html[data-theme="light"][data-theme][data-theme][data-theme] .gaming-essentials__products { padding: 0 20px 20px; }
+html[data-theme="light"][data-theme][data-theme][data-theme] .gaming-essentials__menu .menu__item.active::after { display: none; }
+html[data-theme="light"][data-theme][data-theme][data-theme] .gaming-essentials__banner h3 { text-shadow: none; }
+
+/* PC components: the middle card fits its words, the photo takes the rest */
+@media (min-width: 992px) {
+  html[data-theme="light"][data-theme][data-theme][data-theme] .component-card--dark-red .component-card__split-top { height: auto; padding: 26px 24px; }
+  html[data-theme="light"][data-theme][data-theme][data-theme] .component-card--dark-red .component-card__split-bottom { height: auto; flex: 1; }
+}
+html[data-theme="light"][data-theme][data-theme][data-theme] .product-card .product-content :is(.btn-add-cart, .product-card__cart) { background: #fff !important; border: 1px solid var(--w-ink) !important; color: var(--w-ink) !important; border-radius: 12px; }
+html[data-theme="light"][data-theme][data-theme][data-theme] .product-card .product-content :is(.btn-add-cart, .product-card__cart):hover { background: var(--w-ink) !important; color: #fff !important; }
+html[data-theme="light"][data-theme][data-theme][data-theme] :is(.btn-checkout, .mobile-sticky-cart .actions .btn-cart, .contact-form .btn-submit:not(.btn-submit--outline)) { background: var(--w-red); box-shadow: none; }
+html[data-theme="light"][data-theme][data-theme][data-theme] .total-amount, html[data-theme="light"][data-theme][data-theme][data-theme] .cart-item__price { color: var(--w-ink); }
+
+/* sale badges and small notes: strong enough to read on white */
+html[data-theme="light"][data-theme][data-theme][data-theme] :is(.deal-badge, .deal__badge, .top-selling__badge, .gaming-product__badge, .badge-discount, .product__badge, .product-card .product-image .product-badges .badge.badge-discount) { background: var(--w-red) !important; color: #fff !important; box-shadow: none; }
+html[data-theme="light"][data-theme][data-theme][data-theme] .deals-week__promo { background: linear-gradient(160deg, #c8171d, #7d0d12); }
+html[data-theme="light"][data-theme][data-theme][data-theme] .deals-week__promo .promo__badge { background: rgba(0, 0, 0, .35); color: #fff; }
+html[data-theme="light"][data-theme][data-theme][data-theme] .required { color: #a8121a; }
+html[data-theme="light"][data-theme][data-theme][data-theme] .cart-item__specs { color: var(--w-soft); }
+html[data-theme="light"][data-theme][data-theme][data-theme] .stock-status.in-stock { color: #14652b; }
+html[data-theme="light"][data-theme][data-theme][data-theme] .deals-week__promo :is(.promo__discount, .promo__discount small, .promo__text, .promo__date) { color: #fff !important; -webkit-text-fill-color: #fff; background: none; }

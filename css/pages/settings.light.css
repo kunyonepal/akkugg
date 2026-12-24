@@ -1,7 +1,7 @@
 /* Light theme for pages/settings.css: made by tools/make-light-theme.mjs, do not edit by hand (fixes go in light-extra.css). */
 html[data-theme="light"] .settings-group h3, html[data-theme="light"] .settings-group .h3 { color: #171717 }
 html[data-theme="light"] .settings-group h3 i, html[data-theme="light"] .settings-group .h3 i { color: #c21116 }
-html[data-theme="light"] .settings-group.danger-zone { background: rgba(237, 50, 55, 0.02); border: 1px solid rgba(20, 20, 24, 0.12) }
+html[data-theme="light"] .settings-group.danger-zone { background: rgba(18, 18, 21, 0.008); border: 1px solid rgba(20, 20, 24, 0.12) }
 html[data-theme="light"] .settings-group.danger-zone h3, html[data-theme="light"] .settings-group.danger-zone .h3 { color: #c21116 }
 html[data-theme="light"] .setting-item { background-color: #fbfafa; border: 1px solid #e2e2e2 }
 html[data-theme="light"] .setting-item::before { background: linear-gradient(180deg, #ED3237 0%, #d91318 100%) }
@@ -47,14 +47,14 @@ html[data-theme="light"] .setting-slider::-moz-range-track { background: #ffffff
 html[data-theme="light"] .slider-labels { color: #656565 }
 html[data-theme="light"] .slider-labels .slider-value { color: #c21116 }
 html[data-theme="light"] .notification-type-card { background: #fbfafa; border: 1px solid #e2e2e2 }
-html[data-theme="light"] .notification-type-card::before { background: radial-gradient(circle at top, rgba(237, 50, 55, 0.04), transparent 60%) }
+html[data-theme="light"] .notification-type-card::before { background: radial-gradient(circle at top, rgba(18, 18, 21, 0.016), transparent 60%) }
 html[data-theme="light"] .notification-type-card:hover { border-color: rgba(20, 20, 24, 0.12); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.045) }
 html[data-theme="light"] .notification-type-card h4, html[data-theme="light"] .notification-type-card .h4 { color: #171717 }
 html[data-theme="light"] .notification-type-card p { color: #656565 }
-html[data-theme="light"] .notification-type-icon.orders { background: rgba(76, 175, 80, 0.04); color: #306f33 }
-html[data-theme="light"] .notification-type-icon.promotions { background: rgba(255, 152, 0, 0.04); color: #8f5500 }
-html[data-theme="light"] .notification-type-icon.wishlist { background: rgba(237, 50, 55, 0.04); color: #c21116 }
-html[data-theme="light"] .notification-type-icon.reviews { background: rgba(255, 235, 59, 0.04); color: #6e6300 }
+html[data-theme="light"] .notification-type-icon.orders { background: rgba(18, 18, 21, 0.016); color: #306f33 }
+html[data-theme="light"] .notification-type-icon.promotions { background: rgba(18, 18, 21, 0.016); color: #8f5500 }
+html[data-theme="light"] .notification-type-icon.wishlist { background: rgba(18, 18, 21, 0.016); color: #c21116 }
+html[data-theme="light"] .notification-type-icon.reviews { background: rgba(18, 18, 21, 0.016); color: #6e6300 }
 html[data-theme="light"] .security-item { background-color: #fbfafa; border: 1px solid #e2e2e2 }
 html[data-theme="light"] .security-item::before { background: linear-gradient(180deg, #ED3237 0%, #d91318 100%) }
 html[data-theme="light"] .security-item:hover { border-color: rgba(20, 20, 24, 0.12) }
@@ -64,8 +64,8 @@ html[data-theme="light"] .security-item .btn-secondary { background-color: #ffff
 html[data-theme="light"] .security-item .btn-secondary:hover { border-color: #ed3237; color: #171717; background: linear-gradient(90deg, rgba(237, 50, 55, 0.04) 0%, rgba(237, 50, 55, 0.02) 100%); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.09) }
 html[data-theme="light"] .session-item { background: #fbfafa; border: 1px solid #e2e2e2 }
 html[data-theme="light"] .session-item:hover { border-color: rgba(20, 20, 24, 0.12) }
-html[data-theme="light"] .session-item.current { background: rgba(237, 50, 55, 0.02) }
-html[data-theme="light"] .session-icon { background: rgba(237, 50, 55, 0.04) }
+html[data-theme="light"] .session-item.current { background: rgba(18, 18, 21, 0.008) }
+html[data-theme="light"] .session-icon { background: rgba(18, 18, 21, 0.016) }
 html[data-theme="light"] .session-icon i { color: #c21116 }
 html[data-theme="light"] .session-info h4, html[data-theme="light"] .session-info .h4 { color: #171717 }
 html[data-theme="light"] .session-info h4 .current-badge, html[data-theme="light"] .session-info .h4 .current-badge { background: linear-gradient(135deg, #ED3237 0%, #d91318 100%); color: #fff; border-radius: 10px }
@@ -75,8 +75,8 @@ html[data-theme="light"] .btn-revoke { border: 1px solid #cfcfcf; color: #656565
 html[data-theme="light"] .btn-revoke:hover { border-color: #ed3237; color: #c21116; background: rgba(237, 50, 55, 0.02) }
 html[data-theme="light"] .history-item { background: #fbfafa; border: 1px solid #e2e2e2 }
 html[data-theme="light"] .history-item:hover { border-color: rgba(20, 20, 24, 0.12) }
-html[data-theme="light"] .history-icon.success { background: rgba(76, 175, 80, 0.04); color: #306f33 }
-html[data-theme="light"] .history-icon.failed { background: rgba(237, 50, 55, 0.04); color: #c21116 }
+html[data-theme="light"] .history-icon.success { background: rgba(18, 18, 21, 0.016); color: #306f33 }
+html[data-theme="light"] .history-icon.failed { background: rgba(18, 18, 21, 0.016); color: #c21116 }
 html[data-theme="light"] .history-info h4, html[data-theme="light"] .history-info .h4 { color: #171717 }
 html[data-theme="light"] .history-info p { color: #656565 }
 html[data-theme="light"] .history-info .history-time { color: #6b6b6b }
@@ -84,7 +84,7 @@ html[data-theme="light"] .btn-save { background: linear-gradient(135deg, #ED3237
 html[data-theme="light"] .btn-save:hover:not(:disabled) { box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1) }
 html[data-theme="light"] .btn-reset { background: #ffffff; color: #656565; border-color: #dbdbdb }
 html[data-theme="light"] .btn-reset:hover:not(:disabled) { border-color: #c4c4c4; color: #3a3a3a }
-html[data-theme="light"] .btn-danger { background: rgba(237, 50, 55, 0.04); border: 1px solid rgba(20, 20, 24, 0.12); color: #c21116 }
+html[data-theme="light"] .btn-danger { background: rgba(18, 18, 21, 0.016); border: 1px solid rgba(20, 20, 24, 0.12); color: #c21116 }
 html[data-theme="light"] .btn-danger:hover { background: rgba(237, 50, 55, 0.08); border-color: #ed3237; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.09) }
 html[data-theme="light"] .btn-floating-save { background: linear-gradient(135deg, #ED3237 0%, #d91318 100%); color: #fff; border: none; border-radius: 50px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1) }
 html[data-theme="light"] .btn-floating-save:hover { box-shadow: 0 12px 32px rgba(0, 0, 0, 0.1) }

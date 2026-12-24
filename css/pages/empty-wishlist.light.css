@@ -2,7 +2,7 @@
 html[data-theme="light"] .empty-wishlist__content { background: #ffffff; border: 1px solid rgba(0, 0, 0, 0.028) }
 html[data-theme="light"] .empty-wishlist__content::before { background: linear-gradient(90deg, transparent, var(--primary-color), var(--secondary-color), transparent) }
 html[data-theme="light"] .empty-heart-svg { filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.09)) }
-html[data-theme="light"] .empty-title { background: linear-gradient(135deg, #c21116, #a34400); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text }
+html[data-theme="light"] .empty-title { background: linear-gradient(#121215, #121215); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text }
 html[data-theme="light"] .info-card { background: #ffffff; border: 1px solid rgba(0, 0, 0, 0.028) }
 html[data-theme="light"] .info-card:hover { background: rgba(0, 0, 0, 0.028); border-color: var(--primary-color) }
 html[data-theme="light"] .info-card i { color: #c21116 }
@@ -24,7 +24,7 @@ html[data-theme="light"] .trending-item .wishlist-btn.active i { color: #fff }
 html[data-theme="light"] .trending-item .product-image { background: rgba(251, 251, 251, 0.85) }
 html[data-theme="light"] .trending-item .product-info .product-rating i { color: #a34400 }
 html[data-theme="light"] .trending-item .product-info .price { color: #c21116 }
-html[data-theme="light"] .trending-item .product-info .product-actions .btn-add-cart { background: rgba(237, 50, 55, 0.04); color: #c21116 }
+html[data-theme="light"] .trending-item .product-info .product-actions .btn-add-cart { background: rgba(18, 18, 21, 0.016); color: #c21116 }
 html[data-theme="light"] .trending-item .product-info .product-actions .btn-add-cart:hover { background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); color: #fff; border-color: transparent }
 html[data-theme="light"] .trending-item .product-info .product-actions .btn-view { background: #ffffff; border: 1px solid rgba(0, 0, 0, 0.055) }
 html[data-theme="light"] .trending-item .product-info .product-actions .btn-view:hover { background: rgba(0, 0, 0, 0.055); border-color: var(--primary-color); color: #c21116 }

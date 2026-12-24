@@ -1,10 +1,10 @@
 /* Light theme for pages/categories.css: made by tools/make-light-theme.mjs, do not edit by hand (fixes go in light-extra.css). */
-html[data-theme="light"] .categories-hub__header h1 { background: linear-gradient(135deg, #c21116 0%, #a34400 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text }
+html[data-theme="light"] .categories-hub__header h1 { background: linear-gradient(#121215, #121215); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text }
 html[data-theme="light"] .categories-hub__header p { color: rgba(0, 0, 0, 0.66) }
-html[data-theme="light"] .category-card { background: linear-gradient(180deg, rgba(237, 50, 55, 0.04) 0%, #ffffff 50%, rgba(255, 255, 255, 0) 100%); border-top: 1px solid rgba(0, 0, 0, 0.055); box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.045); color: #171717 }
-html[data-theme="light"] .category-card::before { background: linear-gradient(135deg, rgba(237, 50, 55, 0.02) 0%, rgba(255, 107, 0, 0.02) 100%) }
+html[data-theme="light"] .category-card { background: linear-gradient(180deg, rgba(18, 18, 21, 0.016) 0%, #ffffff 50%, rgba(255, 255, 255, 0) 100%); border-top: 1px solid rgba(0, 0, 0, 0.055); box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.045); color: #171717 }
+html[data-theme="light"] .category-card::before { background: linear-gradient(135deg, rgba(18, 18, 21, 0.008) 0%, rgba(18, 18, 21, 0.008) 100%) }
 html[data-theme="light"] .category-card:hover { border-top-color: rgba(237, 50, 55, 0.5); box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.06) }
-html[data-theme="light"] .category-card__icon { background: linear-gradient(135deg, rgba(237, 50, 55, 0.08) 0%, rgba(255, 107, 0, 0.08) 100%); color: #c21116 }
+html[data-theme="light"] .category-card__icon { background: linear-gradient(135deg, rgba(18, 18, 21, 0.032) 0%, rgba(18, 18, 21, 0.032) 100%); color: #c21116 }
 html[data-theme="light"] .category-card:hover .category-card__icon { background: linear-gradient(135deg, #ED3237 0%, #FF6B00 100%); color: #fff }
 html[data-theme="light"] .category-card__description { color: rgba(0, 0, 0, 0.66) }
 html[data-theme="light"] .category-card__stats { color: rgba(0, 0, 0, 0.66) }

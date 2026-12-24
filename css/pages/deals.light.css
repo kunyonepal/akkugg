@@ -1,5 +1,5 @@
 /* Light theme for pages/deals.css: made by tools/make-light-theme.mjs, do not edit by hand (fixes go in light-extra.css). */
-html[data-theme="light"] .deals-page-header { background: linear-gradient(180deg, rgba(237, 50, 55, 0.012) 0%, transparent 100%) }
+html[data-theme="light"] .deals-page-header { background: linear-gradient(180deg, rgba(18, 18, 21, 0.005) 0%, transparent 100%) }
 html[data-theme="light"] .deals-page-header .deals-icon { background: linear-gradient(135deg, #ED3237, #FF6B00); border-radius: 12px; color: #fff; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.09) }
 html[data-theme="light"] .deals-page-header .deals-info h1 { color: #171717 }
 html[data-theme="light"] .deals-page-header .deals-info p { color: #575757 }
@@ -45,7 +45,7 @@ html[data-theme="light"] .deal-card__content .game-logo { color: #c21116 }
 html[data-theme="light"] .deal-card__content h3 { color: #171717 }
 html[data-theme="light"] .deal-card__content p { color: #575757 }
 html[data-theme="light"] .deal-card .price-info .old-price { color: #575757 }
-html[data-theme="light"] .deal-card .price-info .new-price { background: linear-gradient(135deg, #c21116 0%, #a34400 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent }
+html[data-theme="light"] .deal-card .price-info .new-price { background: linear-gradient(#121215, #121215); -webkit-background-clip: text; -webkit-text-fill-color: transparent }
 html[data-theme="light"] .deal-card .deal-progress .progress-bar { background: rgba(0, 0, 0, 0.028) }
 html[data-theme="light"] .deal-card .deal-progress .progress-bar .progress-fill { background: linear-gradient(90deg, #ED3237 0%, #FF6B00 100%); border-radius: 10px }
 html[data-theme="light"] .deal-card .deal-progress .stock-text { color: #575757 }
