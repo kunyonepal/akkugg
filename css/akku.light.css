@@ -403,3 +403,4 @@ html[data-theme="light"] .akku-services__list small { color: #403e3e }
 html[data-theme="light"] .akku-glance li { background: #ffffff }
 html[data-theme="light"] .akku-glance li i { color: #c70005 }
 html[data-theme="light"] .akku-glance small { color: #403e3e }
+html[data-theme="light"][data-theme="light"] .top-deals-smartphones__promo { background: #ffffff }

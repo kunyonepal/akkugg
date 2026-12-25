@@ -589,6 +589,7 @@ section.container.akku-service-page { padding: 30px 15px 50px; max-width: 760px;
 .akku-map.is-loaded iframe { width: 100%; min-height: 360px; border: 0; border-radius: 12px; }
 .gaming-essentials__icon { position: absolute; inset: 0; display: flex; align-items: center; justify-content: flex-end; padding-right: 8%; font-size: 6.5rem; color: rgba(255,255,255,.2); z-index: 0; pointer-events: none; }
 .gaming-essentials__banner .banner__content { position: relative; z-index: 1; }
+.gaming-essentials__banner .banner__content p { text-transform: uppercase; }
 .akku-price-note { margin: 6px 0 0; font-size: 13px; color: var(--akku-muted); }
 .akku-legal-note { margin: 12px 0 0; font-size: 13px; line-height: 1.5; color: var(--akku-muted); }
 .akku-legal-note a, .footer-v2__fineprint a { color: #ff8a8d; text-decoration: underline; }
@@ -1027,6 +1028,7 @@ section.container.akku-emi-page { max-width: 980px; }
   /* home page: tighter gaps between sections, two-across tiles */
   body[data-page="home"] #main > section:not(.hero) { padding-top: 22px; padding-bottom: 22px; }
   .categories__owl .owl-nav { display: none; }
+  .gaming-essentials__sidebar { flex: 0 0 auto; }
   .gaming-essentials__menu { flex-direction: row !important; flex-wrap: nowrap; overflow-x: auto; padding: 8px 0; scrollbar-width: none; }
   .gaming-essentials__menu::-webkit-scrollbar { display: none; }
   .gaming-essentials__menu .nav-item { flex: 0 0 auto; }
@@ -1212,3 +1214,28 @@ html:not([data-theme="light"]) :is(.specs-table .specs-category td, .component-c
 .pc-components .component-card--large:hover .component-card__title { text-decoration: underline; text-underline-offset: 5px; }
 @media (max-width: 576px) { .pc-components .component-card--large .component-card__title { left: 12px; bottom: 10px; font-size: 15px; } }
 .pc-components .component-card--large { background: #111113; }
+
+/* pieces made for one theme only (a lazy picture inside a hidden piece is not downloaded) */
+.only-light { display: none !important; }
+html[data-theme="light"] .only-light { display: block !important; }
+html[data-theme="light"] .only-dark { display: none !important; }
+
+/* home, white theme: PC part tiles and the phone poster */
+.akku-parts__grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; }
+.akku-parts__tile { display: block; text-decoration: none; }
+.akku-parts__tile:hover { text-decoration: none; }
+.akku-parts__pic { display: grid; place-items: center; aspect-ratio: 1; position: relative; border-radius: 16px; background: #f5f5f7; overflow: hidden; margin-bottom: 12px; }
+.akku-parts__pic img { position: absolute; inset: 14%; width: 72%; height: 72%; object-fit: contain; }
+.akku-parts__tile--photo .akku-parts__pic img { inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.akku-parts__tile strong { display: block; font-size: 15px; line-height: 1.35; }
+.akku-parts__tile small { display: block; font-size: 13px; margin-top: 2px; }
+@media (max-width: 992px) { .akku-parts__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 576px) { .akku-parts__grid { gap: 10px; } .akku-parts__pic { border-radius: 12px; margin-bottom: 8px; } .akku-parts__tile strong { font-size: 13px; } .akku-parts__tile small { font-size: 12px; } }
+html[data-theme="light"] .top-deals-smartphones__promo { background: #f8e9e8; }
+html[data-theme="light"] .akku-phones-poster { position: relative; height: 100%; min-height: 220px; padding: 26px 24px; color: #121215; }
+.akku-phones-poster strong { display: block; font-size: 26px; line-height: 1.15; letter-spacing: -.02em; }
+.akku-phones-poster small { display: block; margin-top: 6px; font-size: 14px; color: #4a4a53; }
+.akku-phones-poster__link { display: inline-block; margin-top: 16px; padding: 9px 18px; border-radius: 999px; background: #fff; font-size: 14px; font-weight: 600; }
+.top-deals-smartphones__promo:hover .akku-phones-poster__link { background: #121215; color: #fff; }
+.top-deals-smartphones__promo .akku-phones-poster img { position: absolute; left: 50%; bottom: 0; width: 118%; height: auto; max-width: none; transform: translate(-50%, 12%); object-fit: contain; }
+@media (max-width: 992px) { .top-deals-smartphones__promo .akku-phones-poster img { left: auto; right: 0; bottom: 0; width: min(46%, 270px); transform: translate(0, 8%); } }
