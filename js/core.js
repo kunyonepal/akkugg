@@ -295,7 +295,59 @@
   var ALIAS = { mice: 'mouse', mouse: 'mice', headphones: 'headphone', earbuds: 'earbud', pc: 'pc', ps5: 'playstation 5', gpu: 'graphics card', vga: 'graphics card', cpu: 'processor', mobile: 'phone', smartphone: 'phone', bag: 'backpack', bags: 'backpack' };
   /* accessories: a "gaming mouse" search shows mice before mouse pads, an "iphone 15" search the phone before its cases */
   var ACCESSORY = /\b(pad|pads|mousepad|case|cases|cover|covers|cable|cables|charger|adapter|stand|bag|backpack|sleeve|protector|skin|strap|holder|tempered|glass|bumper|cooler|coolers|power bank|accessory|accessories|hub|dock|mount)\b/;
+  /* one or two slips of the finger ("samsng", "lptop"): the closest word the shop knows, used only when nothing matched */
+  var wordsOf = null, wordsFor = null;
+  function shopWords() {
+    if (wordsFor === A.catalog) return wordsOf;
+    wordsFor = A.catalog; wordsOf = {};
+    var add = function (text, n) { String(text || '').toLowerCase().split(/[^a-z]+/).forEach(function (w) { if (w.length > 3) wordsOf[w] = (wordsOf[w] || 0) + n; if (n > 1 && w.length > 4 && /[^s]s$/.test(w)) wordsOf[w.slice(0, -1)] = (wordsOf[w.slice(0, -1)] || 0) + n; }); };
+    A.catalog.products.forEach(function (p) { add(p.name, 1); });
+    var brands = {}; A.catalog.products.forEach(function (p) { if (p.brand && !brands[p.brand]) { brands[p.brand] = 1; add(p.brand, 2); } });
+    (A.catalog.categories || []).forEach(function (c) { add(c.name, 5); (c.subcategories || []).forEach(function (s) { add(s.name, 5); }); });
+    return wordsOf;
+  }
+  /* letters to add, drop, change or swap to get from a to b, up to max */
+  function slips(a, b, max) {
+    if (Math.abs(a.length - b.length) > max) return max + 1;
+    var before = null, prev = [], i, j;
+    for (j = 0; j <= b.length; j++) prev[j] = j;
+    for (i = 1; i <= a.length; i++) {
+      var row = [i], best = i;
+      for (j = 1; j <= b.length; j++) {
+        row[j] = Math.min(prev[j] + 1, row[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+        if (before && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) row[j] = Math.min(row[j], before[j - 2] + 1);
+        if (row[j] < best) best = row[j];
+      }
+      if (best > max) return max + 1;
+      before = prev; prev = row;
+    }
+    return prev[b.length];
+  }
+  A.fixSpelling = function (query) {
+    var known = shopWords(), list = Object.keys(known), changed = false;
+    var out = String(query || '').toLowerCase().split(/\s+/).map(function (w) {
+      if (!/^[a-z]{4,20}$/.test(w) || STOP[w] || ALIAS[w] || known[w]) return w;
+      var max = w.length > 6 ? 2 : 1, best = '', score = 99;
+      list.forEach(function (k) {
+        if (known[k] < 2) return;
+        var d = slips(w, k, max); if (d > max) return;
+        var s = d * 10 + (k[0] === w[0] ? 0 : 5) - Math.min(4, Math.log(known[k]));
+        if (s < score) { score = s; best = k; }
+      });
+      if (best) { changed = true; return best; }
+      return w;
+    }).join(' ').trim();
+    return changed ? out : '';
+  };
+  /* A.searchFixed: the corrected words when the last search needed them, or '' */
+  A.searchFixed = '';
   A.search = function (query, limit) {
+    A.searchFixed = '';
+    var out = findProducts(query, limit), fixed;
+    if (!out.length && (fixed = A.fixSpelling(query))) { out = findProducts(fixed, limit); if (out.length) A.searchFixed = fixed; }
+    return out;
+  };
+  function findProducts(query, limit) {
     var pq = A.searchPrice(query);
     var words = pq.text.split(/\s+/).filter(function (w) { return w && !STOP[w]; });
     if (!words.length && !(pq.min || pq.max)) return [];
@@ -338,7 +390,7 @@
     scored.sort(function (a, b) { return b[0] - a[0] || (b[1].rank || 0) - (a[1].rank || 0) || a[1].price - b[1].price; });
     var out = scored.map(function (x) { return x[1]; });
     return limit ? out.slice(0, limit) : out;
-  };
+  }
 
   /* ---------- templates ---------- */
   var R = A.render = {};

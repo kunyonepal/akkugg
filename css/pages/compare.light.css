@@ -10,8 +10,9 @@ html[data-theme="light"] .remove-product-btn { background: rgba(18, 18, 21, 0.01
 html[data-theme="light"] .remove-product-btn:hover { background: #ef4444; color: white }
 html[data-theme="light"] .product-price { color: #c21116 }
 html[data-theme="light"] .product-rating .stars { color: #7f5c02 }
-html[data-theme="light"] .view-product-btn { background: linear-gradient(135deg, var(--primary-color) 0%, #2563eb 100%); color: white; border: none; border-radius: 8px }
-html[data-theme="light"] .view-product-btn:hover { box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1) }
+html[data-theme="light"] .view-product-btn { background: #c8171d; color: #fff; border: 1px solid #c8171d; border-radius: 8px }
+html[data-theme="light"] .view-product-btn:hover { background: #a51218 }
+html[data-theme="light"] .view-product-btn.akku-compare-cart, html[data-theme="light"] .view-product-btn.akku-compare-cart:hover { background: none; color: inherit; border-color: currentColor }
 html[data-theme="light"] .add-icon { border: 3px dashed rgba(0, 0, 0, 0.11) }
 html[data-theme="light"] .compare-slot:hover .add-icon { border-color: var(--primary-color); background: rgba(59, 130, 246, 0.04) }
 html[data-theme="light"] .compare-slot:hover .add-icon i { color: #c21116 }

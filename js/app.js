@@ -374,7 +374,7 @@
       var found = A.search(q);
       initial.hidden = true; initial.style.display = 'none'; results.hidden = false; results.style.display = 'block';
       $('#clearSearch', overlay).classList.add('active');
-      $('#searchQueryText', overlay).textContent = q;
+      $('#searchQueryText', overlay).textContent = (found.length && A.searchFixed) || q;
       grid.innerHTML = found.length ? found.slice(0, 8).map(A.render.searchResult).join('') :
         '<div class="no-results"><div class="no-results-icon"><i class="fas fa-search"></i></div><h4>No products found</h4><p>Try different keywords or browse our categories</p></div>';
       $('#viewAllResults', overlay).hidden = found.length <= 8;

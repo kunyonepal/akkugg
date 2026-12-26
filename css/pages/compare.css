@@ -194,9 +194,9 @@
         .view-product-btn {
             width: 100%;
             padding: 12px 24px;
-            background: linear-gradient(135deg, var(--primary-color) 0%, #2563eb 100%);
-            color: white;
-            border: none;
+            background: #c8171d;
+            color: #fff;
+            border: 1px solid #c8171d;
             border-radius: 8px;
             font-weight: 600;
             cursor: pointer;
@@ -208,8 +208,14 @@
         }
 
         .view-product-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+            background: #a51218;
+        }
+
+        .view-product-btn.akku-compare-cart,
+        .view-product-btn.akku-compare-cart:hover {
+            background: none;
+            color: inherit;
+            border-color: currentColor;
         }
 
         /* Empty Slot */

@@ -110,7 +110,7 @@
     form.addEventListener('change', function (e) {
       if (e.target.name === 'delivery') { $$('.delivery-option-card', form).forEach(function (c) { c.classList.toggle('selected', $('input', c).checked); }); render(); if (coupon) quote(false); }
       if (e.target.name === 'payment') $$('.payment-option-compact', form).forEach(function (c) { c.classList.toggle('selected', $('input', c).checked); });
-      if (e.target.classList.contains('is-invalid')) validateField(e.target);
+      if (e.target.tagName === 'SELECT' && e.target.classList.contains('is-invalid')) validateField(e.target);
     });
     var detailsBtn = $('#viewDetailsBtn');
     detailsBtn.addEventListener('click', function () {
@@ -125,16 +125,22 @@
       var slot = $('[data-error-for="' + el.id + '"]', form);
       if (slot) { slot.textContent = msg || ''; slot.style.display = msg ? 'block' : 'none'; }
     }
-    function validateField(el) {
+    function fieldProblem(el) {
       var v = el.value.trim(), msg = '';
       if (el.required && !v) msg = 'Please fill this in.';
       else if (el.id === 'phone' && v && !A.validPhone(v)) msg = 'Enter a valid Nepali phone number, for example 98XXXXXXXX.';
       else if (el.id === 'email' && v && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) msg = 'Enter a valid email address, or leave it empty.';
       else if (el.id === 'fullName' && v && v.length < 3) msg = 'Please enter your full name.';
-      setError(el, msg);
-      return !msg;
+      return msg;
     }
-    $$('input, select, textarea', form).forEach(function (el) { el.addEventListener('blur', function () { if (el.value || el.classList.contains('is-invalid')) validateField(el); }); });
+    function validateField(el) { var msg = fieldProblem(el); setError(el, msg); return !msg; }
+    /* A message that comes or goes moves the page. When that happened as "Place Order" was pressed (leaving the last field), the tap
+       landed beside the button and nothing was sent: so a mistake is cleared while typing, and leaving a field is checked a moment later. */
+    $$('input, select, textarea', form).forEach(function (el) {
+      var later;
+      el.addEventListener('input', function () { clearTimeout(later); if (el.classList.contains('is-invalid') && fieldProblem(el) === '') validateField(el); });
+      el.addEventListener('blur', function () { clearTimeout(later); later = setTimeout(function () { if (document.activeElement !== el && (el.value || el.classList.contains('is-invalid'))) validateField(el); }, 400); });
+    });
 
     function orderText(o) {
       var t = 'New order ' + o.id + '\n\nName: ' + o.customer.name + '\nPhone: ' + o.customer.phone + (o.customer.email ? '\nEmail: ' + o.customer.email : '') +

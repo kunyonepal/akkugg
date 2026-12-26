@@ -34,10 +34,19 @@
 
     /* compatibility: CPU socket vs board, memory type vs board */
     function problems() {
-      var out = [], cpu = part('cpu'), mb = part('motherboard'), ram = part('ram');
-      var c = function (p, k) { return p && p.compat ? p.compat[k] : null; };
+      var out = [], cpu = part('cpu'), mb = part('motherboard'), ram = part('ram'), cool = part('cooling');
       if (cpu && mb && c(cpu, 'socket') && c(mb, 'socket') && c(cpu, 'socket') !== c(mb, 'socket')) out.push(A.shortName(cpu) + ' (' + c(cpu, 'socket') + ') does not fit ' + A.shortName(mb) + ' (' + c(mb, 'socket') + ').');
       if (ram && mb && c(ram, 'ram') && c(mb, 'ram') && c(ram, 'ram') !== c(mb, 'ram')) out.push(A.shortName(mb) + ' takes ' + c(mb, 'ram') + ' memory; ' + A.shortName(ram) + ' is ' + c(ram, 'ram') + '.');
+      if (cpu && cool && c(cpu, 'socket') && c(cool, 'coolers') && c(cool, 'coolers').indexOf(c(cpu, 'socket').split(' ')[0]) === -1) out.push(A.shortName(cool) + ' does not list the ' + c(cpu, 'socket') + ' socket of ' + A.shortName(cpu) + '.');
+      return out;
+    }
+    function c(p, k) { return p && p.compat ? p.compat[k] : null; }
+    /* pairs that are picked but cannot be compared, because a product does not say its socket or memory type */
+    function unknown() {
+      var out = [], cpu = part('cpu'), mb = part('motherboard'), ram = part('ram'), cool = part('cooling');
+      if (cpu && mb && !(c(cpu, 'socket') && c(mb, 'socket'))) out.push('processor and motherboard');
+      if (ram && mb && !(c(ram, 'ram') && c(mb, 'ram'))) out.push('memory and motherboard');
+      if (cpu && cool && !(c(cpu, 'socket') && c(cool, 'coolers'))) out.push('cooler and processor');
       return out;
     }
     /* would this option clash with what is already picked? */
@@ -74,11 +83,15 @@
         (asks.length ? '<p class="akku-build-note">' + A.esc(asks.map(function (s) { return A.shortName(part(s.id)); }).join(', ')) + ': price on request. Use "Get a Quote".</p>' : '') + (note ? '<p class="akku-build-note">' + A.esc(note) + '</p>' : '');
       var tot = $('[data-build-total]'); tot.setAttribute('data-price', total); tot.textContent = A.money(total);
       var compatText = $('[data-compat-text]'), dot = $('[data-compat-dot]'), inline = $('[data-compat-inline]');
-      dot.className = 'compatibility-status ' + (issues.length ? 'error' : (picked.length ? 'success' : 'pending'));
+      dot.className = 'compatibility-status ' + (issues.length ? 'error' : (picked.length && !unknown().length ? 'success' : 'pending'));
       if (issues.length) { compatText.textContent = issues[0]; inline.innerHTML = '<i class="fas fa-exclamation-triangle"></i><span>' + A.esc(issues.join(' ')) + '</span>'; }
       else if (missing.length) { compatText.textContent = picked.length ? 'No conflicts so far' : 'Select parts to check compatibility'; inline.innerHTML = '<i class="fas fa-info-circle"></i><span>Still needed: ' + A.esc(missing.map(function (s) { return s.label; }).join(', ')) + '</span>'; }
-      else { compatText.textContent = 'All selected parts fit together'; inline.innerHTML = '<i class="fas fa-check-circle"></i><span>All components compatible</span>'; }
-      inline.className = 'compatibility-status-inline' + (issues.length ? ' is-error' : missing.length ? ' is-pending' : ' is-ok');
+      else {
+        var open = unknown(), sure = !/motherboard/.test(open.join());
+        compatText.textContent = sure ? 'Processor, motherboard and memory match' : 'Some parts could not be checked';
+        inline.innerHTML = '<i class="fas ' + (sure ? 'fa-check-circle' : 'fa-info-circle') + '"></i><span>' + (sure ? 'Processor, motherboard and memory match. ' : '') + 'Not checked here: ' + open.concat('case size and power').join(', ') + '. Ask us if you are not sure.</span>';
+      }
+      inline.className = 'compatibility-status-inline' + (issues.length ? ' is-error' : missing.length || /motherboard/.test(unknown().join()) ? ' is-pending' : ' is-ok');
       $('[data-build-cart]').disabled = !!(issues.length || missing.length || asks.length);
       var kase = part('case'), img = $('#pcCaseBg');
       var want = kase && kase.image ? A.img(kase.image, 900, 900) : img.getAttribute('data-default');
@@ -88,12 +101,14 @@
 
     /* ---------- modal ---------- */
     function options(s) {
-      var list = A.productsIn('components', s.sub).map(function (p) { return A.shopProduct(p.id); }).filter(Boolean);
+      var list = A.productsIn('components', s.sub).map(function (p) { return A.shopProduct(p.id); }).filter(function (p) { return p && (!c(p, 'loose') || build[s.id] === p.id); });   // no USB sticks or laptop memory
       var sort = $('#modalSort').value;
       if (sort === 'price-low') list.sort(function (a, b) { return a.price - b.price; });
       else if (sort === 'price-high') list.sort(function (a, b) { return b.price - a.price; });
       else list.sort(function (a, b) { return (b.recommended ? 1 : 0) - (a.recommended ? 1 : 0) || a.price - b.price; });
-      return list;
+      /* what does not fit the parts already picked goes last */
+      var bad = {}; list.forEach(function (p) { bad[p.id] = build[s.id] !== p.id && clash(s.id, p) ? 1 : 0; });
+      return list.map(function (p, i) { return [bad[p.id], i, p]; }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }).map(function (x) { return x[2]; });
     }
     function renderModal() {
       var s = slot(openSlot), list = options(s);

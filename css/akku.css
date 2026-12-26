@@ -1239,3 +1239,9 @@ html[data-theme="light"] .akku-phones-poster { position: relative; height: 100%;
 .top-deals-smartphones__promo:hover .akku-phones-poster__link { background: #121215; color: #fff; }
 .top-deals-smartphones__promo .akku-phones-poster img { position: absolute; left: 50%; bottom: 0; width: 118%; height: auto; max-width: none; transform: translate(-50%, 12%); object-fit: contain; }
 @media (max-width: 992px) { .top-deals-smartphones__promo .akku-phones-poster img { left: auto; right: 0; bottom: 0; width: min(46%, 270px); transform: translate(0, 8%); } }
+
+/* compare: one red button, one outlined */
+@media (max-width: 576px) { .compare-slot .view-product-btn { padding: 10px 6px; font-size: 13px; gap: 5px; } }
+/* PC builder on a phone: the whole part name, on two lines or three */
+@media (max-width: 768px) { .component-option-card__info h4 { white-space: normal; overflow: visible; } .component-option-card__footer { min-width: 104px; padding: 10px 8px; } }
+.akku-forgot .btn { width: 100%; margin: 6px 0 14px; }

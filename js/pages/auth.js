@@ -31,12 +31,13 @@
     var box = document.createElement('div');
     box.className = 'akku-forgot'; box.hidden = true;
     box.innerHTML = '<h3>Reset your password</h3><p>We email you a 6-digit code.</p>' +
-      '<form id="forgotForm" novalidate><div class="form-group"><label for="fEmail">Email</label><input id="fEmail" type="email" autocomplete="email" required></div><button class="btn-submit" type="submit">Send code</button></form>' +
+      '<form id="forgotForm" novalidate><div class="form-group"><label for="fEmail">Email</label><input id="fEmail" type="email" autocomplete="email" required></div><button class="btn btn-primary" type="submit">Send code</button></form>' +
       '<form id="resetForm" novalidate hidden><div class="form-group"><label for="fCode">6-digit code</label><input id="fCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required></div>' +
-      '<div class="form-group"><label for="fPassword">New password</label><input id="fPassword" type="password" autocomplete="new-password" minlength="8" required></div><button class="btn-submit" type="submit">Set new password</button></form>' +
+      '<div class="form-group"><label for="fPassword">New password</label><input id="fPassword" type="password" autocomplete="new-password" minlength="8" required></div><button class="btn btn-primary" type="submit">Set new password</button></form>' +
       '<button type="button" class="akku-link-btn" data-forgot-close>Back to sign in</button>';
     form.parentNode.insertBefore(box, form.nextSibling);
-    if (link) link.addEventListener('click', function (e) { e.preventDefault(); form.hidden = true; box.hidden = false; $('#fEmail').value = /@/.test($('#emailPhone', form).value) ? $('#emailPhone', form).value.trim() : ''; $('#fEmail').focus(); });
+    /* no email service yet: the link stays a link to the contact page */
+    if (link && A.site.emailReady) link.addEventListener('click', function (e) { e.preventDefault(); form.hidden = true; box.hidden = false; $('#fEmail').value = /@/.test($('#emailPhone', form).value) ? $('#emailPhone', form).value.trim() : ''; $('#fEmail').focus(); });
     $('[data-forgot-close]', box).addEventListener('click', function () { box.hidden = true; form.hidden = false; });
     var f1 = $('#forgotForm', box), f2 = $('#resetForm', box);
     f1.addEventListener('submit', function (e) {
