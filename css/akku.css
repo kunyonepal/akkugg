@@ -1245,3 +1245,9 @@ html[data-theme="light"] .akku-phones-poster { position: relative; height: 100%;
 /* PC builder on a phone: the whole part name, on two lines or three */
 @media (max-width: 768px) { .component-option-card__info h4 { white-space: normal; overflow: visible; } .component-option-card__footer { min-width: 104px; padding: 10px 8px; } }
 .akku-forgot .btn { width: 100%; margin: 6px 0 14px; }
+
+/* the two banners with a button: the picture and the words open the same page as the button */
+.hero__banner-cover { position: absolute; inset: 0; z-index: 3; }
+.hero__banner--main, .hero__banner--build-pc { position: relative; }
+.hero__banner--main .hero__banner-content, .hero__banner--build-pc .hero__banner-content { z-index: 4; pointer-events: none; }
+.hero__banner--main .btn-hero, .hero__banner--build-pc .btn-hero { pointer-events: auto; }
