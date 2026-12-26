@@ -291,3 +291,21 @@ html[data-theme="dark"][data-theme][data-theme][data-theme] :is(.total-amount, .
 /* small red words on dark panels: bright enough to read */
 html[data-theme="dark"][data-theme][data-theme][data-theme] :is(.specs-category, .specs-category td, .required-badge, .contact-header__badge, .contact-header__badge span, .hero-badge, .hero-badge span, .btn-filter-toggle, .form-note a, .akku-form-note a) { color: var(--w-redtext) !important; }
 html[data-theme="dark"][data-theme][data-theme][data-theme] .specs-category td { background: var(--w-tile); }
+/* ---------- in-between and very small screens ---------- */
+/* the last sub menu opens towards the left, so it stays on the screen */
+@media (min-width: 768px) { html[data-theme][data-theme][data-theme][data-theme] .header__nav > ul > li:last-child > .dropdown-menu { left: auto; right: 0; } }
+/* tablets: the whole menu on one line */
+@media (min-width: 768px) and (max-width: 1023px) {
+  html[data-theme][data-theme][data-theme][data-theme] .header__nav ul { flex-wrap: nowrap; }
+  html[data-theme][data-theme][data-theme][data-theme] .header__nav > ul > li > a { padding: 12px 8px; font-size: 13.5px; white-space: nowrap; }
+  html[data-theme][data-theme][data-theme][data-theme] .header__nav li.has-dropdown > a { padding-right: 3px; }
+  html[data-theme][data-theme][data-theme][data-theme] .header__nav li .dropdown-toggle { padding: 12px 4px 12px 2px; }
+}
+/* the smallest phones: no word is cut off */
+@media (max-width: 576px) { html[data-theme][data-theme][data-theme][data-theme] .category-card__stats { flex-wrap: wrap; justify-content: center; gap: 2px 10px; } }
+@media (max-width: 350px) {
+  html[data-theme][data-theme][data-theme][data-theme] .hero__banner--secondary .hero__banner-content :is(h2, h3, .h3) { font-size: 15px !important; }
+  html[data-theme][data-theme][data-theme][data-theme] .hero__banner--secondary .hero__banner-content { padding-left: 0; padding-right: 0; }
+  html[data-theme][data-theme][data-theme][data-theme] .category__title { font-size: 11.5px; letter-spacing: -.01em; }
+}
+html[data-theme][data-theme][data-theme][data-theme] .component-card :is(.optional-badge, .required-badge) { font-size: .7rem; font-weight: 600; }

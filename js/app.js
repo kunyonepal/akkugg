@@ -279,7 +279,7 @@
       });
     });
     /* desktop: open on hover as well, so sub-categories are one move away */
-    if (window.matchMedia && window.matchMedia('(hover: hover) and (min-width: 577px)').matches) {
+    if (window.matchMedia && window.matchMedia('(hover: hover) and (min-width: 768px)').matches) {
       $$('.header__nav li.has-dropdown').forEach(function (li) {
         var timer;
         li.addEventListener('mouseenter', function () { clearTimeout(timer); var m = $('.dropdown-menu', li); closeMenus(m); m.classList.add('show'); $('.dropdown-toggle', li).classList.add('active'); });

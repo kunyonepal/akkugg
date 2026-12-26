@@ -5,7 +5,7 @@ html[data-theme="light"] .skip-link:focus { color: #fff }
 html[data-theme="light"] :where(a, button, input, select, textarea, [tabindex]):focus-visible { outline: 2px solid var(--akku-orange) }
 html[data-theme="light"] .header__logo-suffix { color: #171717 }
 html[data-theme="light"] .header__logo-suffix::first-letter { color: #c21116 }
-@media (max-width: 576px) {
+@media (max-width: 767px) {
   html[data-theme="light"] .header__nav-extra { background: #ffffff; border-top: 1px solid #e3e3e3 }
   html[data-theme="light"] .header__nav-extra a, html[data-theme="light"] .header__nav-extra button { background: #f8f8f8; color: #3a3a3a }
   html[data-theme="light"] .header__nav-extra i { color: #c21116 }

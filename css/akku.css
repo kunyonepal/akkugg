@@ -34,12 +34,12 @@
 .header__logo-suffix { font-weight: 700; font-style: italic; font-size: 1.05rem; line-height: 1; letter-spacing: .02em; color: #fff; padding-bottom: 1px; }
 .header__logo-suffix::first-letter { color: var(--akku-red); }
 .header__nav-extra { display: none; }
-@media (max-width: 992px) and (min-width: 577px) {
+@media (max-width: 992px) and (min-width: 768px) {
   .header__nav ul { flex-wrap: wrap; }
   .header__nav li a { padding: 12px 14px; font-size: .88rem; }
   .header__nav li .dropdown-toggle { padding: 12px 6px; }
 }
-@media (max-width: 576px) {
+@media (max-width: 767px) {
   /* the prototype hid every header action on phones; keep the cart one tap away */
   .header__actions { display: flex; margin-left: 0; }
   .header__actions .header__settings-btn, .header__actions .header__login-btn, .header__actions .header__action-item[aria-label="Wishlist"] { display: none; }
@@ -940,7 +940,7 @@ section.container.akku-emi-page { max-width: 980px; }
    One place for the small-screen layout, loaded after every page style sheet.
    Phones get: search on its own row, two products per row, rows of chips and
    tabs that scroll sideways instead of stacking, and a two-column footer. */
-@media (max-width: 576px) {
+@media (max-width: 767px) {
   /* header: logo + icons on the first row, full-width search on the second */
   .header__main { padding: 8px 0 10px; }
   .header__main .container { flex-wrap: wrap; row-gap: 8px; }
@@ -949,6 +949,8 @@ section.container.akku-emi-page { max-width: 980px; }
   .header__search { order: 3; flex: 1 0 100%; max-width: none; margin: 0; }
   .header__search input { padding: 10px 52px 10px 14px; font-size: 16px; } /* 16px stops iOS zooming in on focus */
   .header__search button { padding: 7px 14px; }
+}
+@media (max-width: 576px) {
 
   /* breadcrumbs: one line that scrolls */
   .breadcrumb .container { flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
