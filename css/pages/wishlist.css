@@ -14,25 +14,25 @@
 .content-header h1{font-size:2rem;font-weight:700;color:#fff;margin:0 0 8px}
 .content-header p{color:#888;margin:0;font-size:.95rem}
 .wishlist-actions{display:flex;gap:12px;flex-wrap:wrap}
-.wishlist-actions .btn-action{padding:10px 20px;background:rgba(237,50,55,.1);border:1px solid rgba(237,50,55,.3);color:#ed3237;border-radius:8px;font-weight:600;cursor:pointer;transition:all .3s;display:inline-flex;align-items:center;gap:8px;font-size:.9rem}
+.wishlist-actions .btn-action{padding:10px 20px;background:rgba(255, 255, 255, 0.03);border:1px solid rgba(255, 255, 255, 0.12);color:#ed3237;border-radius:8px;font-weight:600;cursor:pointer;transition:all .3s;display:inline-flex;align-items:center;gap:8px;font-size:.9rem}
 .wishlist-actions .btn-action:hover{background:rgba(237,50,55,.2);border-color:#ed3237;transform:translateY(-2px)}
 .wishlist-actions .btn-action--primary{background:linear-gradient(135deg, #ED3237, #c82529);border:none;color:#fff}
-.wishlist-actions .btn-action--primary:hover{background:linear-gradient(135deg, #c82529, #a81f23);box-shadow:0 4px 12px rgba(237,50,55,.4)}
+.wishlist-actions .btn-action--primary:hover{background:linear-gradient(135deg, #c82529, #a81f23);box-shadow:0 4px 12px rgba(0, 0, 0, 0.35)}
 .wishlist-stats{display:grid;grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));gap:20px;margin-bottom:32px}
-.stat-card{background:linear-gradient(135deg, rgba(237, 50, 55, 0.05), rgba(237, 50, 55, 0.02));border:1px solid rgba(237,50,55,.2);border-radius:12px;padding:20px;display:flex;align-items:center;gap:16px;transition:all .3s}
-.stat-card:hover{background:linear-gradient(135deg, rgba(237, 50, 55, 0.1), rgba(237, 50, 55, 0.05));border-color:rgba(237,50,55,.4);transform:translateY(-4px);box-shadow:0 8px 24px rgba(237,50,55,.15)}
+.stat-card{background:linear-gradient(135deg, rgba(255, 255, 255, 0.015), rgba(255, 255, 255, 0.006));border:1px solid rgba(255, 255, 255, 0.1);border-radius:12px;padding:20px;display:flex;align-items:center;gap:16px;transition:all .3s}
+.stat-card:hover{background:linear-gradient(135deg, rgba(237, 50, 55, 0.1), rgba(237, 50, 55, 0.05));border-color:rgba(237,50,55,.4);transform:translateY(-4px);box-shadow:0 8px 24px rgba(0, 0, 0, 0.15)}
 .stat-card .stat-icon{width:60px;height:60px;background:linear-gradient(135deg, #ED3237, #c82529);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;color:#fff;flex-shrink:0}
 .stat-card .stat-info{flex:1}
 .stat-card .stat-info h3,.stat-card .stat-info h2{font-size:1.5rem;font-weight:700;color:#fff;margin:0 0 4px}
 .stat-card .stat-info p{color:#888;margin:0;font-size:.9rem}
 .sort-options{display:flex;align-items:center;gap:10px}
 .sort-options label{color:#888;font-size:.9rem;margin:0}
-.sort-options select{background:#140506;border:1px solid #333;color:#fff;padding:8px 12px;border-radius:6px;font-size:.9rem;cursor:pointer;transition:all .3s}
+.sort-options select{background:#0c0c0d;border:1px solid #333;color:#fff;padding:8px 12px;border-radius:6px;font-size:.9rem;cursor:pointer;transition:all .3s}
 .sort-options select:focus{outline:none;border-color:#ed3237}
 .sort-options select:hover{border-color:#555}
 .wishlist-grid{display:grid;grid-template-columns:repeat(auto-fill, minmax(280px, 1fr));gap:24px}
 @media(max-width: 768px){.wishlist-grid{grid-template-columns:1fr}}
-.wishlist-item{background:linear-gradient(180deg, rgba(26, 5, 6, 0.8), rgba(12, 3, 4, 0.6));border:1px solid rgba(237,50,55,.2);border-radius:12px;padding:16px;position:relative;transition:all .3s;display:flex;flex-direction:column}
+.wishlist-item{background:linear-gradient(180deg, rgba(15, 15, 16, 0.8), rgba(7, 7, 8, 0.6));border:1px solid rgba(255, 255, 255, 0.1);border-radius:12px;padding:16px;position:relative;transition:all .3s;display:flex;flex-direction:column}
 .wishlist-item:hover{border-color:rgba(237,50,55,.4);transform:translateY(-4px);box-shadow:0 8px 24px rgba(0,0,0,.3)}
 .wishlist-item.out-of-stock{opacity:.6}
 .wishlist-item.out-of-stock .wishlist-item__image img{filter:grayscale(50%)}
@@ -56,7 +56,7 @@
 .wishlist-remove:hover{background:#dc3545;transform:scale(1.1)}
 .wishlist-item:hover .wishlist-remove{opacity:1}
 .btn-add-to-cart{width:100%;padding:12px;background:linear-gradient(135deg, #ED3237, #c82529);border:none;border-radius:8px;color:#fff;font-weight:600;cursor:pointer;transition:all .3s;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:auto}
-.btn-add-to-cart:hover{background:linear-gradient(135deg, #c82529, #a81f23);transform:translateY(-2px);box-shadow:0 4px 12px rgba(237,50,55,.4)}
+.btn-add-to-cart:hover{background:linear-gradient(135deg, #c82529, #a81f23);transform:translateY(-2px);box-shadow:0 4px 12px rgba(0, 0, 0, 0.35)}
 .btn-add-to-cart.btn-notify{background:linear-gradient(135deg, #6c757d, #5a6268)}
 .btn-add-to-cart.btn-notify:hover{background:linear-gradient(135deg, #5a6268, #495057)}
 .message-box{padding:16px 20px;border-radius:8px;margin-bottom:20px;display:flex;align-items:center;gap:12px;font-size:.9rem;animation:slideDown .3s ease-out;transition:all .3s}

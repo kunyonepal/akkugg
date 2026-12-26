@@ -1,12 +1,12 @@
 /* Light theme for pages/products.css: made by tools/make-light-theme.mjs, do not edit by hand (fixes go in light-extra.css). */
-html[data-theme="light"] .breadcrumb { background-color: #fdfdfd !important; border-bottom: 1px solid rgba(0, 0, 0, 0.1) !important }
+html[data-theme="light"] .breadcrumb { background-color: #fefefe !important; border-bottom: 1px solid rgba(0, 0, 0, 0.1) !important }
 html[data-theme="light"] .breadcrumb__item { color: #656565 }
 html[data-theme="light"] .breadcrumb__item a { color: #656565 }
 html[data-theme="light"] .breadcrumb__item a:hover { color: #c21116; background-color: rgba(237, 50, 55, 0.032) }
 html[data-theme="light"] .breadcrumb__item a i { color: #c21116 }
 html[data-theme="light"] .breadcrumb__item--active { color: #171717 }
 html[data-theme="light"] .breadcrumb__separator { color: #6b6b6b }
-html[data-theme="light"] .page-header { background: linear-gradient(135deg, rgba(18, 18, 21, 0.016) 0%, rgba(18, 18, 21, 0.008) 100%); border-bottom: 1px solid rgba(0, 0, 0, 0.028) }
+html[data-theme="light"] .page-header { background: linear-gradient(135deg, #ffffff 0%, #ffffff 100%); border-bottom: 1px solid rgba(0, 0, 0, 0.028) }
 html[data-theme="light"] .page-header__title { background: linear-gradient(#121215, #121215); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text }
 html[data-theme="light"] .page-header__description { color: #575757 }
 html[data-theme="light"] .page-header__stats span { color: #575757 }
@@ -27,7 +27,7 @@ html[data-theme="light"] .filters-sidebar .filter-search input { background: #ff
 html[data-theme="light"] .filters-sidebar .filter-search input:focus { border-color: rgba(20, 20, 24, 0.12) }
 html[data-theme="light"] .filters-sidebar .filter-search input::placeholder { color: #6b6b6b }
 html[data-theme="light"] .filters-sidebar .filter-search i { color: #575757 }
-html[data-theme="light"] .filters-sidebar .filter-checkbox input:checked~.checkmark { background: linear-gradient(135deg, #ED3237 0%, #FF6B00 100%); border-color: #ed3237 }
+html[data-theme="light"] .filters-sidebar .filter-checkbox input:checked~.checkmark { background: linear-gradient(135deg, #ED3237 0%, #a51218 100%); border-color: #ed3237 }
 html[data-theme="light"] .filters-sidebar .filter-checkbox .checkmark { background: #ffffff; border: 1.5px solid rgba(0, 0, 0, 0.11) }
 html[data-theme="light"] .filters-sidebar .filter-checkbox .checkmark::after { border: solid #4d4d4d }
 html[data-theme="light"] .filters-sidebar .filter-checkbox:hover .checkmark { border-color: #ed3237 }
@@ -35,7 +35,7 @@ html[data-theme="light"] .filters-sidebar .filter-checkbox .label { color: #1717
 html[data-theme="light"] .filters-sidebar .filter-checkbox .count { color: #575757 }
 html[data-theme="light"] .filters-sidebar .filter-radio input:checked~.radio-mark { border-color: #ed3237 }
 html[data-theme="light"] .filters-sidebar .filter-radio .radio-mark { background: #ffffff; border: 1.5px solid rgba(0, 0, 0, 0.11) }
-html[data-theme="light"] .filters-sidebar .filter-radio .radio-mark::after { border-radius: 50%; background: linear-gradient(135deg, #ED3237 0%, #FF6B00 100%) }
+html[data-theme="light"] .filters-sidebar .filter-radio .radio-mark::after { border-radius: 50%; background: linear-gradient(135deg, #ED3237 0%, #a51218 100%) }
 html[data-theme="light"] .filters-sidebar .filter-radio:hover .radio-mark { border-color: #ed3237 }
 html[data-theme="light"] .filters-sidebar .filter-radio .stars { color: #a34400 }
 html[data-theme="light"] .filters-sidebar .filter-radio .rating-text { color: #575757 }
@@ -45,12 +45,12 @@ html[data-theme="light"] .products-main .products-toolbar .toolbar-left .results
 html[data-theme="light"] .products-main .products-toolbar .view-toggle { background: #ffffff }
 html[data-theme="light"] .products-main .products-toolbar .view-toggle .view-btn { color: #575757 }
 html[data-theme="light"] .products-main .products-toolbar .view-toggle .view-btn:hover { color: #171717 }
-html[data-theme="light"] .products-main .products-toolbar .view-toggle .view-btn.active { background: linear-gradient(135deg, #ED3237 0%, #FF6B00 100%); color: #fff }
+html[data-theme="light"] .products-main .products-toolbar .view-toggle .view-btn.active { background: linear-gradient(135deg, #ED3237 0%, #a51218 100%); color: #fff }
 html[data-theme="light"] .products-main .products-toolbar .sort-dropdown label { color: #575757 }
 html[data-theme="light"] .products-main .products-toolbar .sort-dropdown select { background: #ffffff; border: 1px solid rgba(0, 0, 0, 0.044); color: #171717 }
 html[data-theme="light"] .products-main .products-toolbar .sort-dropdown select:focus { border-color: rgba(20, 20, 24, 0.12) }
 html[data-theme="light"] .products-main .products-toolbar .sort-dropdown select option { background: #ffffff; color: #171717 }
-html[data-theme="light"] .products-main .products-toolbar .btn-mobile-filter { background: rgba(18, 18, 21, 0.016); border: 1px solid rgba(20, 20, 24, 0.12); color: #c21116 }
+html[data-theme="light"] .products-main .products-toolbar .btn-mobile-filter { background: #ffffff; border: 1px solid rgba(0, 0, 0, 0.066); color: #c21116 }
 html[data-theme="light"] .products-main .products-toolbar .btn-mobile-filter:hover { background: rgba(237, 50, 55, 0.06) }
 html[data-theme="light"] .products-main .active-filters .filter-tag { background: rgba(237, 50, 55, 0.04); border: 1px solid rgba(20, 20, 24, 0.12); color: #171717; border-radius: 20px }
 html[data-theme="light"] .products-main .active-filters .filter-tag button { background: none; border: none; color: #c21116 }
@@ -73,11 +73,11 @@ html[data-theme="light"] .product-card .product-content .product-specs span { co
 html[data-theme="light"] .product-card .product-content .product-specs span i { color: #c21116 }
 html[data-theme="light"] .product-card .product-content .product-price .price-current { background: linear-gradient(#121215, #121215); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text }
 html[data-theme="light"] .product-card .product-content .product-price .price-original { color: #575757 }
-html[data-theme="light"] .product-card .product-content .btn-add-cart, html[data-theme="light"] .product-card .product-content .btn-primary { background: linear-gradient(135deg, rgba(18, 18, 21, 0.032) 0%, rgba(18, 18, 21, 0.032) 100%); border: 1px solid rgba(20, 20, 24, 0.12); color: #c21116 }
-html[data-theme="light"] .product-card .product-content .btn-add-cart:hover, html[data-theme="light"] .product-card .product-content .btn-primary:hover { background: linear-gradient(135deg, #ED3237 0%, #FF6B00 100%); color: #fff; border-color: #ed3237 }
+html[data-theme="light"] .product-card .product-content .btn-add-cart, html[data-theme="light"] .product-card .product-content .btn-primary { background: linear-gradient(135deg, #ffffff 0%, #ffffff 100%); border: 1px solid rgba(0, 0, 0, 0.066); color: #c21116 }
+html[data-theme="light"] .product-card .product-content .btn-add-cart:hover, html[data-theme="light"] .product-card .product-content .btn-primary:hover { background: linear-gradient(135deg, #ED3237 0%, #a51218 100%); color: #fff; border-color: #ed3237 }
 html[data-theme="light"] .pagination__item button { background: #ffffff; border: 1px solid rgba(0, 0, 0, 0.044); color: #171717 }
 html[data-theme="light"] .pagination__item button:hover:not(:disabled) { background: rgba(237, 50, 55, 0.04); border-color: rgba(20, 20, 24, 0.12); color: #c21116 }
-html[data-theme="light"] .pagination__item.active button { background: linear-gradient(135deg, #ED3237 0%, #FF6B00 100%); border-color: #ed3237; color: #fff }
+html[data-theme="light"] .pagination__item.active button { background: linear-gradient(135deg, #ED3237 0%, #a51218 100%); border-color: #ed3237; color: #fff }
 html[data-theme="light"] .pagination__item--ellipsis span { color: #575757 }
 @media(max-width: 968px) {
   html[data-theme="light"] .filters-sidebar { box-shadow: 2px 0 20px rgba(0, 0, 0, 0.14) }

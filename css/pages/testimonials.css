@@ -1,7 +1,7 @@
 
 /* from inline styles in the prototype's testimonials.html */
 body {
-            background: linear-gradient(135deg, #0a0202 0%, #1a0505 100%);
+            background: linear-gradient(135deg, #060606 0%, #0f0f10 100%);
             color: #ffffff;
             min-height: 100vh;
         }
@@ -9,7 +9,7 @@ body {
         .testimonials-hero {
             padding: 80px 0 60px;
             text-align: center;
-            background: linear-gradient(135deg, rgba(237, 50, 55, 0.1) 0%, rgba(26, 5, 6, 0.3) 100%);
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.03) 0%, rgba(15, 15, 16, 0.3) 100%);
             margin-bottom: 60px;
         }
 
@@ -17,7 +17,7 @@ body {
             font-size: 48px;
             font-weight: 700;
             margin-bottom: 20px;
-            background: linear-gradient(135deg, #ED3237 0%, #ff5a5f 100%);
+            background: linear-gradient(#f4f4f6, #f4f4f6);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
@@ -38,8 +38,8 @@ body {
         }
 
         .stat-card {
-            background: linear-gradient(135deg, rgba(26, 5, 6, 0.95) 0%, rgba(12, 3, 4, 0.98) 100%);
-            border: 1px solid rgba(237, 50, 55, 0.2);
+            background: linear-gradient(135deg, rgba(15, 15, 16, 0.95) 0%, rgba(7, 7, 8, 0.98) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
             border-radius: 16px;
             padding: 32px;
             text-align: center;
@@ -50,7 +50,7 @@ body {
         .stat-card:hover {
             transform: translateY(-5px);
             border-color: rgba(237, 50, 55, 0.5);
-            box-shadow: 0 10px 30px rgba(237, 50, 55, 0.2);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
         }
 
         .stat-card i {
@@ -81,8 +81,8 @@ body {
         }
 
         .testimonial-card {
-            background: linear-gradient(135deg, rgba(26, 5, 6, 0.95) 0%, rgba(12, 3, 4, 0.98) 100%);
-            border: 1px solid rgba(237, 50, 55, 0.2);
+            background: linear-gradient(135deg, rgba(15, 15, 16, 0.95) 0%, rgba(7, 7, 8, 0.98) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
             border-radius: 16px;
             padding: 32px;
             backdrop-filter: blur(10px);
@@ -110,7 +110,7 @@ body {
         .testimonial-card:hover {
             transform: translateY(-5px);
             border-color: rgba(237, 50, 55, 0.5);
-            box-shadow: 0 10px 30px rgba(237, 50, 55, 0.2);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
         }
 
         .testimonial-header {
@@ -176,7 +176,7 @@ body {
             align-items: center;
             gap: 12px;
             padding-top: 20px;
-            border-top: 1px solid rgba(237, 50, 55, 0.2);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
         }
 
         .purchase-info i {
@@ -199,8 +199,8 @@ body {
         }
 
         .cta-section {
-            background: linear-gradient(135deg, rgba(237, 50, 55, 0.1) 0%, rgba(26, 5, 6, 0.3) 100%);
-            border: 1px solid rgba(237, 50, 55, 0.2);
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.03) 0%, rgba(15, 15, 16, 0.3) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
             border-radius: 16px;
             padding: 60px 40px;
             text-align: center;
@@ -234,7 +234,7 @@ body {
 
         .cta-btn:hover {
             transform: scale(1.05);
-            box-shadow: 0 10px 30px rgba(237, 50, 55, 0.4);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
             color: #ffffff;
         }
 

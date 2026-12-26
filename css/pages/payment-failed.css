@@ -9,7 +9,7 @@ body.dark-theme{background-image:url(../../assets/img/bg.webp);background-size:c
 .payment-failed__icon .fail-cross-2{stroke-dasharray:71;stroke-dashoffset:71;animation:drawCross .5s ease-in-out 1.2s forwards}
 @keyframes drawCircle{to{stroke-dashoffset:0}}
 @keyframes drawCross{to{stroke-dashoffset:0}}
-.payment-title{font-size:2.5rem;font-weight:700;color:var(--text-primary);margin-bottom:15px;background:linear-gradient(135deg, var(--primary-color), var(--secondary-color));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.payment-title{font-size:2.5rem;font-weight:700;color:var(--text-primary);margin-bottom:15px;background:linear-gradient(#f4f4f6, #f4f4f6);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
 .payment-subtitle{font-size:1.1rem;color:var(--text-secondary);margin-bottom:40px}
 .transaction-details{display:inline-block;text-align:left;padding:25px 35px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.05);border-radius:12px;margin-bottom:30px}
 .transaction-details .detail-row{display:flex;justify-content:space-between;gap:40px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.05)}
@@ -19,7 +19,7 @@ body.dark-theme{background-image:url(../../assets/img/bg.webp);background-size:c
 .transaction-details .detail-row .detail-value.status-failed{color:var(--primary-color);display:flex;align-items:center;gap:6px}
 .transaction-details .detail-row .detail-value.status-failed i{animation:pulseFail 2s ease-in-out infinite}
 @keyframes pulseFail{0%,100%{transform:scale(1)}50%{transform:scale(1.2)}}
-.common-reasons{max-width:600px;margin:30px auto;text-align:left;padding:25px;background:rgba(237,50,55,.05);border:1px solid rgba(237,50,55,.2);border-radius:12px}
+.common-reasons{max-width:600px;margin:30px auto;text-align:left;padding:25px;background:rgba(255, 255, 255, 0.015);border:1px solid rgba(255, 255, 255, 0.1);border-radius:12px}
 .common-reasons h3{color:var(--text-primary);font-size:1.1rem;margin-bottom:15px;display:flex;align-items:center;gap:10px}
 .common-reasons h3 i{color:var(--primary-color)}
 .common-reasons ul{list-style:none;padding:0}
@@ -30,16 +30,16 @@ body.dark-theme{background-image:url(../../assets/img/bg.webp);background-size:c
 .steps-grid{display:grid;grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));gap:20px;max-width:900px;margin:0 auto}
 .step-card{padding:25px 20px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.05);border-radius:12px;transition:all .3s ease}
 .step-card:hover{background:rgba(255,255,255,.05);border-color:var(--primary-color);transform:translateY(-5px)}
-.step-card:hover .step-icon{background:linear-gradient(135deg, var(--primary-color), var(--secondary-color));transform:scale(1.1)}
+.step-card:hover .step-icon{background:linear-gradient(135deg, #d0181f, #b01319);transform:scale(1.1)}
 .step-card:hover .step-icon i{color:#fff}
-.step-card .step-icon{width:60px;height:60px;border-radius:50%;background:rgba(237,50,55,.1);display:flex;align-items:center;justify-content:center;margin:0 auto 15px;transition:all .3s ease}
+.step-card .step-icon{width:60px;height:60px;border-radius:50%;background:rgba(255, 255, 255, 0.03);display:flex;align-items:center;justify-content:center;margin:0 auto 15px;transition:all .3s ease}
 .step-card .step-icon i{font-size:1.5rem;color:var(--primary-color);transition:color .3s ease}
 .step-card h4{font-size:1.1rem;color:var(--text-primary);margin-bottom:8px}
 .step-card p{font-size:.9rem;color:var(--text-secondary);line-height:1.5}
 .quick-actions{display:flex;gap:15px;justify-content:center;flex-wrap:wrap;margin:40px 0}
 .btn-retry,.btn-change,.btn-cart{padding:16px 32px;border-radius:12px;font-size:1rem;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:10px;transition:all .3s ease;border:none}
-.btn-retry{background:linear-gradient(135deg, var(--primary-color), var(--secondary-color));color:#fff}
-.btn-retry:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(237,50,55,.4)}
+.btn-retry{background:linear-gradient(135deg, #d0181f, #b01319);color:#fff}
+.btn-retry:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(0, 0, 0, 0.35)}
 .btn-change{background:rgba(255,255,255,.05);color:var(--text-primary);border:1px solid rgba(255,255,255,.1)}
 .btn-change:hover{background:rgba(255,255,255,.1);border-color:var(--primary-color);color:var(--primary-color)}
 .btn-cart{background:transparent;color:var(--text-secondary);border:1px solid rgba(255,255,255,.1)}
@@ -56,12 +56,12 @@ body.dark-theme{background-image:url(../../assets/img/bg.webp);background-size:c
 .payment-method-card .payment-icon.khalti{background:#5d2e8e;color:#fff}
 .payment-method-card span{color:var(--text-primary);font-size:.9rem;font-weight:500}
 .help-section{padding:20px}
-.help-card{display:flex;align-items:center;gap:20px;padding:30px;background:linear-gradient(135deg, rgba(237, 50, 55, 0.1), rgba(255, 107, 0, 0.1));border-radius:16px;border:1px solid rgba(237,50,55,.2);max-width:700px;margin:0 auto}
+.help-card{display:flex;align-items:center;gap:20px;padding:30px;background:linear-gradient(135deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.03));border-radius:16px;border:1px solid rgba(255, 255, 255, 0.1);max-width:700px;margin:0 auto}
 .help-card i{font-size:3rem;color:var(--primary-color)}
 .help-card h3{font-size:1.5rem;font-weight:600;color:var(--text-primary);margin-bottom:8px}
 .help-card p{color:var(--text-secondary);margin-bottom:15px}
 .help-card .help-actions{display:flex;gap:15px;flex-wrap:wrap}
-.help-card .help-link{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;background:rgba(237,50,55,.1);border:1px solid var(--primary-color);border-radius:8px;color:var(--primary-color);text-decoration:none;font-weight:600;transition:all .3s ease}
+.help-card .help-link{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;background:rgba(255, 255, 255, 0.03);border:1px solid var(--primary-color);border-radius:8px;color:var(--primary-color);text-decoration:none;font-weight:600;transition:all .3s ease}
 .help-card .help-link:hover{background:var(--primary-color);color:#fff}
 .glow-button{position:relative;overflow:hidden}
 .glow-button .btn-shimmer{position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);animation:shimmer 2s infinite}

@@ -13,9 +13,9 @@
 .payment__main{display:flex;flex-direction:column;gap:24px}
 .payment__sidebar{display:flex;flex-direction:column;gap:20px}
 @media(max-width: 968px){.payment__sidebar{position:sticky;bottom:0;left:0;right:0;z-index:10;padding:0}}
-.payment-section{background:rgba(18,18,18,.6);border:1px solid rgba(237,50,55,.15);border-radius:var(--payment-border-radius);padding:24px;backdrop-filter:blur(10px)}
+.payment-section{background:rgba(18,18,18,.6);border:1px solid rgba(255, 255, 255, 0.08);border-radius:var(--payment-border-radius);padding:24px;backdrop-filter:blur(10px)}
 @media(max-width: 576px){.payment-section{padding:20px 16px}}
-.section-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;padding-bottom:16px;border-bottom:1px solid rgba(237,50,55,.2)}
+.section-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;padding-bottom:16px;border-bottom:1px solid rgba(255, 255, 255, 0.1)}
 @media(max-width: 576px){.section-header{flex-wrap:wrap;gap:12px}}
 .section-title{display:flex;align-items:center;gap:12px}
 .section-title i{color:#ed3237;font-size:1.5rem}
@@ -27,11 +27,11 @@
 @media(max-width: 576px){.payment-methods{grid-template-columns:1fr}}
 .payment-method-card{position:relative;display:flex;cursor:pointer;transition:var(--payment-transition)}
 .payment-method-card input[type=radio]{position:absolute;opacity:0;pointer-events:none}
-.payment-method-card .method-content{flex:1;display:flex;gap:16px;align-items:center;padding:20px;background:rgba(26,5,6,.4);border:2px solid rgba(237,50,55,.2);border-radius:var(--payment-border-radius);transition:var(--payment-transition)}
-.payment-method-card .method-icon{width:56px;height:56px;border-radius:12px;background:rgba(237,50,55,.1);border:2px solid rgba(237,50,55,.3);display:flex;align-items:center;justify-content:center;font-size:1.4rem;color:#ed3237;flex-shrink:0;transition:var(--payment-transition)}
+.payment-method-card .method-content{flex:1;display:flex;gap:16px;align-items:center;padding:20px;background:rgba(15, 15, 16, 0.4);border:2px solid rgba(255, 255, 255, 0.1);border-radius:var(--payment-border-radius);transition:var(--payment-transition)}
+.payment-method-card .method-icon{width:56px;height:56px;border-radius:12px;background:rgba(255, 255, 255, 0.03);border:2px solid rgba(255, 255, 255, 0.12);display:flex;align-items:center;justify-content:center;font-size:1.4rem;color:#ed3237;flex-shrink:0;transition:var(--payment-transition)}
 .payment-method-card .method-icon.esewa{background:rgba(96,211,148,.1);border-color:rgba(96,211,148,.3);color:#60d394}
-.payment-method-card .method-icon.khalti{background:rgba(93,63,211,.1);border-color:rgba(93,63,211,.3);color:#5d3fd3}
-.payment-method-card .method-icon.cod{background:rgba(255,193,7,.1);border-color:rgba(255,193,7,.3);color:#ffc107}
+.payment-method-card .method-icon.khalti{background:rgba(255, 255, 255, 0.03);border-color:rgba(255, 255, 255, 0.12);color:#5d3fd3}
+.payment-method-card .method-icon.cod{background:rgba(255, 255, 255, 0.03);border-color:rgba(255, 255, 255, 0.12);color:#ffc107}
 .payment-method-card .method-icon.bank{background:rgba(3,169,244,.1);border-color:rgba(3,169,244,.3);color:#03a9f4}
 .payment-method-card .method-info{flex:1}
 .payment-method-card .method-info h3{font-size:1.05rem;font-weight:600;color:#fff;margin:0 0 4px 0}
@@ -41,14 +41,14 @@
 .payment-method-card .method-info .offer-badge{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;background:linear-gradient(135deg, rgba(40, 167, 69, 0.2), rgba(40, 167, 69, 0.1));border:1px solid rgba(40,167,69,.4);border-radius:20px;color:#28a745;font-size:.8rem;font-weight:600}
 .payment-method-card .method-info .offer-badge i{font-size:.75rem}
 .payment-method-card .checkmark{position:absolute;top:16px;right:16px;font-size:1.5rem;color:rgba(237,50,55,.3);transition:var(--payment-transition)}
-.payment-method-card:hover .method-content{border-color:rgba(237,50,55,.4);background:rgba(26,5,6,.6);transform:translateY(-2px)}
-.payment-method-card.selected .method-content{border-color:#ed3237;background:rgba(237,50,55,.1);box-shadow:0 0 20px rgba(237,50,55,.3)}
-.payment-method-card.selected .method-icon{box-shadow:0 0 15px rgba(237,50,55,.4)}
+.payment-method-card:hover .method-content{border-color:rgba(237,50,55,.4);background:rgba(15, 15, 16, 0.6);transform:translateY(-2px)}
+.payment-method-card.selected .method-content{border-color:#ed3237;background:rgba(237,50,55,.1);box-shadow:0 0 20px rgba(0, 0, 0, 0.3)}
+.payment-method-card.selected .method-icon{box-shadow:0 0 15px rgba(0, 0, 0, 0.35)}
 .payment-method-card.selected .checkmark{color:#ed3237}
 .card-form-wrapper{display:grid;grid-template-columns:1fr 1fr;gap:32px}
 @media(max-width: 968px){.card-form-wrapper{grid-template-columns:1fr;gap:24px}}
 .card-preview{display:flex;align-items:center;justify-content:center}
-.credit-card{width:100%;max-width:380px;height:220px;background:linear-gradient(135deg, #ED3237 0%, #FF6B00 100%);border-radius:16px;padding:24px;box-shadow:0 10px 40px rgba(237,50,55,.4);position:relative;overflow:hidden}
+.credit-card{width:100%;max-width:380px;height:220px;background:linear-gradient(135deg, #ED3237 0%, #a51218 100%);border-radius:16px;padding:24px;box-shadow:0 10px 40px rgba(0, 0, 0, 0.35);position:relative;overflow:hidden}
 .credit-card::before{content:"";position:absolute;top:-50%;right:-30%;width:200px;height:200px;background:rgba(255,255,255,.1);border-radius:50%}
 .credit-card .card-chip{width:50px;height:40px;background:linear-gradient(135deg, #f5f5f5, #d5d5d5);border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:24px}
 .credit-card .card-chip i{color:#666;font-size:1.2rem}
@@ -65,8 +65,8 @@
 .card-form .form-group label{color:#fff;font-size:.95rem;font-weight:500}
 .card-form .form-group label .required{color:#ed3237}
 .card-form .form-group .input-with-icon{position:relative}
-.card-form .form-group .input-with-icon input{width:100%;padding:12px 40px 12px 16px;background:rgba(26,5,6,.4);border:2px solid rgba(237,50,55,.2);border-radius:8px;color:#fff;font-family:"Bai Jamjuree",sans-serif;font-size:.95rem;transition:var(--payment-transition)}
-.card-form .form-group .input-with-icon input:focus{outline:none;border-color:#ed3237;background:rgba(26,5,6,.6)}
+.card-form .form-group .input-with-icon input{width:100%;padding:12px 40px 12px 16px;background:rgba(15, 15, 16, 0.4);border:2px solid rgba(255, 255, 255, 0.1);border-radius:8px;color:#fff;font-family:"Bai Jamjuree",sans-serif;font-size:.95rem;transition:var(--payment-transition)}
+.card-form .form-group .input-with-icon input:focus{outline:none;border-color:#ed3237;background:rgba(15, 15, 16, 0.6)}
 .card-form .form-group .input-with-icon input::placeholder{color:#666}
 .card-form .form-group .input-with-icon i{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:#888;pointer-events:none}
 .card-form .checkbox-group label{display:flex;align-items:center;gap:10px;cursor:pointer}
@@ -74,10 +74,10 @@
 .billing-options{display:flex;flex-direction:column;gap:12px}
 .billing-option{position:relative;cursor:pointer}
 .billing-option input[type=radio]{position:absolute;opacity:0;pointer-events:none}
-.billing-option .option-content{display:flex;align-items:center;gap:12px;padding:16px 20px;background:rgba(26,5,6,.4);border:2px solid rgba(237,50,55,.2);border-radius:8px;transition:var(--payment-transition)}
+.billing-option .option-content{display:flex;align-items:center;gap:12px;padding:16px 20px;background:rgba(15, 15, 16, 0.4);border:2px solid rgba(255, 255, 255, 0.1);border-radius:8px;transition:var(--payment-transition)}
 .billing-option .option-content i{font-size:1.2rem;color:rgba(237,50,55,.5)}
 .billing-option .option-content span{color:#fff;font-size:.95rem;font-weight:500}
-.billing-option:hover .option-content{border-color:rgba(237,50,55,.4);background:rgba(26,5,6,.6)}
+.billing-option:hover .option-content{border-color:rgba(237,50,55,.4);background:rgba(15, 15, 16, 0.6)}
 .billing-option.selected .option-content{border-color:#ed3237;background:rgba(237,50,55,.1)}
 .billing-option.selected .option-content i{color:#ed3237}
 .order-summary{padding:24px;position:sticky;top:100px}
@@ -98,9 +98,9 @@
 .summary-items .summary-item-header .btn-link-small{background:none;border:none;color:#ed3237;font-size:.9rem;font-weight:500;cursor:pointer;transition:var(--payment-transition)}
 .summary-items .summary-item-header .btn-link-small:hover{text-decoration:underline}
 .summary-items .summary-item-preview{display:flex;gap:8px}
-.summary-items .summary-item-preview img{width:60px;height:60px;border-radius:8px;object-fit:cover;border:2px solid rgba(237,50,55,.2)}
-.summary-items .summary-item-preview .more-items{width:60px;height:60px;border-radius:8px;background:rgba(237,50,55,.2);border:2px solid rgba(237,50,55,.3);display:flex;align-items:center;justify-content:center;font-weight:600;color:#ed3237;font-size:1.1rem}
-.summary-divider{height:1px;background:rgba(237,50,55,.2);margin:20px 0}
+.summary-items .summary-item-preview img{width:60px;height:60px;border-radius:8px;object-fit:cover;border:2px solid rgba(255, 255, 255, 0.1)}
+.summary-items .summary-item-preview .more-items{width:60px;height:60px;border-radius:8px;background:rgba(255, 255, 255, 0.05);border:2px solid rgba(255, 255, 255, 0.12);display:flex;align-items:center;justify-content:center;font-weight:600;color:#ed3237;font-size:1.1rem}
+.summary-divider{height:1px;background:rgba(255, 255, 255, 0.05);margin:20px 0}
 .summary-breakdown{display:flex;flex-direction:column;gap:12px}
 .summary-breakdown .summary-row{display:flex;justify-content:space-between;align-items:center;font-size:.95rem}
 .summary-breakdown .summary-row span:first-child{color:#aaa}
@@ -122,10 +122,10 @@
 .trust-card{padding:24px}
 .trust-card h3{font-size:1.2rem;font-weight:600;color:#fff;margin:0 0 16px 0;text-align:center}
 .trust-card .trust-items{display:flex;flex-direction:column;gap:12px}
-.trust-card .trust-item{display:flex;align-items:center;gap:12px;padding:12px;background:rgba(26,5,6,.3);border:1px solid rgba(237,50,55,.15);border-radius:8px;transition:var(--payment-transition)}
+.trust-card .trust-item{display:flex;align-items:center;gap:12px;padding:12px;background:rgba(15, 15, 16, 0.3);border:1px solid rgba(255, 255, 255, 0.08);border-radius:8px;transition:var(--payment-transition)}
 .trust-card .trust-item i{font-size:1.2rem;color:#ed3237;flex-shrink:0}
 .trust-card .trust-item span{color:#aaa;font-size:.9rem}
-.trust-card .trust-item:hover{background:rgba(26,5,6,.5);border-color:rgba(237,50,55,.3)}
+.trust-card .trust-item:hover{background:rgba(15, 15, 16, 0.5);border-color:rgba(237,50,55,.3)}
 @media(max-width: 968px){.trust-card{display:none}}
 .checkout-progress{background:linear-gradient(180deg, rgba(26, 5, 6, 0.6), rgba(12, 3, 4, 0.4));border-bottom:1px solid rgba(237,50,55,.2);padding:32px 0;margin-bottom:40px;overflow-x:hidden}
 .checkout-progress .progress-steps{display:flex;align-items:center;justify-content:center;gap:0;max-width:700px;margin:0 auto;width:100%;padding:0 20px;list-style:none}
@@ -133,7 +133,7 @@
 .checkout-progress .progress-step{display:flex;flex-direction:column;align-items:center;gap:12px;position:relative;z-index:1;cursor:pointer;outline:none}
 .checkout-progress .progress-step:focus-visible .step-circle{outline:3px solid #ed3237;outline-offset:4px}
 .checkout-progress .progress-step .step-circle{width:60px;height:60px;border-radius:50%;background:rgba(237,50,55,.1);border:3px solid rgba(237,50,55,.3);display:flex;align-items:center;justify-content:center;color:#888;font-size:1.5rem;transition:var(--payment-transition);position:relative;overflow:hidden}
-.checkout-progress .progress-step .step-circle::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg, #ED3237, #FF6B00);opacity:0;transition:var(--payment-transition)}
+.checkout-progress .progress-step .step-circle::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg, #ff5a5f, #d0181f);opacity:0;transition:var(--payment-transition)}
 .checkout-progress .progress-step .step-circle i{position:relative;z-index:1}
 @media(max-width: 768px){.checkout-progress .progress-step .step-circle{width:48px;height:48px;font-size:1.2rem}}
 .checkout-progress .progress-step>span:not(.sr-only){color:#888;font-size:.95rem;font-weight:600;transition:var(--payment-transition)}

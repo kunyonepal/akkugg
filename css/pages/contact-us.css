@@ -3,20 +3,20 @@ body.dark-theme{background-image:url(../../assets/img/bg.webp);background-size:c
 .contact-header{text-align:center;margin-bottom:60px}
 .contact-header__badge{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;background:linear-gradient(135deg, rgba(237, 50, 55, 0.15), rgba(255, 107, 0, 0.15));border:1px solid rgba(237,50,55,.3);border-radius:50px;color:var(--primary-color);font-size:.9rem;font-weight:600;margin-bottom:20px;animation:pulse 2s ease-in-out infinite}
 .contact-header__badge i{font-size:1.1rem}
-.contact-header h1{font-size:2.5rem;font-weight:700;color:var(--text-primary);margin-bottom:15px;background:linear-gradient(135deg, var(--primary-color), var(--secondary-color));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.contact-header h1{font-size:2.5rem;font-weight:700;color:var(--text-primary);margin-bottom:15px;background:linear-gradient(#f4f4f6, #f4f4f6);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
 .contact-header p{font-size:1.1rem;color:var(--text-secondary);max-width:600px;margin:0 auto}
 @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(237,50,55,.4)}50%{box-shadow:0 0 0 10px rgba(237,50,55,0)}}
 .contact-layout{display:grid;grid-template-columns:350px 1fr;gap:40px;margin-bottom:60px}
 .contact-info{display:flex;flex-direction:column;gap:20px}
 .info-card{padding:25px;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.05);border-radius:16px;transition:all .3s ease}
 .info-card:hover{background:rgba(255,255,255,.05);border-color:var(--primary-color);transform:translateY(-3px)}
-.info-card:hover .info-icon{background:linear-gradient(135deg, var(--primary-color), var(--secondary-color));transform:scale(1.1)}
+.info-card:hover .info-icon{background:linear-gradient(135deg, #d0181f, #b01319);transform:scale(1.1)}
 .info-card:hover .info-icon i{color:#fff}
 .info-card .info-icon{width:60px;height:60px;border-radius:50%;background:rgba(237,50,55,.1);display:flex;align-items:center;justify-content:center;margin-bottom:15px;transition:all .3s ease}
 .info-card .info-icon i{font-size:1.5rem;color:var(--primary-color);transition:color .3s ease}
 .info-card h3,.info-card h2{font-size:1.2rem;font-weight:600;color:var(--text-primary);margin-bottom:10px}
 .info-card p{color:var(--text-secondary);line-height:1.6}
-.social-links{padding:25px;background:linear-gradient(135deg, rgba(237, 50, 55, 0.1), rgba(255, 107, 0, 0.1));border:1px solid rgba(237,50,55,.2);border-radius:16px}
+.social-links{padding:25px;background:linear-gradient(135deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.03));border:1px solid rgba(255, 255, 255, 0.1);border-radius:16px}
 .social-links h4{color:var(--text-primary);font-size:1.1rem;margin-bottom:15px}
 .social-links .social-icons{display:flex;gap:10px}
 .social-links .social-icons a{width:45px;height:45px;border-radius:50%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;color:var(--text-primary);transition:all .3s ease}
@@ -31,7 +31,7 @@ body.dark-theme{background-image:url(../../assets/img/bg.webp);background-size:c
 .contact-form .form-group label{display:flex;align-items:center;gap:8px;color:var(--text-primary);font-weight:500;margin-bottom:10px;font-size:.95rem}
 .contact-form .form-group label i{color:var(--primary-color);font-size:.85rem}
 .contact-form .form-group input,.contact-form .form-group select,.contact-form .form-group textarea{width:100%;padding:14px 18px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:10px;color:var(--text-primary);font-size:1rem;transition:all .3s ease}
-.contact-form .form-group input:focus,.contact-form .form-group select:focus,.contact-form .form-group textarea:focus{outline:none;border-color:var(--primary-color);background:rgba(255,255,255,.08);box-shadow:0 0 0 3px rgba(237,50,55,.1)}
+.contact-form .form-group input:focus,.contact-form .form-group select:focus,.contact-form .form-group textarea:focus{outline:none;border-color:var(--primary-color);background:rgba(255,255,255,.08);box-shadow:0 0 0 3px rgba(0, 0, 0, 0.1)}
 .contact-form .form-group input::placeholder,.contact-form .form-group select::placeholder,.contact-form .form-group textarea::placeholder{color:rgba(255,255,255,.3)}
 .contact-form .form-group input.error,.contact-form .form-group select.error,.contact-form .form-group textarea.error{border-color:#f44;background:rgba(255,68,68,.05)}
 .contact-form .form-group select{cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23ED3237' d='M6 9L1 4h10z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 15px center;padding-right:40px}
@@ -42,9 +42,9 @@ body.dark-theme{background-image:url(../../assets/img/bg.webp);background-size:c
 .contact-form .form-footer{margin-top:35px;display:flex;flex-direction:column;gap:20px}
 .contact-form .form-footer .form-note{display:flex;align-items:center;gap:10px;padding:15px 20px;background:rgba(40,167,69,.1);border:1px solid rgba(40,167,69,.2);border-radius:10px;color:#4caf50;font-size:.9rem;margin:0}
 .contact-form .form-footer .form-note i{font-size:1.1rem}
-.contact-form .btn-submit{width:100%;padding:16px;background:linear-gradient(135deg, var(--primary-color), var(--secondary-color));border:none;border-radius:12px;color:#fff;font-size:1.1rem;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;transition:all .3s ease;position:relative;overflow:hidden}
+.contact-form .btn-submit{width:100%;padding:16px;background:linear-gradient(135deg, #d0181f, #b01319);border:none;border-radius:12px;color:#fff;font-size:1.1rem;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;transition:all .3s ease;position:relative;overflow:hidden}
 .contact-form .btn-submit::before{content:"";position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);transition:left .5s ease}
-.contact-form .btn-submit:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(237,50,55,.4)}
+.contact-form .btn-submit:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(0, 0, 0, 0.35)}
 .contact-form .btn-submit:hover::before{left:100%}
 .contact-form .btn-submit:active{transform:translateY(0)}
 .contact-form .btn-submit:disabled{opacity:.7;cursor:not-allowed;transform:none !important}

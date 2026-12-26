@@ -31,18 +31,18 @@
 @media(max-width: 576px){.success-banner{padding:32px 20px}}
 @keyframes success-pop{0%{transform:scale(0);opacity:0}50%{transform:scale(1.1)}100%{transform:scale(1);opacity:1}}
 @keyframes fade-in-up{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
-.confirmation-section{background:rgba(18,18,18,.6);border:1px solid rgba(237,50,55,.15);border-radius:var(--confirmation-border-radius);padding:24px;backdrop-filter:blur(10px)}
+.confirmation-section{background:rgba(18,18,18,.6);border:1px solid rgba(255, 255, 255, 0.08);border-radius:var(--confirmation-border-radius);padding:24px;backdrop-filter:blur(10px)}
 @media(max-width: 576px){.confirmation-section{padding:20px 16px}}
-.section-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;padding-bottom:16px;border-bottom:1px solid rgba(237,50,55,.2)}
+.section-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;padding-bottom:16px;border-bottom:1px solid rgba(255, 255, 255, 0.1)}
 .section-title{display:flex;align-items:center;gap:12px}
 .section-title i{color:#ed3237;font-size:1.5rem}
 .section-title h2{font-size:1.5rem;font-weight:600;color:#fff;margin:0}
 @media(max-width: 576px){.section-title h2{font-size:1.25rem}}
 .order-timeline{display:flex;flex-direction:column;gap:0;position:relative}
-.order-timeline::before{content:"";position:absolute;left:20px;top:20px;bottom:20px;width:2px;background:rgba(237,50,55,.2)}
+.order-timeline::before{content:"";position:absolute;left:20px;top:20px;bottom:20px;width:2px;background:rgba(255, 255, 255, 0.05)}
 @media(max-width: 576px){.order-timeline::before{left:16px}}
 .timeline-item{display:flex;gap:20px;padding:20px 0;position:relative}
-.timeline-item .timeline-marker{width:40px;height:40px;border-radius:50%;background:rgba(26,5,6,.6);border:3px solid rgba(237,50,55,.3);display:flex;align-items:center;justify-content:center;flex-shrink:0;z-index:1;transition:var(--confirmation-transition)}
+.timeline-item .timeline-marker{width:40px;height:40px;border-radius:50%;background:rgba(15, 15, 16, 0.6);border:3px solid rgba(255, 255, 255, 0.12);display:flex;align-items:center;justify-content:center;flex-shrink:0;z-index:1;transition:var(--confirmation-transition)}
 .timeline-item .timeline-marker i{color:#666;font-size:1rem}
 @media(max-width: 576px){.timeline-item .timeline-marker{width:32px;height:32px}.timeline-item .timeline-marker i{font-size:.85rem}}
 .timeline-item .timeline-content{flex:1;padding-bottom:16px}
@@ -54,17 +54,17 @@
 .timeline-item.completed .timeline-content h3{color:#28a745}
 .timeline-item.completed .timeline-content p{color:#aaa}
 .timeline-item.completed .timeline-content .timeline-date{color:#888}
-.timeline-item.active .timeline-marker{background:linear-gradient(135deg, #ED3237, #FF6B00);border-color:#ed3237;box-shadow:0 0 20px rgba(237,50,55,.5);animation:pulse-timeline 2s infinite}
+.timeline-item.active .timeline-marker{background:linear-gradient(135deg, #ED3237, #a51218);border-color:#ed3237;box-shadow:0 0 20px rgba(0, 0, 0, 0.35);animation:pulse-timeline 2s infinite}
 .timeline-item.active .timeline-marker i{color:#fff}
 .timeline-item.active .timeline-content h3{color:#ed3237}
 .timeline-item.active .timeline-content p{color:#aaa}
 .timeline-item.active .timeline-content .timeline-date{color:#ed3237}
 @keyframes pulse-timeline{0%,100%{box-shadow:0 0 20px rgba(237,50,55,.5)}50%{box-shadow:0 0 30px rgba(237,50,55,.8)}}
 .order-items{display:flex;flex-direction:column;gap:16px}
-.order-item{display:flex;gap:16px;padding:16px;background:rgba(26,5,6,.4);border:1px solid rgba(237,50,55,.15);border-radius:8px;transition:var(--confirmation-transition)}
-.order-item:hover{background:rgba(26,5,6,.6);border-color:rgba(237,50,55,.3)}
+.order-item{display:flex;gap:16px;padding:16px;background:rgba(15, 15, 16, 0.4);border:1px solid rgba(255, 255, 255, 0.08);border-radius:8px;transition:var(--confirmation-transition)}
+.order-item:hover{background:rgba(15, 15, 16, 0.6);border-color:rgba(237,50,55,.3)}
 .order-item .item-image{width:80px;height:80px;flex-shrink:0}
-.order-item .item-image img{width:100%;height:100%;object-fit:cover;border-radius:8px;border:2px solid rgba(237,50,55,.2)}
+.order-item .item-image img{width:100%;height:100%;object-fit:cover;border-radius:8px;border:2px solid rgba(255, 255, 255, 0.1)}
 @media(max-width: 576px){.order-item .item-image{width:60px;height:60px}}
 .order-item .item-details{flex:1}
 .order-item .item-details h3{font-size:1.05rem;font-weight:600;color:#fff;margin:0 0 6px 0}
@@ -97,7 +97,7 @@
 .summary-breakdown .summary-row span:last-child{color:#fff;font-weight:500}
 .summary-breakdown .summary-row .discount{color:#28a745;font-weight:600}
 .summary-breakdown .summary-row .free{color:#28a745;font-weight:600}
-.summary-divider{height:1px;background:rgba(237,50,55,.2);margin:20px 0}
+.summary-divider{height:1px;background:rgba(255, 255, 255, 0.05);margin:20px 0}
 .summary-total{display:flex;justify-content:space-between;align-items:center;padding:16px 0}
 .summary-total>span{font-size:1.1rem;font-weight:600;color:#fff}
 .summary-total .total-price{display:flex;align-items:baseline;gap:6px}
@@ -116,7 +116,7 @@
 .quick-actions .action-buttons .btn-link-action i{font-size:.9rem}
 @media(max-width: 576px){.quick-actions{padding:20px 16px}}
 .email-confirmation{padding:24px;text-align:center}
-.email-confirmation .email-icon{width:60px;height:60px;border-radius:50%;background:rgba(237,50,55,.1);border:2px solid rgba(237,50,55,.3);display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
+.email-confirmation .email-icon{width:60px;height:60px;border-radius:50%;background:rgba(255, 255, 255, 0.03);border:2px solid rgba(255, 255, 255, 0.12);display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
 .email-confirmation .email-icon i{font-size:1.5rem;color:#ed3237}
 .email-confirmation h3{font-size:1.1rem;font-weight:600;color:#fff;margin:0 0 12px 0}
 .email-confirmation p{color:#aaa;font-size:.9rem;margin:8px 0}
@@ -132,7 +132,7 @@
 .support-box .support-contacts a:hover{background:rgba(237,50,55,.1)}
 .support-box .support-contacts a i{font-size:.9rem}
 @media(max-width: 576px){.support-box{padding:20px 16px}}
-.glass-card{background:rgba(18,18,18,.6);border:1px solid rgba(237,50,55,.15);border-radius:var(--confirmation-border-radius);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:var(--confirmation-transition)}
+.glass-card{background:rgba(18,18,18,.6);border:1px solid rgba(255, 255, 255, 0.08);border-radius:var(--confirmation-border-radius);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:var(--confirmation-transition)}
 .glass-card:hover{border-color:rgba(237,50,55,.25);box-shadow:0 8px 32px rgba(0,0,0,.3)}
 .checkout-progress{background:linear-gradient(180deg, rgba(26, 5, 6, 0.6), rgba(12, 3, 4, 0.4));border-bottom:1px solid rgba(237,50,55,.2);padding:32px 0;margin-bottom:0;overflow-x:hidden}
 .checkout-progress .progress-steps{display:flex;align-items:center;justify-content:center;gap:0;max-width:700px;margin:0 auto;width:100%;padding:0 20px;list-style:none}
@@ -140,7 +140,7 @@
 .checkout-progress .progress-step{display:flex;flex-direction:column;align-items:center;gap:12px;position:relative;z-index:1;cursor:pointer;outline:none}
 .checkout-progress .progress-step:focus-visible .step-circle{outline:3px solid #ed3237;outline-offset:4px}
 .checkout-progress .progress-step .step-circle{width:60px;height:60px;border-radius:50%;background:rgba(237,50,55,.1);border:3px solid rgba(237,50,55,.3);display:flex;align-items:center;justify-content:center;color:#888;font-size:1.5rem;transition:var(--confirmation-transition);position:relative;overflow:hidden}
-.checkout-progress .progress-step .step-circle::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg, #ED3237, #FF6B00);opacity:0;transition:var(--confirmation-transition)}
+.checkout-progress .progress-step .step-circle::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg, #ff5a5f, #d0181f);opacity:0;transition:var(--confirmation-transition)}
 .checkout-progress .progress-step .step-circle i{position:relative;z-index:1}
 @media(max-width: 768px){.checkout-progress .progress-step .step-circle{width:48px;height:48px;font-size:1.2rem}}
 .checkout-progress .progress-step>span:not(.sr-only){color:#888;font-size:.95rem;font-weight:600;transition:var(--confirmation-transition)}

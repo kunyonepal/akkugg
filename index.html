@@ -24,13 +24,14 @@
     <link rel="preload" href="assets/fonts/bai-jamjuree-400.woff" as="font" type="font/woff" crossorigin>
     <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css?v=93a39c7b56">
     <script src="js/theme.js?v=15e0fb7232"></script>
-    <link rel="stylesheet" href="css/base.css?v=899a39b7b4">
-    <link rel="stylesheet" href="css/base.light.css?v=2f73d698de">
-    <link rel="stylesheet" href="css/pages/home.css?v=70b97b7be5">
-    <link rel="stylesheet" href="css/pages/home.light.css?v=92eab9201f">
-    <link rel="stylesheet" href="css/akku.css?v=ace2d14106">
-    <link rel="stylesheet" href="css/akku.light.css?v=6861f6a31c">
-    <link rel="stylesheet" href="css/light-extra.css?v=9ae9601ede">
+    <link rel="stylesheet" href="css/base.css?v=6ba642d5ca">
+    <link rel="stylesheet" href="css/base.light.css?v=25c41b81e1">
+    <link rel="stylesheet" href="css/pages/home.css?v=2cf730c770">
+    <link rel="stylesheet" href="css/pages/home.light.css?v=eab401c67b">
+    <link rel="stylesheet" href="css/akku.css?v=0b29f43b2f">
+    <link rel="stylesheet" href="css/akku.light.css?v=f878a2303a">
+    <link rel="stylesheet" href="css/light-extra.css?v=b2c454959d">
+    <link rel="stylesheet" href="css/design.css?v=fc955d5801">
 </head>
 <body class="dark-theme" data-page="home">
     <div class="akku-preview-bar" role="note"><i class="fas fa-eye"></i> Preview of the Akku.GG store. Orders placed here are not sent to the store.</div>
@@ -341,8 +342,7 @@
             </div>
             <div class="top-deals-smartphones__layout">
                 <a href="mobiles.html" class="top-deals-smartphones__promo">
-                    <img src="assets/img/promo-smartphones.webp" alt="Smartphone offers" loading="lazy" width="400" height="622" class="only-dark">
-                    <span class="akku-phones-poster only-light">
+                    <span class="akku-phones-poster">
                         <strong>Phones &amp; tablets</strong>
                         <small>From <span class="akku-phones-poster__price" data-price="16169">Rs. 16,169</span></small>
                         <span class="akku-phones-poster__link">Shop all <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
@@ -503,7 +503,7 @@
         </div>
     </section>
 
-    <section class="akku-parts only-light">
+    <section class="akku-parts">
         <div class="container">
             <div class="top-selling__header">
                 <h2 class="top-selling__title">PC Components</h2>
@@ -543,65 +543,6 @@
             </div>
         </div>
     </section>
-    <section class="pc-components only-dark">
-        <div class="container">
-            <div class="pc-components__grid">
-                <div class="pc-components__column pc-components__column--left">
-                    <a href="components/motherboards.html" class="component-card component-card--large component-card--green">
-                        <div class="component-card__content">
-                            <h3 class="component-card__title">Motherboard</h3>
-                            <p class="component-card__description">Feature-rich boards that serve as the backbone of your PC build</p>
-                            <img src="assets/img/parts/motherboard.webp" alt="Motherboard" class="component-card__full-image" loading="lazy" width="900" height="900">
-                        </div>
-                    </a>
-                    <a href="components/memory.html" class="component-card component-card--large component-card--purple">
-                        <div class="component-card__content">
-                            <h3 class="component-card__title">RAM</h3>
-                            <p class="component-card__description">Fast, reliable memory modules for smoother multitasking</p>
-                            <img src="assets/img/parts/ram.webp" alt="RAM" class="component-card__full-image" loading="lazy" width="900" height="900">
-                        </div>
-                    </a>
-                </div>
-                <div class="pc-components__column pc-components__column--center">
-                    <a href="components.html" class="component-card component-card--full-height component-card--dark-red">
-                        <div class="component-card__content">
-                            <div class="component-card__split-top">
-                                <div class="component-card__text-block">
-                                    <span class="promo-tag">Build &amp; Upgrade</span>
-                                    <h3 class="component-card__title">PC Components</h3>
-                                    <p class="promo-subtitle">Processors &bull; Motherboards &bull; Graphics Cards &bull; Memory</p>
-                                    <div class="promo-price-box">
-                                        <span class="price-label">Starting from</span>
-                                        <span class="price-value" data-price="1959">Rs. 1,959</span>
-                                    </div>
-                                    <span class="component-card__link">Shop Now <i class="fas fa-arrow-right"></i></span>
-                                </div>
-                            </div>
-                            <div class="component-card__split-bottom">
-                                <img src="assets/img/parts/cpu-cooler.webp" alt="CPU cooler" class="component-card__full-image" loading="lazy" width="900" height="900">
-                            </div>
-                        </div>
-                    </a>
-                </div>
-                <div class="pc-components__column pc-components__column--right">
-                    <a href="components/processors.html" class="component-card component-card--large component-card--red-gradient">
-                        <div class="component-card__content">
-                            <h3 class="component-card__title">Processors</h3>
-                            <p class="component-card__description">High-performance CPUs for gaming, creating and multitasking</p>
-                            <img src="assets/img/parts/processor.webp" alt="Processors" class="component-card__full-image" loading="lazy" width="900" height="900">
-                        </div>
-                    </a>
-                    <a href="components/storage.html" class="component-card component-card--large component-card--orange">
-                        <div class="component-card__content">
-                            <h3 class="component-card__title">Storage</h3>
-                            <p class="component-card__description">Fast SSDs and high-capacity drives for your games and files</p>
-                            <img src="assets/img/parts/storage.webp" alt="Storage" class="component-card__full-image" loading="lazy" width="900" height="900">
-                        </div>
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
 
     <section class="top-selling akku-shelf">
         <div class="container">
@@ -616,54 +557,6 @@
                     <a href="product/hp-dhs-2111-wired-multimedia-usb-speaker.html" class="top-selling__card" data-pid="hp-dhs-2111-wired-multimedia-usb-speaker"><div class="top-selling__image akku-media"><i class="akku-ph fas fa-volume-up" aria-hidden="true"></i><img src="uploads/2026-12/IewsK0ecac-s.webp" alt="HP DHS-2111 Wired Multimedia USB Speaker" loading="lazy" decoding="async" width="400" height="400"></div><div class="top-selling__info"><p class="top-selling__category">Speakers</p><h3 class="top-selling__product-title">HP DHS-2111 Wired Multimedia USB Speaker</h3><div class="top-selling__price"><span class="price__current" data-price="1960">Rs. 1,960</span></div></div></a>
                     <a href="product/ultima-watch-flex-your-fitness-companion.html" class="top-selling__card" data-pid="ultima-watch-flex-your-fitness-companion"><div class="top-selling__image akku-media"><i class="akku-ph fas fa-clock" aria-hidden="true"></i><img src="uploads/2026-12/PGXimzLR8Hzx.webp" alt="Ultima Watch Flex: Your Fitness Companion" loading="lazy" decoding="async" width="400" height="400"></div><div class="top-selling__info"><p class="top-selling__category">Smartwatches</p><h3 class="top-selling__product-title">Ultima Watch Flex: Your Fitness Companion</h3><div class="top-selling__price"><span class="price__current" data-price="2449">Rs. 2,449</span></div></div></a>
                 </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="pc-parts-grid only-dark">
-        <div class="container">
-            <div class="pc-parts-grid__container">
-                <a href="components/motherboards.html" class="pc-part-card pc-part-card--green">
-                    <div class="pc-part-card__content">
-                        <h3 class="pc-part-card__title">Motherboard</h3>
-                        <p class="pc-part-card__description">Feature-rich boards that serve as the backbone of your PC build</p>
-                        <img src="assets/img/parts/motherboard.webp" alt="Motherboard" class="pc-part-card__image" loading="lazy" width="900" height="900">
-                    </div>
-                </a>
-                <a href="pc-builder.html" class="pc-part-card pc-part-card--red">
-                    <div class="pc-part-card__content">
-                        <h3 class="pc-part-card__title">PC PARTS</h3>
-                        <p class="pc-part-card__description">Pick your parts and build it your way</p>
-                    </div>
-                </a>
-                <a href="components/processors.html" class="pc-part-card pc-part-card--red-gradient">
-                    <div class="pc-part-card__content">
-                        <h3 class="pc-part-card__title">Processors</h3>
-                        <p class="pc-part-card__description">High-performance CPUs for gaming, creating and multitasking</p>
-                        <img src="assets/img/parts/processor.webp" alt="Processors" class="pc-part-card__image" loading="lazy" width="900" height="900">
-                    </div>
-                </a>
-                <a href="components/memory.html" class="pc-part-card pc-part-card--purple">
-                    <div class="pc-part-card__content">
-                        <h3 class="pc-part-card__title">RAM</h3>
-                        <p class="pc-part-card__description">Fast, reliable memory modules for smoother multitasking</p>
-                        <img src="assets/img/parts/ram.webp" alt="RAM" class="pc-part-card__image" loading="lazy" width="900" height="900">
-                    </div>
-                </a>
-                <a href="components/cooling.html" class="pc-part-card pc-part-card--dark pc-part-card--tall">
-                    <div class="pc-part-card__content">
-                        <h3 class="pc-part-card__title">CPU Cooler</h3>
-                        <p class="pc-part-card__description">Air and liquid coolers that keep your PC cool and quiet</p>
-                        <img src="assets/img/parts/cpu-cooler.webp" alt="CPU Cooler" class="pc-part-card__image" loading="lazy" width="900" height="900">
-                    </div>
-                </a>
-                <a href="components/storage.html" class="pc-part-card pc-part-card--orange">
-                    <div class="pc-part-card__content">
-                        <h3 class="pc-part-card__title">Storage</h3>
-                        <p class="pc-part-card__description">Fast SSDs and high-capacity drives for your games and files</p>
-                        <img src="assets/img/parts/storage.webp" alt="Storage" class="pc-part-card__image" loading="lazy" width="900" height="900">
-                    </div>
-                </a>
             </div>
         </div>
     </section>

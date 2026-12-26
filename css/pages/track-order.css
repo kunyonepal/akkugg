@@ -10,12 +10,12 @@
     margin: 0 auto 40px;
 }
 .track-form-card {
-    background: linear-gradient(135deg, rgba(26, 5, 6, 0.95) 0%, rgba(12, 3, 4, 0.98) 100%);
+    background: linear-gradient(135deg, rgba(15, 15, 16, 0.95) 0%, rgba(7, 7, 8, 0.98) 100%);
     backdrop-filter: blur(10px);
-    border: 1px solid rgba(237, 50, 55, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 20px;
     padding: 48px;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(237, 50, 55, 0.1);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(0, 0, 0, 0.1);
     animation: slideUp 0.6s ease-out;
 }
 @media (max-width: 768px) {
@@ -31,8 +31,8 @@
     width: 80px;
     height: 80px;
     margin: 0 auto 24px;
-    background: linear-gradient(135deg, rgba(237, 50, 55, 0.15), rgba(237, 50, 55, 0.05));
-    border: 2px solid rgba(237, 50, 55, 0.3);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.015));
+    border: 2px solid rgba(255, 255, 255, 0.12);
     border-radius: 50%;
     display: flex;
     align-items: center;
@@ -103,7 +103,7 @@
 .input-wrapper input {
     width: 100%;
     padding: 14px 16px 14px 48px;
-    background-color: rgba(20, 5, 6, 0.6);
+    background-color: rgba(12, 12, 13, 0.6);
     border: 2px solid rgba(255, 255, 255, 0.1);
     border-radius: 10px;
     color: #fff;
@@ -116,8 +116,8 @@
 }
 .input-wrapper input:focus {
     border-color: #ED3237;
-    background-color: rgba(20, 5, 6, 0.8);
-    box-shadow: 0 0 0 4px rgba(237, 50, 55, 0.1);
+    background-color: rgba(12, 12, 13, 0.8);
+    box-shadow: 0 0 0 4px rgba(0, 0, 0, 0.1);
 }
 .input-wrapper input:focus + i {
     color: #ED3237;
@@ -145,13 +145,13 @@
     justify-content: center;
     gap: 12px;
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    box-shadow: 0 6px 20px rgba(237, 50, 55, 0.4);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
     text-transform: uppercase;
     letter-spacing: 0.5px;
 }
 .btn-track:hover:not(:disabled) {
     transform: translateY(-3px);
-    box-shadow: 0 10px 30px rgba(237, 50, 55, 0.6);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
     background: linear-gradient(135deg, #ff3b40 0%, #e21419 100%);
 }
 .btn-track:disabled {
@@ -167,8 +167,8 @@
     flex-direction: column;
     gap: 12px;
     padding: 20px;
-    background: rgba(237, 50, 55, 0.05);
-    border: 1px solid rgba(237, 50, 55, 0.2);
+    background: rgba(255, 255, 255, 0.015);
+    border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 12px;
     margin-bottom: 32px;
 }
@@ -188,7 +188,7 @@
 /* Quick Links */
 .quick-links {
     padding-top: 32px;
-    border-top: 1px solid rgba(237, 50, 55, 0.2);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 .quick-links h4 ,.quick-links h2{
     font-size: 1.1rem;
@@ -218,7 +218,7 @@
     align-items: center;
     gap: 10px;
     padding: 20px 16px;
-    background: rgba(20, 5, 6, 0.6);
+    background: rgba(12, 12, 13, 0.6);
     border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 12px;
     text-decoration: none;
@@ -304,7 +304,7 @@
     gap: 24px;
     margin-bottom: 32px;
     padding-bottom: 24px;
-    border-bottom: 1px solid rgba(237, 50, 55, 0.2);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 @media (max-width: 768px) {
     .order-header {
@@ -392,8 +392,8 @@
     align-items: center;
     gap: 6px;
     padding: 6px 12px;
-    background: rgba(237, 50, 55, 0.1);
-    border: 1px solid rgba(237, 50, 55, 0.3);
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.12);
     border-radius: 6px;
     color: #ED3237;
     font-size: 0.85rem;
@@ -458,9 +458,9 @@
 }
 /* Tracking Timeline */
 .tracking-timeline {
-    background: linear-gradient(135deg, rgba(26, 5, 6, 0.95) 0%, rgba(12, 3, 4, 0.98) 100%);
+    background: linear-gradient(135deg, rgba(15, 15, 16, 0.95) 0%, rgba(7, 7, 8, 0.98) 100%);
     backdrop-filter: blur(10px);
-    border: 1px solid rgba(237, 50, 55, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 16px;
     padding: 32px;
     margin-bottom: 32px;
@@ -488,7 +488,7 @@
     top: 0;
     bottom: 0;
     width: 3px;
-    background: linear-gradient(180deg, rgba(237, 50, 55, 0.3), transparent);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), transparent);
 }
 .timeline-item {
     position: relative;
@@ -507,8 +507,8 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: rgba(20, 5, 6, 0.8);
-    border: 3px solid rgba(237, 50, 55, 0.3);
+    background: rgba(12, 12, 13, 0.8);
+    border: 3px solid rgba(255, 255, 255, 0.12);
     transition: all 0.3s;
 }
 .timeline-marker i {
@@ -536,8 +536,8 @@
     gap: 8px;
     margin-top: 12px;
     padding: 8px 16px;
-    background: rgba(237, 50, 55, 0.1);
-    border: 1px solid rgba(237, 50, 55, 0.3);
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.12);
     border-radius: 6px;
     font-size: 0.9rem;
     color: #ED3237;
@@ -560,9 +560,9 @@
 }
 /* Active State */
 .timeline-item.active .timeline-marker {
-    background: linear-gradient(135deg, #ED3237, #FF6B00);
+    background: linear-gradient(135deg, #ED3237, #a51218);
     border-color: #ED3237;
-    box-shadow: 0 0 25px rgba(237, 50, 55, 0.6);
+    box-shadow: 0 0 25px rgba(0, 0, 0, 0.35);
     animation: pulse 2s infinite;
 }
 .timeline-item.active .timeline-marker i {
@@ -580,7 +580,7 @@
 }
 /* Pending State */
 .timeline-item.pending .timeline-marker {
-    background: rgba(20, 5, 6, 0.6);
+    background: rgba(12, 12, 13, 0.6);
     border-color: rgba(255, 255, 255, 0.1);
 }
 /* Delivery Address */
@@ -606,7 +606,7 @@
 }
 .address-details {
     padding: 20px;
-    background: rgba(20, 5, 6, 0.4);
+    background: rgba(12, 12, 13, 0.4);
     border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 12px;
 }
@@ -632,9 +632,9 @@
 }
 /* Order Items */
 .order-items-card {
-    background: linear-gradient(135deg, rgba(26, 5, 6, 0.95) 0%, rgba(12, 3, 4, 0.98) 100%);
+    background: linear-gradient(135deg, rgba(15, 15, 16, 0.95) 0%, rgba(7, 7, 8, 0.98) 100%);
     backdrop-filter: blur(10px);
-    border: 1px solid rgba(237, 50, 55, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 16px;
     padding: 32px;
     margin-bottom: 32px;
@@ -645,7 +645,7 @@
     align-items: center;
     margin-bottom: 24px;
     padding-bottom: 20px;
-    border-bottom: 1px solid rgba(237, 50, 55, 0.2);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 @media (max-width: 576px) {
     .card-header {
@@ -675,7 +675,7 @@
     display: flex;
     gap: 20px;
     padding: 20px;
-    background: rgba(20, 5, 6, 0.4);
+    background: rgba(12, 12, 13, 0.4);
     border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 12px;
     transition: all 0.3s;
@@ -694,7 +694,7 @@
     height: 100px;
     object-fit: cover;
     border-radius: 12px;
-    border: 2px solid rgba(237, 50, 55, 0.2);
+    border: 2px solid rgba(255, 255, 255, 0.1);
 }
 @media (max-width: 576px) {
     .item-image img {
@@ -775,9 +775,9 @@
     display: flex;
     gap: 16px;
     padding: 24px;
-    background: linear-gradient(135deg, rgba(26, 5, 6, 0.95) 0%, rgba(12, 3, 4, 0.98) 100%);
+    background: linear-gradient(135deg, rgba(15, 15, 16, 0.95) 0%, rgba(7, 7, 8, 0.98) 100%);
     backdrop-filter: blur(10px);
-    border: 1px solid rgba(237, 50, 55, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 12px;
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
@@ -846,7 +846,7 @@
     gap: 20px;
     align-items: center;
     padding: 20px;
-    background: rgba(20, 5, 6, 0.4);
+    background: rgba(12, 12, 13, 0.4);
     border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 12px;
 }
@@ -859,8 +859,8 @@
 .courier-logo {
     width: 60px;
     height: 60px;
-    background: linear-gradient(135deg, rgba(237, 50, 55, 0.2), rgba(237, 50, 55, 0.1));
-    border: 2px solid rgba(237, 50, 55, 0.3);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.03));
+    border: 2px solid rgba(255, 255, 255, 0.12);
     border-radius: 12px;
     display: flex;
     align-items: center;
@@ -901,7 +901,7 @@
 }
 .call-courier-btn:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(237, 50, 55, 0.5);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
 }
 /* Animations */
 @keyframes slideUp {
